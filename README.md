@@ -79,7 +79,8 @@
 
 **Review**
 
-- Quick (5-15 s, only what's new) or full (from scratch)
+- Quick (5-15 s, only what's new) or full (from scratch). Optionally, a quick one runs by itself when you open
+  the app if the last one is over 2 hours old (it never applies anything)
 - Films (Dixmax ↔ Letterboxd): watched, watchlist, ratings (Dixmax 0-10 = stars × 2), diary entries
 - Series (Dixmax ↔ Serializd): watched episodes with their real date (mapped to TMDB's current
   numbering), status (watching / watchlist / dropped / finished) and rating
@@ -87,6 +88,7 @@
   favourites. AniList splits seasons into separate entries; they are matched with
   [Fribb/anime-lists](https://github.com/Fribb/anime-lists)
 - Each series has a single status in Serializd, the one it has in Dixmax
+- Airing anime: if you're caught up on Dixmax, AniList is caught up too, even when the two count episodes differently
 - Group actions, search, collapsible sections; what you apply disappears from the list
 - Special cases (badly linked records, merged seasons, specials…) go in your own `rules.json`
 
@@ -105,8 +107,10 @@
   today's country; tap a country to see its titles), filtered by status
 - Clickable stats: a country, genre, director, actor, studio, decade or title opens it on Letterboxd (your films
   filtered), Serializd or AniList
-- Your year, when you watch (day and hour), marathons and streaks (also with one series), your most
-  intense month
+- **Year in review**: hours, days, longest streak, genres, your best films and your manga year, as full-screen slides
+- When you watch (day and hour), marathons and streaks (also with one series), your most intense month
+- **Manga** (AniList, read-only): what you read, authors, sagas (canon sequels and prequels), «Almost done»,
+  «What to read next», reading history, popularity and curiosities, crossed with your anime
 - People (directors, full cast with credited guests, Japanese voice actors), studios, networks,
   franchises, genres, decades
 - How much of each collection and director you've seen (e.g. 9 of 9, 11 of 13), franchises adding films and series
@@ -298,13 +302,15 @@ released under the same licence, with its source code.
 
 **Revisión**
 
-- Rápida (5-15 s, solo lo nuevo) o completa (desde cero)
+- Rápida (5-15 s, solo lo nuevo) o completa (desde cero). Si quieres, se hace una rápida sola al abrir la app si
+  la última tiene más de 2 horas (nunca aplica nada)
 - Películas (Dixmax ↔ Letterboxd): vistas, watchlist, notas (Dixmax 0-10 = estrellas × 2), entradas del diario
 - Series (Dixmax ↔ Serializd): episodios vistos con su fecha real (con la numeración actual de TMDB),
   estado (viendo / pendiente / abandonada / terminada) y nota
 - Anime (Dixmax → AniList, y AniList ↔ Serializd): estado, episodios, nota, fechas de inicio/fin y
   favoritos. AniList separa las temporadas; se cruzan con [Fribb/anime-lists](https://github.com/Fribb/anime-lists)
 - Cada serie tiene un solo estado en Serializd, el que tiene en Dixmax
+- Anime en emisión: si vas al día en Dixmax, en AniList también, aunque cuenten los episodios distinto
 - Acciones por grupo, búsqueda, secciones plegables; lo que aplicas desaparece de la lista
 - Los casos especiales (fichas mal enlazadas, temporadas fusionadas, especiales…) van en tu `rules.json`
 
@@ -323,7 +329,11 @@ released under the same licence, with its source code.
   URSS, en el país actual; toca un país para ver sus títulos), por estado
 - Estadísticas con enlaces: un país, género, director, actor, estudio, década o título se abre en Letterboxd (tus
   pelis filtradas), Serializd o AniList
-- Tu año, cuándo ves (día y hora), maratones y rachas (también con una misma serie), tu mes más intenso
+- **Resumen del año**: horas, días, racha más larga, géneros, tus mejores pelis y tu año de manga, en pantallas a
+  pantalla completa
+- Cuándo ves (día y hora), maratones y rachas (también con una misma serie), tu mes más intenso
+- **Manga** (AniList, solo lectura): qué lees, autores, sagas (secuelas y precuelas canon), «Te falta poco», «Qué
+  leer ahora», historial de lectura, popularidad y curiosidades, cruzado con tu anime
 - Personas (directores, reparto completo con invitados acreditados, voces japonesas), estudios,
   cadenas, sagas, géneros, décadas
 - Cuánto has visto de cada saga y director (9 de 9, 11 de 13…), franquicias sumando pelis y series (MCU, Star
