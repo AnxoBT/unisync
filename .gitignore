@@ -16,3 +16,6 @@ rules.json
 
 # App de iPhone (Briefcase): se compila en GitHub Actions
 /build/
+
+# exports personales importados (Letterboxd, Dixmax…): nunca al repositorio
+importados/
