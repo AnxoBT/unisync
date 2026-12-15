@@ -46,12 +46,16 @@
   <img src="docs/screenshots/en_stats.png" width="49%" alt="Statistics: films, series, anime and manga at a glance, with the world map">
 </p>
 <p align="center">
+  <img src="docs/screenshots/en_films.png" width="49%" alt="Films: your ratings, the ones you liked more or less than everyone else, with their posters">
+  <img src="docs/screenshots/en_series.png" width="49%" alt="Series: your ratings and the ones you liked more or less than everyone else">
+</p>
+<p align="center">
   <img src="docs/screenshots/en_history.png" width="49%" alt="History of reviews and applied changes">
   <img src="docs/screenshots/en_settings.png" width="49%" alt="Settings: connect only the apps you use and review on open">
 </p>
 <p align="center">
+  <img src="docs/screenshots/en_year.png" width="49%" alt="Year in review: hours, your film and your show of the year, as full-screen slides with posters and music">
   <img src="docs/screenshots/en_manga.png" width="49%" alt="Manga: what you read on AniList, ratings, favourites and most read">
-  <img src="docs/screenshots/en_year.png" width="49%" alt="Year in review: hours, your manga of the year and your profile, as full-screen slides with music">
 </p>
 <p align="center"><sub>Demo data: well-known films, series, anime and manga with invented dates and ratings.</sub></p>
 
@@ -60,7 +64,7 @@
 <br>
 <p align="center">
   <img src="docs/screenshots/en_simulate.gif" width="49%" alt="Choose what to do with each difference and simulate it">
-  <img src="docs/screenshots/en_stats.gif" width="49%" alt="Statistics: world map, your year, when you watch, curiosities, manga and the year in review">
+  <img src="docs/screenshots/en_stats.gif" width="49%" alt="Statistics: everything, films and series: world map, favourites, popularity, your year and curiosities">
 </p>
 </details>
 
@@ -215,7 +219,7 @@ python -m unittest discover -s tests -v     # tests (no network, temporary folde
 python sync.py                               # run it on the PC
 cd android && ./gradlew assembleRelease      # Android APK (JDK 17 + Android SDK; android/local.properties with sdk.dir)
 python -m tools.generar_icono_android        # Android and iPhone icons from web/logo.ico
-python -m tools.demo <empty folder>         # demo data for screenshots (UNISYNC_DATOS=<folder> python sync.py)
+python -m tools.demo <empty folder> --carteles  # demo data for screenshots, with public posters (UNISYNC_DATOS=<folder> python sync.py)
 ```
 
 iPhone (on a Mac; GitHub Actions does it on every change in `ios/` with `.github/workflows/ios.yml`):
@@ -225,7 +229,7 @@ pip install briefcase
 briefcase create iOS && briefcase build iOS && briefcase run iOS
 ```
 
-The APK is signed with its own key (`~/.android/trisync-release.jks`, details in
+The APK is signed with its own key (`~/.android/trisync-release.jks`, the name from before UniSync, kept on purpose; details in
 `android/keystore.properties`, neither in the repository): **keep it**, with another key the phone won't
 install the update over the old version.
 
@@ -277,12 +281,16 @@ released under the same licence, with its source code.
   <img src="docs/screenshots/es_stats.png" width="49%" alt="Estadísticas: películas, series, anime y manga de un vistazo, con el mapa del mundo">
 </p>
 <p align="center">
+  <img src="docs/screenshots/es_films.png" width="49%" alt="Películas: tus notas y las que te gustaron más o menos que a la gente, con sus carteles">
+  <img src="docs/screenshots/es_series.png" width="49%" alt="Series: tus notas y las que te gustaron más o menos que a la gente">
+</p>
+<p align="center">
   <img src="docs/screenshots/es_history.png" width="49%" alt="Historial de revisiones y de cambios aplicados">
   <img src="docs/screenshots/es_settings.png" width="49%" alt="Configuración: conecta solo las apps que uses y revisar al abrir">
 </p>
 <p align="center">
+  <img src="docs/screenshots/es_year.png" width="49%" alt="Resumen del año: horas, tu peli y tu serie del año, en pantallas a pantalla completa con carteles y música">
   <img src="docs/screenshots/es_manga.png" width="49%" alt="Manga: lo que lees en AniList, notas, favoritos y lo más leído">
-  <img src="docs/screenshots/es_year.png" width="49%" alt="Resumen del año: horas, tu manga del año y tu perfil, en pantallas a pantalla completa con música">
 </p>
 <p align="center"><sub>Datos de demostración: películas, series, anime y manga conocidos con fechas y notas inventadas.</sub></p>
 
@@ -291,7 +299,7 @@ released under the same licence, with its source code.
 <br>
 <p align="center">
   <img src="docs/screenshots/es_simulate.gif" width="49%" alt="Elige qué hacer con cada diferencia y simúlalo">
-  <img src="docs/screenshots/es_stats.gif" width="49%" alt="Estadísticas: mapa del mundo, tu año, cuándo ves, curiosidades, manga y el resumen del año">
+  <img src="docs/screenshots/es_stats.gif" width="49%" alt="Estadísticas: todo, películas y series: mapa del mundo, favoritas, popularidad, tu año y curiosidades">
 </p>
 </details>
 
@@ -445,7 +453,7 @@ python -m unittest discover -s tests -v     # pruebas (sin red, en una carpeta t
 python sync.py                               # abrirlo en el PC
 cd android && ./gradlew assembleRelease      # APK de Android (JDK 17 + Android SDK; android/local.properties con sdk.dir)
 python -m tools.generar_icono_android        # iconos de Android y de iPhone a partir de web/logo.ico
-python -m tools.demo <carpeta vacía>        # datos de demo para capturas (UNISYNC_DATOS=<carpeta> python sync.py)
+python -m tools.demo <carpeta vacía> --carteles  # datos de demo para capturas, con carteles públicos (UNISYNC_DATOS=<carpeta> python sync.py)
 ```
 
 iPhone (en un Mac; GitHub Actions lo hace en cada cambio de `ios/` con `.github/workflows/ios.yml`):
@@ -455,7 +463,7 @@ pip install briefcase
 briefcase create iOS && briefcase build iOS && briefcase run iOS
 ```
 
-El APK se firma con una clave propia (`~/.android/trisync-release.jks`, datos en
+El APK se firma con una clave propia (`~/.android/trisync-release.jks`, el nombre de antes de UniSync, a propósito; datos en
 `android/keystore.properties`, ninguno de los dos en el repositorio): **consérvala**, con otra clave el
 móvil no instala la actualización encima de la versión anterior.
 

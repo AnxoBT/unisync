@@ -5,7 +5,8 @@ apuntan solo a un export de Letterboxd de mentira que crea ahí mismo, y claves 
 con el código de la app (core/estadisticas.py) a partir de fichas escritas a mano, sin conectarse a nada. El manga
 (lista, fichas e historial de lectura de AniList) va en la caché de anilist.manga(), que sin red se usa tal cual.
 
-    python -m tools.demo <carpeta>            # crea la demo
+    python -m tools.demo <carpeta>            # crea la demo (sin red: carteles con iniciales)
+    python -m tools.demo <carpeta> --carteles # y además baja carteles y caras públicos de esos títulos famosos
     set UNISYNC_DATOS=<carpeta> && python sync.py --puerto 8772   # la abre (no pulses Revisar: las claves son falsas)
 
 Antes de abrirla, apaga «Revisar al abrir» en ese navegador (localStorage autoRev = '0'): la última revisión de la
@@ -174,6 +175,12 @@ Mindhunter|2017|US|Crime,Drama|Netflix|50|10,9|finished|8|0|95|8.6|Jonathan Grof
 El Ministerio del Tiempo|2015|ES|Sci-Fi & Fantasy,Drama|La 1|70|8,13|dropped|7|0|82|8.0|Rodolfo Sancho,Aura Garrido,Nacho Fresneda|2024-01-13
 Borgen|2010|DK|Drama|DR1|58|10,10|watching|8|0|84|8.2|Sidse Babett Knudsen,Birgitte Hjort Sørensen,Pilou Asbæk|2026-09-05
 Kingdom|2019|KR|Drama,Mystery,Action & Adventure|Netflix|50|6,6|finished|8|0|90|8.3|Ju Ji-hoon,Bae Doona,Ryu Seung-ryong|2025-10-04
+Stranger Things|2016|US|Drama,Sci-Fi & Fantasy,Mystery|Netflix|51|8,9,8,9|finished|8|1|99|8.6|Millie Bobby Brown,Finn Wolfhard,Winona Ryder,David Harbour|2026-01-03
+Game of Thrones|2011|US|Sci-Fi & Fantasy,Drama,Action & Adventure|HBO|57|10,10,10,10,10,10,7,6|finished|8|0|99|8.9|Emilia Clarke,Kit Harington,Peter Dinklage,Lena Headey|2026-02-14
+The Boys|2019|US|Sci-Fi & Fantasy,Action & Adventure,Comedy|Prime Video|60|8,8,8,8|finished|8|0|97|8.6|Karl Urban,Jack Quaid,Antony Starr,Erin Moriarty|2026-05-09
+Peaky Blinders|2013|GB|Drama,Crime|BBC Two|58|6,6,6,6,6,6|finished|9|1|97|8.7|Cillian Murphy,Paul Anderson,Helen McCrory,Sophie Rundle|2026-07-04
+The Mandalorian|2019|US|Sci-Fi & Fantasy,Action & Adventure,Western|Disney+|38|8,8,8|finished|7|0|96|8.4|Pedro Pascal,Gina Carano,Carl Weathers|2026-09-12
+Black Mirror|2011|GB|Sci-Fi & Fantasy,Drama,Mystery|Netflix|60|3,3,6,6,5,5|watching|8|0|95|8.3|Daniel Kaluuya,Bryce Dallas Howard,Jesse Plemons|2026-10-04
 """
 SERIES_PENDIENTES = """Mr. Robot|2015|US
 The Leftovers|2014|US
@@ -195,7 +202,7 @@ Spy x Family|2022|JP|Action,Comedy,Slice of Life|Wit Studio|24|37|watching|8|0|6
 Jujutsu Kaisen|2020|JP|Action,Drama,Supernatural|MAPPA|24|47|watching|8|0|900000|85|Junya Enoki,Yuichi Nakamura,Yuma Uchida,Asami Seto|2026-03-14
 Haikyu!!|2014|JP|Comedy,Drama,Sports|Production I.G|24|25|finished|8|0|500000|82|Ayumu Murase,Kaito Ishikawa,Satoshi Hino|2025-05-03
 Mob Psycho 100|2016|JP|Action,Comedy,Slice of Life,Supernatural|Bones|24|37|finished|9|0|500000|85|Setsuo Ito,Takahiro Sakurai,Akio Otsuka|2025-08-02
-One Piece|1999|JP|Action,Adventure,Comedy,Fantasy|Toei Animation|24|220|watching|9|1|600000|88|Mayumi Tanaka,Kazuya Nakai,Akemi Okamura,Hiroaki Hirata|2026-06-20
+One Piece|1999|JP|Action,Adventure,Comedy,Fantasy|Toei Animation|24|220|watching|9|1|600000|88|Mayumi Tanaka,Kazuya Nakai,Akemi Okamura,Hiroaki Hirata|2025-06-20
 Vinland Saga|2019|JP|Action,Adventure,Drama|Wit Studio|24|24|finished|9|0|400000|88|Yuto Uemura,Naoya Uchida,Akio Otsuka|2025-12-06
 Odd Taxi|2021|JP|Drama,Mystery,Psychological|OLM|23|13|finished|9|0|90000|85|Natsuki Hanae,Riho Iida,Ryohei Kimura|2024-03-02
 Link Click|2021|CN|Drama,Mystery,Supernatural|LAN Studio|24|11|finished|8|0|80000|84||2025-07-05
@@ -304,7 +311,7 @@ def _datos():
         base["pelis"].append({"id": fid, "tmdb": tmdb, "t": t, "y": y, "st": "watched", "d": f"{d}T{hora}:30:00",
                               "r": float(r), "fav": fav == "1"})
         if t not in SIN_LB:
-            base["lb"].append({"t": t, "y": y, "w": True, "r": float(r) / 2, "like": fav == "1",
+            base["lb"].append({"t": t, "y": y, "w": True, "r": float(r) / 2, "like": fav == "1", "tm": tmdb,
                                "diario": [[d, False]] + ([["2026-02-14", True]] if t == "The Matrix" else [])})
         meta["pelis"][str(tmdb)] = {"v": 3, "imdb_n": int(float(inn) * 1000), "imdb_r": float(ir), "tmdb_n": 0, "pop": None,
                                     "rt": int(rt), "g": _lista(g), "st": st or None, "col": col or None, "lang": lang,
@@ -467,7 +474,7 @@ def _historial(base, difs):
     return hist
 
 
-def _manga(base):
+def _manga(base, imgs=None):
     """Caché de anilist.manga() (lista, fichas, favoritos e historial de lectura) con los mangas de arriba."""
     rng = random.Random(11)
     anime_ids = [base["anime"][str(s["id"])] for s in base["series"] if str(s["id"]) in base["anime"]]
@@ -491,7 +498,7 @@ def _manga(base):
         fichas[mid] = {"t": int(time.time()), "titulo": t, "formato": fmt, "estado": est, "pais": pais, "caps": int(caps) if caps else None,
                        "vols": None, "media": int(media), "pop": int(pop), "anio": int(y), "g": _lista(g), "tags": _lista(tags),
                        "autores": [[autores.setdefault(n, 95000 + len(autores)), n, rol] for n, rol in (a.split(":") for a in aus.split(";"))],
-                       "anime": anime, "rel": rels}
+                       "anime": anime, "rel": rels, **({"img": imgs["n" + mid]} if (imgs or {}).get("n" + mid) else {})}
         lista[mid] = {"st": st, "p": p, "vol": 0, "r": float(r), "fin": int(fin) if fin else None,
                       "f": f"{fin}-{rng.randrange(1, 13):02d}-{rng.randrange(1, 28):02d}" if fin else None}
         if fav == "1":
@@ -549,7 +556,8 @@ def generar(dest):
                           ("meta_series.json", "series"), ("meta_anime.json", "anime"), ("meta_tvmaze.json", "tvmaze")):
         _escribir(cache / nombre, meta[clave])
     _escribir(cache / "base_stats.json", base)
-    _escribir(cache / "anilist_manga.json", _manga(base))
+    imgs = json.loads((cache / "meta_imgs.json").read_text(encoding="utf-8")) if (cache / "meta_imgs.json").exists() else {}
+    _escribir(cache / "anilist_manga.json", _manga(base, imgs))  # con --carteles, cada manga con su portada
     difs = _diferencias(base)
     _escribir(cache / "diff.json", {"fuentes": {"dixmax": "API en directo", "letterboxd": "letterboxd-demo-2026-11-16-utc",
                                                 "serializd": "demo", "anilist": "Demo"},
@@ -561,6 +569,93 @@ def generar(dest):
     return dest
 
 
+def _carteles(dest):
+    """Carteles, portadas y caras públicos de los títulos famosos de la demo (para las capturas), en la caché de fotos
+    con las claves que usa la app. Solo se buscan títulos y nombres de la demo: metadatos públicos de Radarr (carteles
+    y caras de pelis, imágenes de TMDB), TVmaze (series y caras) y AniList (anime, manga y voces)."""
+    from core.imagenes import _tmdb
+    import urllib.parse
+    import urllib.request
+
+    def get(url, datos=None, pausa=0.6):
+        r = urllib.request.Request(url, data=json.dumps(datos).encode() if datos else None,
+                                   headers={"User-Agent": "UniSync-demo", "Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(r, timeout=20) as f:
+                return json.load(f)
+        except Exception:
+            return None
+        finally:
+            time.sleep(pausa)
+
+    def peli(t, y):
+        """(cartel, {d<nombre>|a<nombre>: cara}) de la peli más parecida en los metadatos públicos de Radarr."""
+        r = get("https://api.radarr.video/v1/search?" + urllib.parse.urlencode({"q": t, "year": y})) or []
+        r = next((x for x in r if x.get("Year") == int(y)), r[0] if r else None)
+        if not r:
+            return "", {}
+        img = lambda x: _tmdb(next((i["Url"] for i in x.get("Images") or []), ""), "w45")  # noqa: E731
+        cr = r.get("Credits") or {}
+        caras = {"d" + c["Name"]: img(c) for c in cr.get("Crew") or [] if c.get("Job") == "Director"}
+        caras.update({"a" + c["Name"]: img(c) for c in sorted(cr.get("Cast") or [], key=lambda c: c.get("Order", 99))[:15]})
+        return _tmdb(next((i["Url"] for i in r.get("Images") or [] if i.get("CoverType") == "Poster"), ""), "w185"), caras
+
+    def serie(t):
+        d = get("https://api.tvmaze.com/singlesearch/shows?" + urllib.parse.urlencode({"q": t})) or {}
+        return ((d.get("image") or {}).get("medium") or "").replace("http:", "https:")
+
+    def cara(n):
+        d = get("https://api.tvmaze.com/search/people?" + urllib.parse.urlencode({"q": n})) or []
+        im = next(((x["person"].get("image") or {}).get("medium") for x in d if x["person"].get("image")), "")
+        return (im or "").replace("http:", "https:")
+
+    def anilist(t, tipo):
+        q = "query($s:String,$t:MediaType){Media(search:$s,type:$t){coverImage{large}}}"
+        d = get("https://graphql.anilist.co", {"query": q, "variables": {"s": t, "t": tipo}}, 2.2) or {}
+        return (((d.get("data") or {}).get("Media") or {}).get("coverImage") or {}).get("large") or ""
+
+    def voz(n):
+        q = "query($s:String){Staff(search:$s){image{medium}}}"
+        d = get("https://graphql.anilist.co", {"query": q, "variables": {"s": n}}, 2.2) or {}
+        return (((d.get("data") or {}).get("Staff") or {}).get("image") or {}).get("medium") or ""
+
+    base, meta = _datos()
+    c = {}
+    for f in base["pelis"]:
+        c[f"p{f['tmdb']}"], caras = peli(f["t"], f["y"])
+        c.update({k: v for k, v in caras.items() if v})
+    al_de = {k: v for k, v in base["anime"].items()}
+    for s_ in base["series"]:
+        if str(s_["id"]) in al_de:
+            c[f"n{al_de[str(s_['id'])]}"] = anilist(s_["t"], "ANIME")
+        else:
+            c[f"s{s_['id']}"] = c[f"v{s_['t']}"] = serie(s_["t"])
+    for i, f in enumerate(_filas(MANGA)):
+        c[f"n{40000 + i}"] = anilist(f[0], "MANGA")
+    gente = {}
+    for m in meta["pelis"].values():  # las que Radarr no dio, de TVmaze
+        for n in m["dir"]:
+            gente["d" + n] = n
+        for n in m["cast"][:3]:
+            gente["a" + n] = n
+    for m in meta["tvmaze"].values():
+        for n in m["cast"][:3]:
+            gente["t" + n] = n
+    caras = {}
+    for k, n in gente.items():
+        if c.get(k):
+            continue
+        if n not in caras:
+            caras[n] = cara(n)
+        c[k] = caras[n]
+    for m in meta["anime"].values():
+        for n in m["voces"][:3]:
+            if "f" + n not in c:
+                c["f" + n] = voz(n)
+    _escribir(Path(dest) / "cache" / "meta_imgs.json", c)
+    return sum(1 for v in c.values() if v), len(c)
+
+
 def _calcular():
     """Dentro del proceso con UNISYNC_DATOS = la demo: sin red (todo sale de las fichas escritas arriba)."""
     import urllib.request
@@ -570,6 +665,8 @@ def _calcular():
     def sin_red(*a, **k):
         raise RuntimeError("demo: sin red")
     urllib.request.urlopen = http.call = metadatos.call = sin_red
+    from core import imagenes
+    imagenes.cargar = lambda *a, **k: config.cache_json(imagenes.CACHE, {})  # solo los carteles de --carteles (si se bajaron)
     config.dixmax_api = lambda: False  # sin fichas de Dixmax: país, géneros y reparto salen de las fichas de arriba
     if not (config.DATOS / ".demo-unisync").exists():
         raise SystemExit("UNISYNC_DATOS no apunta a la demo")
@@ -577,6 +674,14 @@ def _calcular():
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    args = [a for a in sys.argv[1:] if a != "--carteles"]
+    if len(args) != 1:
         raise SystemExit(__doc__)
-    print(f"Demo en {generar(sys.argv[1])}")
+    if "--carteles" in sys.argv:  # antes de calcular: las estadísticas ya salen con sus fotos
+        d = Path(args[0]).resolve()
+        if d.exists() and any(d.iterdir()) and not (d / ".demo-unisync").exists():
+            raise SystemExit(f"{d} no está vacía: usa una carpeta nueva")
+        (d / "cache").mkdir(parents=True, exist_ok=True)
+        (d / ".demo-unisync").write_text("demo\n", encoding="utf-8")
+        print("Carteles: %d de %d" % _carteles(d))
+    print(f"Demo en {generar(args[0])}")
