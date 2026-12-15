@@ -17,7 +17,7 @@ from pathlib import Path
 from . import config, sincro
 from .config import IMPORTADOS, REQUIRED, ROOT
 
-PAQUETE = "com.anxobt.trisync"
+PAQUETE = "com.anxobt.trisync"  # el de siempre (antes Tri-Sync): cambiarlo obligaría a reinstalar y perder los datos
 PUERTO_MOVIL = 8765  # el servidor de la app en el móvil (el mismo que en el PC: así vale el permiso de AniList)
 PUERTO_PUENTE = 8783  # en el PC, reenviado por adb al del móvil
 SIN_VENTANA = getattr(subprocess, "CREATE_NO_WINDOW", 0)

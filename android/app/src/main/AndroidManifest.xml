@@ -25,6 +25,7 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- la autoridad lleva el paquete de siempre (trisync): se mantiene por compatibilidad -->
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="com.anxobt.trisync.archivos"

@@ -117,4 +117,5 @@ class UniSync(toga.App):
 
 
 def main():
+    # id y carpeta «trisync» de antes de UniSync: se mantienen para que la app se actualice encima
     return UniSync("UniSync", "com.anxobt.trisync")

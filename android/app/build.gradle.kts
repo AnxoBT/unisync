@@ -15,6 +15,8 @@ val version = raiz.resolve("VERSION").readText().trim()
 val (ma, mi, pa) = version.split(".").map { it.toInt() }
 
 android {
+    // «trisync» (nombre de antes de UniSync) se mantiene en el paquete, la clave y la firma: si cambian, el móvil
+    // no instala la actualización encima y se perderían los datos
     namespace = "com.anxobt.trisync"
     compileSdk = 35
 

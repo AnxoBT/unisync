@@ -238,6 +238,7 @@ class Handler(BaseHTTPRequestHandler):
         if SECRETO and self.path.split("?", 1)[0] not in SIN_CLAVE:
             galleta = next((c.split("=", 1)[1] for c in (self.headers.get("Cookie") or "").split("; ")
                             if c.startswith("unisync=")), "")
+            # X-TriSync-Clave: la cabecera de antes de UniSync, para móviles con la app sin actualizar
             if not hmac.compare_digest((galleta or self.headers.get("X-UniSync-Clave") or self.headers.get("X-TriSync-Clave", "")).encode(), SECRETO.encode()):
                 return True
         origen = self.headers.get("Origin")

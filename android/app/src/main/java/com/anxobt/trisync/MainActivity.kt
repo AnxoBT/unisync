@@ -1,3 +1,4 @@
+// paquete de siempre (antes Tri-Sync): se mantiene por compatibilidad con la app instalada
 package com.anxobt.trisync
 
 import android.app.Activity
