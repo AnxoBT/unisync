@@ -1,10 +1,15 @@
-"""Sincronizar por Wi-Fi (en casa) entre dos Tri-Sync: PC ↔ móvil (Android o iPhone), o PC ↔ PC. Hace lo mismo
+"""Sincronizar por Wi-Fi (en casa) entre dos UniSync: PC ↔ móvil (Android o iPhone), o PC ↔ PC. Hace lo mismo
 que por USB: junta los datos de los dos en ambos sentidos (sincro.py) y, si uno es el Android y el otro tiene una
 versión más nueva de la app compilada, se la pasa para instalarla.
 
 Uno **espera** (abre un puerto en la red local solo 2 minutos y enseña su dirección y un código) y el otro **conecta**
 escribiendo los dos. Todo va cifrado y autenticado con ese código (core/cifrado.py); 5 intentos fallidos cierran la
 espera. Recomendado: que espere el móvil y conecte el PC (así el cortafuegos de Windows no pregunta nada).
+
+Búsqueda automática (para no tener que escribir la dirección): quien espera escucha en el puerto UDP 8775
+(PUERTO_ANUNCIO, propio de UniSync) y, cuando alguien de la red pregunta por difusión «¿hay algún UniSync
+esperando?», se anuncia: solo dice la app, su versión, el puerto y un nombre genérico («PC», «Android» o «iPhone»).
+Nunca el código, que sigue siendo el secreto. Si no aparece nadie, se escribe la dirección como siempre.
 """
 import json
 import secrets
@@ -17,6 +22,7 @@ from urllib.request import Request, urlopen
 from . import cifrado, config, sincro
 
 PUERTOS = (8767, 8768, 8769)
+PUERTO_ANUNCIO = 8775  # UDP: búsqueda en la red local (Chronify usa otro; 8771/8772 reservados)
 ESPERA = 120  # segundos que se queda abierto
 MAX_FALLOS = 5
 MAX_CUERPO = 300_000_000
@@ -25,7 +31,7 @@ _UNA = threading.Lock()
 GANCHOS = {"bloqueo": threading.Lock()}  # web/server.py: que no se fusione a mitad de una revisión
 ESTADO = {"esperando": False, "direccion": "", "codigo": "", "hasta": 0, "fallos": 0, "conectando": False,
           "log": [], "error": None, "resultado": None, "apk_listo": None}
-_SRV = {"srv": None, "ks": None, "sal": b"", "ultimo_id": 0}
+_SRV = {"srv": None, "ks": None, "sal": b"", "ultimo_id": 0, "udp": None}
 
 
 def _version():
@@ -85,7 +91,7 @@ def _atender(cab, carga):
         if not config.ANDROID:
             return {"ok": False}, b""
         (config.DATOS / "apk").mkdir(exist_ok=True)
-        (config.DATOS / "apk" / "Tri-Sync.apk").write_bytes(carga)
+        (config.DATOS / "apk" / "UniSync.apk").write_bytes(carga)
         ESTADO["apk_listo"] = cab.get("version")
         return {"ok": True}, b""
     if op == "fin":
@@ -168,6 +174,7 @@ def esperar():
                   fallos=0, error=None, resultado=None, log=[])
     threading.Thread(target=srv.serve_forever, daemon=True, name="wifi").start()
     threading.Thread(target=_vigilar, daemon=True).start()
+    _anunciar(puerto)
     return estado()
 
 
@@ -182,8 +189,13 @@ def _vigilar():
 
 
 def parar():
-    srv = _SRV["srv"]
-    _SRV.update(srv=None, ks=None)
+    srv, udp = _SRV["srv"], _SRV["udp"]
+    _SRV.update(srv=None, ks=None, udp=None)
+    if udp:
+        try:
+            udp.close()
+        except OSError:
+            pass
     ESTADO.update(esperando=False, codigo="")
     if srv:
         srv.shutdown()
@@ -195,11 +207,112 @@ def estado():
             "quedan": max(0, int(ESTADO["hasta"] - time.time())) if ESTADO["esperando"] else 0}
 
 
+# ---------- búsqueda en la red local (UDP) ----------
+
+def _nombre():
+    return "iPhone" if config.IOS else "Android" if config.ANDROID else "PC"
+
+
+def _anuncio(puerto):
+    """Lo único que se cuenta a la red: ni el código ni nada personal."""
+    return json.dumps({"app": "unisync", "version": _version(), "puerto": puerto, "nombre": _nombre()}).encode()
+
+
+def _anunciar(puerto):
+    """Mientras se espera, contesta a quien pregunte en PUERTO_ANUNCIO. Si el puerto está ocupado (otro programa),
+    no pasa nada: se puede conectar escribiendo la dirección."""
+    u = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    try:
+        u.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        u.bind(("", PUERTO_ANUNCIO))
+        u.settimeout(1)
+    except OSError:
+        u.close()
+        return
+    _SRV["udp"] = u
+
+    def bucle():
+        while ESTADO["esperando"] and _SRV["udp"] is u:
+            try:
+                datos, quien = u.recvfrom(512)
+            except socket.timeout:
+                continue
+            except OSError:
+                return
+            try:
+                q = json.loads(datos.decode())
+                if q.get("app") == "unisync" and q.get("op") == "busco":
+                    u.sendto(_anuncio(puerto), quien)
+            except (ValueError, UnicodeDecodeError, AttributeError, OSError):
+                continue  # cualquier otra cosa de la red se ignora
+        try:
+            u.close()
+        except OSError:
+            pass
+    threading.Thread(target=bucle, daemon=True, name="wifi-anuncio").start()
+
+
+def _destinos():
+    """A dónde se pregunta: difusión general y la de la red de casa (192.168.1.255…)."""
+    ip = ip_local()
+    ds = [("255.255.255.255", PUERTO_ANUNCIO)]
+    if ip.count(".") == 3 and not ip.startswith("127."):
+        ds.append((ip.rsplit(".", 1)[0] + ".255", PUERTO_ANUNCIO))
+    return ds
+
+
+def buscar(segundos=2.5):
+    """Busca UniSync esperando en la red local. Devuelve [{direccion, nombre, version}] (vacía si no hay ninguno
+    o la red no deja difundir: entonces se escribe la dirección a mano)."""
+    u = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    vistos = {}
+    try:
+        u.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
+        u.bind(("", 0))
+        pregunta = json.dumps({"app": "unisync", "op": "busco"}).encode()
+        fin, siguiente = time.time() + segundos, 0
+        while time.time() < fin:
+            if time.time() >= siguiente:  # se pregunta varias veces por si se pierde algún paquete
+                for d in _destinos():
+                    try:
+                        u.sendto(pregunta, d)
+                    except OSError:
+                        pass
+                siguiente = time.time() + 0.8
+            u.settimeout(max(0.05, min(0.3, fin - time.time())))
+            try:
+                datos, (ip, _) = u.recvfrom(512)
+                a = json.loads(datos.decode())
+            except socket.timeout:
+                continue
+            except (ValueError, UnicodeDecodeError):
+                continue
+            if not isinstance(a, dict) or a.get("app") != "unisync" or not isinstance(a.get("puerto"), int) \
+                    or not 0 < a["puerto"] < 65536:
+                continue
+            d = f"{ip}:{a['puerto']}"
+            vistos[d] = {"direccion": d, "nombre": str(a.get("nombre") or "")[:20], "version": str(a.get("version") or "")[:20]}
+    except OSError:
+        pass
+    finally:
+        u.close()
+    return list(vistos.values())
+
+
 # ---------- quien conecta ----------
 
 def conectar(direccion, codigo, log=print):
-    """Sincroniza con el dispositivo que espera en 'direccion' (IP:puerto). Devuelve {aqui, alli, t}."""
-    direccion = direccion.strip().removeprefix("http://").rstrip("/")
+    """Sincroniza con el dispositivo que espera en 'direccion' (IP:puerto). Sin dirección, lo busca en la red
+    (tiene que haber uno solo esperando). Devuelve {aqui, alli, t}."""
+    direccion = (direccion or "").strip().removeprefix("http://").rstrip("/")
+    if not direccion:
+        log("Buscando en tu red…")
+        hay = buscar()
+        if not hay:
+            raise RuntimeError("No encuentro ningún UniSync esperando en tu red: escribe la dirección que enseña el otro")
+        if len(hay) > 1:
+            raise RuntimeError("Hay más de un UniSync esperando: elige cuál")
+        direccion = hay[0]["direccion"]
     if ":" not in direccion:
         direccion += f":{PUERTOS[0]}"
     base = f"http://{direccion}"
@@ -208,7 +321,7 @@ def conectar(direccion, codigo, log=print):
         with urlopen(base + "/wifi/sal", timeout=10) as r:
             sal = bytes.fromhex(json.load(r)["sal"])
     except OSError:
-        raise RuntimeError(f"No encuentro Tri-Sync esperando en {direccion}: comprueba la dirección, que los dos estéis "
+        raise RuntimeError(f"No encuentro UniSync esperando en {direccion}: comprueba la dirección, que los dos estéis "
                            "en el mismo Wi-Fi y que el otro siga esperando")
     ks = cifrado.claves(codigo, sal)
     contador = [int(time.time() * 1000)]
@@ -243,17 +356,17 @@ def conectar(direccion, codigo, log=print):
     mia, suya = _num(_version()), _num(otro.get("version", "0"))
     apk = None if config.MOVIL else _apk_local()
     if otro.get("android") and apk and mia > suya:
-        log(f"Pasándole Tri-Sync {_version()}…")
+        log(f"Pasándole UniSync {_version()}…")
         pedir("apk_subir", {"version": _version()}, apk.read_bytes(), timeout=600)
-        alli.insert(0, f"Tri-Sync {_version()} (pulsa Instalar allí)")
+        alli.insert(0, f"UniSync {_version()} (pulsa Instalar allí)")
     elif config.ANDROID and not otro.get("android") and not otro.get("ios") and suya > mia:
-        log(f"Trayendo Tri-Sync {otro['version']}…")
+        log(f"Trayendo UniSync {otro['version']}…")
         rc, datos_apk = pedir("apk_bajar", timeout=600)
         if rc.get("ok") and datos_apk:
             (config.DATOS / "apk").mkdir(exist_ok=True)
-            (config.DATOS / "apk" / "Tri-Sync.apk").write_bytes(datos_apk)
+            (config.DATOS / "apk" / "UniSync.apk").write_bytes(datos_apk)
             ESTADO["apk_listo"] = otro["version"]
-            aqui.insert(0, f"Tri-Sync {otro['version']} (pulsa Instalar)")
+            aqui.insert(0, f"UniSync {otro['version']} (pulsa Instalar)")
 
     pedir("fin", {"aqui": aqui, "alli": alli})
     return {"aqui": aqui, "alli": alli, "t": time.strftime("%d/%m %H:%M")}

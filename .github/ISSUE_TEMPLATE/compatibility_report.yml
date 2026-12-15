@@ -5,8 +5,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Tri-Sync has only been tested on a few devices so far; reports from other devices help a lot.
-        Tri-Sync solo se ha probado en pocos dispositivos; los informes de otros ayudan mucho.
+        UniSync has only been tested on a few devices so far; reports from other devices help a lot.
+        UniSync solo se ha probado en pocos dispositivos; los informes de otros ayudan mucho.
   - type: input
     id: device
     attributes:

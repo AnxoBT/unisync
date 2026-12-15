@@ -5,9 +5,11 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Actualizar: instalar el APK nuevo de la release de GitHub -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- Sincronizar por Wi-Fi: que lleguen los paquetes de la búsqueda automática en la red de casa -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
 
     <application
-        android:label="Tri-Sync"
+        android:label="UniSync"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
         android:networkSecurityConfig="@xml/red"

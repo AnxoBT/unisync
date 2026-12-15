@@ -1,4 +1,4 @@
-"""Tri-Sync: compara Dixmax, Letterboxd, Serializd y AniList y te deja elegir qué corregir.
+"""UniSync: compara Dixmax, Letterboxd, Serializd y AniList y te deja elegir qué corregir.
 
 Uso:
     python sync.py              # abre la web local (desde ahí importas, revisas y aplicas)
@@ -56,7 +56,7 @@ def main():
             break
         time.sleep(0.5)
     ya_abierto = abierto()
-    if ya_abierto:  # Tri-Sync ya está en marcha: solo abre la página
+    if ya_abierto:  # UniSync ya está en marcha: solo abre la página
         if not args.no_navegador:
             webbrowser.open(url)
         return

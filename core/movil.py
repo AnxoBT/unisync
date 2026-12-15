@@ -1,4 +1,4 @@
-"""Tri-Sync en el móvil: importar exports desde la web y sincronizar el PC con el móvil por USB (adb).
+"""UniSync en el móvil: importar exports desde la web y sincronizar el PC con el móvil por USB (adb).
 
 Nada pasa por internet: el PC habla con la app del móvil por el cable (adb forward), le pide sus datos, los junta con
 los suyos y le devuelve el resultado (sincro.py: ajustes, reglas, caché e historial, y el export más nuevo de cada web).
@@ -110,8 +110,9 @@ def _clave():
 
 
 def _post(url, datos=b"", timeout=120, binario=False):
+    clave = _clave()  # X-TriSync-Clave: la que mira el móvil si aún tiene Tri-Sync (≤ 1.3.0)
     req = urllib.request.Request(url, data=datos, method="POST",
-                                 headers={"Content-Type": "application/zip", "X-TriSync-Clave": _clave()})
+                                 headers={"Content-Type": "application/zip", "X-UniSync-Clave": clave, "X-TriSync-Clave": clave})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read() if binario else json.loads(r.read())
 
@@ -129,13 +130,13 @@ def sincronizar_movil(out=print):
     v = _version_movil()
     apk = _apk()
     if apk and v != actual:
-        out(f"Instalando Tri-Sync {actual} en el móvil" + (f" (tenía la {v})" if v else "") + "…")
+        out(f"Instalando UniSync {actual} en el móvil" + (f" (tenía la {v})" if v else "") + "…")
         code, txt = _adb("install", "-r", str(apk), timeout=300)
         if code:
             raise RuntimeError(f"No se pudo instalar el APK: {txt[-300:]}")
     elif not v:
-        raise RuntimeError("Tri-Sync no está instalado en el móvil y no hay APK compilado en android/")
-    out("Abriendo Tri-Sync en el móvil…")
+        raise RuntimeError("UniSync no está instalado en el móvil y no hay APK compilado en android/")
+    out("Abriendo UniSync en el móvil…")
     _adb("shell", "am", "start", "-n", f"{PAQUETE}/.MainActivity")
     _adb("forward", f"tcp:{PUERTO_PUENTE}", f"tcp:{PUERTO_MOVIL}")
     try:

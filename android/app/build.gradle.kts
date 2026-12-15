@@ -1,6 +1,6 @@
 import java.util.Properties
 
-// Tri-Sync para Android: la misma app de escritorio (Python + web local) dentro de un APK, como Chronify.
+// UniSync para Android: la misma app de escritorio (Python + web local) dentro de un APK, como Chronify.
 // Chaquopy mete Python en la app; MainActivity arranca el servidor de web/server.py y lo enseña en un WebView.
 plugins {
     id("com.android.application")
@@ -8,7 +8,7 @@ plugins {
     id("com.chaquo.python")
 }
 
-val raiz = rootDir.parentFile  // carpeta del proyecto Tri-Sync (core/, web/, VERSION…)
+val raiz = rootDir.parentFile  // carpeta del proyecto UniSync (core/, web/, VERSION…)
 
 // Versión: la misma que la de escritorio (VERSION)
 val version = raiz.resolve("VERSION").readText().trim()
@@ -31,7 +31,7 @@ android {
         }
     }
 
-    // Clave propia de Tri-Sync (fuera del repo: ~/.android/trisync-release.jks; datos en keystore.properties,
+    // Clave propia de UniSync (fuera del repo: ~/.android/trisync-release.jks; datos en keystore.properties,
     // ignorado por git). Todas las versiones van firmadas con ella para que se instalen encima de la anterior.
     // Sin ese archivo (otro PC) la depuración usa la clave de depuración y la release se para.
     val claves = rootProject.file("keystore.properties")
@@ -84,7 +84,7 @@ val copiarPython by tasks.registering(Sync::class) {
         include("core/**", "web/**", "VERSION", "rules.example.json")
         exclude("**/__pycache__/**")
     }
-    into(layout.buildDirectory.dir("trisync-py"))
+    into(layout.buildDirectory.dir("unisync-py"))
 }
 tasks.named("preBuild") { dependsOn(copiarPython) }
 tasks.matching { it.name.endsWith("PythonSources") }.configureEach { dependsOn(copiarPython) }
@@ -99,7 +99,7 @@ chaquopy {
     sourceSets {
         getByName("main") {
             srcDir("src/main/python")
-            srcDir(layout.buildDirectory.dir("trisync-py"))
+            srcDir(layout.buildDirectory.dir("unisync-py"))
         }
     }
 }

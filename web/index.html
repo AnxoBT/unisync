@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tri-Sync</title>
+<title>UniSync</title>
 <link rel="icon" href="/logo.svg?v=2" type="image/svg+xml">
 <link rel="alternate icon" href="/favicon.ico?v=2" sizes="any">
 <style>
@@ -124,8 +124,8 @@
   table.hist tr.fila { cursor:pointer; } table.hist tr.fila:hover td { background:var(--panel2); }
   table.hist tr.det td { background:var(--panel); color:var(--muted); font-size:12.5px; }
   table.hist tr.det ul { margin:4px 0 10px; padding-left:18px; } table.hist tr.det b { color:var(--text); }
-  .stiles { display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:10px; margin:14px 0 16px; }
-  .stiles.cuatro { grid-template-columns:repeat(4, minmax(0,1fr)); }
+  .stiles { display:grid; grid-template-columns:repeat(var(--n, 6), minmax(0,1fr)); gap:10px; margin:14px 0 16px; }
+  .stiles.cuatro { grid-template-columns:repeat(var(--n, 4), minmax(0,1fr)); }
   @media (max-width:900px) { .stiles { grid-template-columns:repeat(3, minmax(0,1fr)); } }
   .stile { background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:12px 14px; border-top:3px solid var(--line); }
   .stile .v { font-size:26px; font-weight:700; font-variant-numeric:tabular-nums; line-height:1.15; }
@@ -244,78 +244,247 @@
   @keyframes entraD { from { transform:translateX(60px); opacity:0; } } @keyframes entraI { from { transform:translateX(-60px); opacity:0; } }
   .idioma { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; background:var(--panel); border:1px solid var(--line);
             border-radius:var(--r); padding:12px 14px; margin-top:18px; } .idioma .h { color:var(--muted); font-size:12px; }
-  .sinc { background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:12px 14px; margin-top:18px; }
-  .sinc .h { color:var(--muted); font-size:12px; margin-top:4px; line-height:1.45; }
+  .sinc { background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:14px; margin-top:18px; }
+  .sinc .stit { font-size:16px; } .sinc .h { color:var(--muted); font-size:12px; margin-top:4px; line-height:1.45; }
   .sinc .fila { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:10px; }
-  .sinc input { width:auto; flex:1 1 150px; min-width:0; }
-  .codigoWifi { display:flex; flex-wrap:wrap; gap:8px 22px; align-items:baseline; margin-top:10px; padding:12px 14px;
-    border:1px dashed var(--ok); border-radius:10px; }
-  .codigoWifi b { display:block; font-size:22px; letter-spacing:.06em; font-family:ui-monospace, Consolas, monospace; }
+  .sinc input { width:auto; flex:1 1 150px; min-width:0; max-width:320px; }
+  .sque { display:flex; align-items:center; gap:8px 12px; flex-wrap:wrap; margin-top:12px; } .sque > .h { margin:0; font-weight:600; color:var(--text); }
+  .sopc { display:flex; gap:8px; flex-wrap:wrap; } .sopc button { padding:9px 14px; } .sopc button.on { border-color:var(--acc); background:color-mix(in oklab, var(--acc) 18%, var(--panel2)); }
+  .spanel { margin-top:12px; border-top:1px solid var(--line); padding-top:12px; }
+  .spasos { margin:0 0 4px; padding-left:22px; } .spasos li { margin:3px 0; }
+  .sinc button.grande { font-size:16px; padding:13px 18px; width:100%; max-width:420px; display:block; }
+  .sinc a.mini { display:inline-block; margin:10px 0 2px; font-size:13px; }
+  .solo-movil { display:none; } .movil .solo-movil { display:block; }
+  .movil #wfConecta.plegado { display:none; }
+  .sres { margin-top:10px; font-size:13px; } .sres:empty { display:none; } .sres .instalar { margin-top:10px; font-size:16px; padding:12px 18px; }
+  .sinc input.codigo { font:600 18px ui-monospace, Consolas, monospace; letter-spacing:.08em; text-transform:uppercase; flex:1 1 170px; max-width:240px; }
+  details.spc { margin-top:12px; } details.spc summary, details.info summary { cursor:pointer; color:var(--muted); font-size:13px; }
+  details.spc > *:not(summary) { margin-top:8px; }
+  details.info { margin-top:12px; } details.info p { color:var(--muted); font-size:12.5px; margin:6px 0; line-height:1.45; }
+  .codigoWifi { margin-top:10px; padding:14px 16px; border:1px dashed var(--ok); border-radius:10px; text-align:center; }
+  .codigoWifi .que { font-size:14px; } .codigoWifi .cod { font:700 clamp(26px, 8vw, 38px)/1.2 ui-monospace, Consolas, monospace; letter-spacing:.08em; margin:8px 0; color:var(--ok); }
+  .codigoWifi .dir b { font-family:ui-monospace, Consolas, monospace; } .codigoWifi .aviso { color:var(--warn); margin-top:8px; font-size:12.5px; }
+  .codigoWifi button { margin-top:10px; }
+  .wfLista { display:flex; gap:8px; flex-wrap:wrap; margin-top:6px; } .wfLista button.on { border-color:var(--ok); }
+  .sthead { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:22px 0 10px; } .sthead .sttit { margin:0; }
+  .fila2 { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:12px; }
+  details.avz > summary { padding:6px 0; }
   .seg2 { display:inline-flex; gap:4px; background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:3px; }
   .seg2 button { border:0; background:none; color:var(--muted); padding:7px 14px; } .seg2 button.on { background:var(--panel2); color:var(--text); }
-  .wr { position:fixed; inset:0; z-index:40; display:none; background:rgba(0,0,0,.94); align-items:center; justify-content:center; }
-  .wr.on { display:flex; }
-  .wrs { position:relative; width:min(440px,100vw); height:min(840px,100dvh); border-radius:20px; overflow:hidden; color:#fff; background:#0b0d12;
-    cursor:pointer; user-select:none; -webkit-user-select:none; box-shadow:0 30px 80px rgba(0,0,0,.6); }
-  @media (max-width:500px) { .wrs { border-radius:0; } }
-  .wrbg { position:absolute; inset:-40px; background-size:cover; background-position:center; filter:blur(30px) saturate(1.4); opacity:.42; transform:scale(1.15); }
-  /* manchas de color con degradado (sin filter:blur, que en el móvil es muy pesado) */
-  .blob { position:absolute; width:110%; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle, var(--c) 0%, transparent 62%); opacity:.6; animation:flota 14s ease-in-out infinite alternate; will-change:transform; }
-  .blob.b1 { top:-45%; left:-50%; } .blob.b2 { bottom:-45%; right:-50%; animation-duration:17s; animation-delay:-5s; } .blob.b3 { top:38%; left:20%; width:70%; opacity:.4; animation-duration:11s; }
-  @keyframes flota { 0% { transform:translate(0,0) scale(1); } 50% { transform:translate(12%,8%) scale(1.15); } 100% { transform:translate(-8%,14%) scale(.92); } }
-  .grano { position:absolute; inset:0; opacity:.14; mix-blend-mode:overlay; pointer-events:none;
+  /* Resumen del año a pantalla completa (wrapped): una idea por pantalla, como historias */
+  .wr { position:fixed; inset:0; z-index:40; display:none; background:#000; }
+  .wr.on { display:block; }
+  .wrs { position:absolute; inset:0; overflow:hidden; color:#fff; background:#05070c; cursor:pointer; user-select:none; -webkit-user-select:none;
+    touch-action:manipulation; font-family:system-ui, -apple-system, "Segoe UI", sans-serif; --redondo:16px; }
+  /* grano sutil por encima de todo (quieto y sin mezclas: barato de pintar en móviles) */
+  .wrs::after { content:""; position:absolute; inset:0; z-index:4; pointer-events:none; opacity:.06;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-  .wrbar { position:absolute; top:10px; left:10px; right:10px; display:flex; gap:4px; z-index:3; }
+  .wrbar { position:absolute; top:calc(10px + env(safe-area-inset-top, 0px)); left:12px; right:12px; display:flex; gap:4px; z-index:5; }
   .wrbar i { flex:1; height:3px; background:rgba(255,255,255,.28); border-radius:2px; overflow:hidden; }
   .wrbar i b { display:block; height:100%; width:0; background:#fff; }
   .wrbar i.ya b { width:100%; } .wrbar i.ahora b { animation:wrp 7.5s linear forwards; }
-  .wrs.pausa .wrbar i.ahora b, .wrs.pausa .blob { animation-play-state:paused; }
+  .wrs.pausa .wrbar i.ahora b, .wrs.pausa .h-blob, .wrs.pausa .h-collage, .wrs.pausa .h-burbuja { animation-play-state:paused; }
   @keyframes wrp { to { width:100%; } }
-  .wrtop { position:absolute; top:22px; left:16px; z-index:3; font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; opacity:.75; }
-  .wrx { position:absolute; top:16px; right:8px; z-index:4; background:none; border:0; color:#fff; font-size:24px; padding:4px 10px; opacity:.85; }
-  .wrc { position:absolute; inset:0; z-index:2; padding:62px 26px 34px; display:flex; flex-direction:column; justify-content:safe center; gap:13px; }
-  .wrc > * { animation:wrin .7s cubic-bezier(.2,.8,.2,1) both; }
-  .wrc > :nth-child(2) { animation-delay:.12s; } .wrc > :nth-child(3) { animation-delay:.24s; } .wrc > :nth-child(4) { animation-delay:.36s; }
-  .wrc > :nth-child(5) { animation-delay:.48s; } .wrc > :nth-child(n+6) { animation-delay:.6s; }
-  @keyframes wrin { from { opacity:0; transform:translateY(22px); filter:blur(6px); } }
-  .wrc .k { font-size:13px; opacity:.85; text-transform:uppercase; letter-spacing:.12em; font-weight:700; }
-  .wrc .n { font-size:min(104px,26vw); font-weight:900; line-height:.92; letter-spacing:-.04em; font-variant-numeric:tabular-nums;
-    background:linear-gradient(180deg,#fff 30%,rgba(255,255,255,.72)); -webkit-background-clip:text; background-clip:text; color:transparent; }
-  .wrc .t { font-size:31px; font-weight:850; line-height:1.08; letter-spacing:-.02em; }
-  .wrc .t.xl { font-size:min(54px,13vw); }
-  .wrc .s { font-size:17px; opacity:.92; line-height:1.45; } .wrc .s b { font-weight:800; }
-  .wrc .chip2 { align-self:flex-start; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.25); border-radius:99px; padding:6px 13px; font-size:13px; font-weight:600; }
-  .chips2 { display:flex; flex-wrap:wrap; gap:8px; }
-  .wrc ol { margin:0; padding:0; list-style:none; display:grid; grid-template-columns:minmax(0,1fr); gap:7px; }
-  .wrc ol li { display:flex; gap:10px; align-items:center; min-width:0; font-size:16px; background:rgba(0,0,0,.2); border-radius:12px; padding:6px 10px; }
-  .wrc ol li em { font-style:normal; font-weight:900; opacity:.55; width:18px; text-align:center; flex:none; }
-  .wrc ol li span { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .wrc ol li b { flex:none; font-weight:800; }
-  .wrc ol li img, .wrc ol li .ph { width:28px; height:42px; border-radius:6px; object-fit:cover; flex:none; background:rgba(255,255,255,.12); }
-  .wrc ol.caras li img, .wrc ol.caras li .ph { width:40px; height:40px; border-radius:50%; }
-  .poster { display:flex; justify-content:center; }
-  .poster img { width:min(36%,150px); aspect-ratio:2/3; object-fit:cover; border-radius:14px; box-shadow:0 24px 50px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.15);
-    transform:rotate(-3deg); animation:pop .9s cubic-bezier(.2,1.4,.3,1) both .15s; }
-  .poster.gr img { width:min(55%,220px); }
-  @keyframes pop { from { transform:rotate(-12deg) scale(.6); opacity:0; } }
-  .wrm { display:flex; align-items:flex-end; gap:5px; height:112px; }
-  .wrmt { font-size:15px; font-weight:700; margin-top:6px; } .wrmt b { font-size:20px; font-weight:900; margin-left:4px; }
-  .wrm em { font-style:normal; font-size:11px; font-weight:800; min-height:13px; }
-  .wrm div { flex:1; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:6px; height:100%; font-size:11px; opacity:.85; }
-  .wrm i { width:100%; height:var(--h); border-radius:6px 6px 3px 3px; background:rgba(255,255,255,.35); transform-origin:bottom; animation:crece .9s cubic-bezier(.2,.8,.2,1) both; }
-  .wrm i { opacity:.55; } .wrm div.max i { opacity:1; } .wrm div.max { opacity:1; font-weight:800; }
-  @keyframes crece { from { transform:scaleY(0); } }
-  .aro { width:min(62%,230px); align-self:center; }
+  /* cabecera bajo las barras: «está sonando» a la izquierda; altavoz y ✕ a la derecha */
+  .wrcab { position:absolute; z-index:6; top:calc(18px + env(safe-area-inset-top, 0px)); left:12px; right:2px; height:44px; display:flex; align-items:center; gap:2px; }
+  .wrx { flex:none; background:none; border:0; color:#fff; font-size:22px; padding:6px 12px; min-height:44px; }
+  .wrx:hover, .wrsonido:hover { opacity:.8; }
+  .wrsonido { flex:none; margin-left:auto; background:none; border:0; color:#fff; font-size:19px; padding:6px 10px; min-height:44px; }
+  .wrsuena { flex:0 1 auto; min-width:0; display:flex; align-items:center; gap:8px; padding:4px 10px 4px 4px; border-radius:999px; font-family:inherit;
+    background:rgba(0,0,0,.28); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); transition:opacity .3s; }
+  .wrsuena[hidden] { display:none; }
+  .wrsuena.mudo { opacity:.45; }
+  .wrsuena-p { width:28px; height:28px; flex:none; border-radius:6px; object-fit:cover; box-shadow:0 2px 8px rgba(0,0,0,.4); display:grid; place-items:center;
+    font-style:normal; font-size:13px; background:rgba(255,255,255,.15); }
+  .wrsuena-t { min-width:0; max-width:min(300px, 52vw); overflow:hidden; white-space:nowrap; font-size:13px; font-weight:700; line-height:1.2; }
+  .wrsuena-t > span { display:inline-block; }
+  .wrsuena-t:not(.largo) > span { max-width:100%; overflow:hidden; text-overflow:ellipsis; vertical-align:top; }
+  .wrsuena-t.largo { -webkit-mask-image:linear-gradient(90deg, transparent, #000 5% 92%, transparent); mask-image:linear-gradient(90deg, transparent, #000 5% 92%, transparent); padding-left:4px; }
+  .wrsuena-t.largo > span { animation:h-marquesina var(--t, 8s) linear infinite; }
+  @keyframes h-marquesina { 0%, 18% { transform:none; } 82%, 100% { transform:translateX(var(--x)); } }
+  .h-ondas { display:flex; align-items:flex-end; gap:2px; height:13px; flex:none; }
+  .h-ondas b { width:3px; height:100%; border-radius:1px; background:#fff; transform-origin:bottom; animation:h-onda .8s ease-in-out infinite alternate; }
+  .h-ondas b:nth-child(2) { animation-delay:-.35s; } .h-ondas b:nth-child(3) { animation-delay:-.6s; } .h-ondas b:nth-child(4) { animation-delay:-.15s; }
+  .wrsuena.parado .h-ondas b { animation:none; transform:scaleY(.3); }
+  @keyframes h-onda { from { transform:scaleY(.2); } to { transform:scaleY(1); } }
+  @media (prefers-reduced-motion: reduce) { .wrsuena-t > span { animation:none !important; } .h-ondas b { animation:none; transform:scaleY(.6); } }
+  /* fondo: degradado con los colores de la pantalla + tres manchas que se mueven despacio; si hay cartel, difuminado encima */
+  .h-diapo { position:absolute; inset:0; overflow:hidden; animation:h-aparecer .5s both;
+    background:linear-gradient(160deg, color-mix(in srgb, var(--c1) 24%, #04060b), color-mix(in srgb, var(--c2) 34%, #070912)); }
+  .h-scroll { position:absolute; inset:0; z-index:2; display:flex; padding:calc(72px + env(safe-area-inset-top, 0px)) 22px 34px; overflow-y:auto; overflow-x:hidden; scrollbar-width:none; }
+  .h-blob { position:absolute; width:80vmax; height:80vmax; border-radius:50%; opacity:.55; pointer-events:none; will-change:transform;
+    background:radial-gradient(circle, var(--c) 0, transparent 68%); }
+  .h-blob.b1 { --c:var(--c1); left:-30vmax; top:-30vmax; animation:h-flotar1 16s ease-in-out infinite alternate; }
+  .h-blob.b2 { --c:var(--c2); right:-35vmax; bottom:-35vmax; animation:h-flotar2 19s ease-in-out infinite alternate; }
+  .h-blob.b3 { --c:var(--c3); width:50vmax; height:50vmax; left:40%; top:45%; opacity:.3; animation:h-flotar3 13s ease-in-out infinite alternate; }
+  @keyframes h-flotar1 { to { transform:translate(18vmax, 14vmax) scale(1.15); } }
+  @keyframes h-flotar2 { to { transform:translate(-16vmax, -12vmax) scale(.9); } }
+  @keyframes h-flotar3 { to { transform:translate(-30vmax, -25vmax) scale(1.3); } }
+  /* cartel o foto con iniciales debajo: la imagen aparece cuando ha cargado; si falla, se quedan las iniciales */
+  .h-foto { position:relative; overflow:hidden; display:grid; place-items:center; flex:none; color:#fff;
+    background:radial-gradient(circle at 30% 25%, hsl(calc(var(--h) + 40) 70% 58%), transparent 62%), linear-gradient(135deg, hsl(var(--h) 60% 42%), hsl(calc(var(--h) + 120) 55% 20%)); }
+  .h-foto img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .6s ease; }
+  .h-foto.con-img img { opacity:1; }
+  .h-ini { font-weight:900; letter-spacing:-.04em; line-height:1; text-shadow:0 4px 24px rgba(0,0,0,.3); transition:opacity .4s; }
+  .h-foto.con-img .h-ini { opacity:0; }
+  .h-fondo { position:absolute; inset:-12%; background:none; animation:h-respirar 24s ease-in-out infinite alternate; }
+  .h-fondo .h-ini { display:none; }
+  .h-fondo img { filter:blur(44px) saturate(1.5) brightness(.6); transform:scale(1.15); }
+  .h-fondo.con-img img { transition-duration:1s; }
+  @keyframes h-respirar { to { transform:scale(1.08) rotate(2deg); } }
+  .h-diapo:has(.h-fondo.con-img) .h-blob { opacity:.18; }
+  .h-velo { position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(ellipse at 50% 42%, transparent 30%, rgba(0,0,0,.42)), linear-gradient(180deg, rgba(0,0,0,.3), transparent 22% 70%, rgba(0,0,0,.45)); }
+  /* portada: mosaico de carteles inclinado que se desliza despacio */
+  .h-collage { position:absolute; inset:-30% -20%; display:grid; grid-template-columns:repeat(6, clamp(84px, 13vw, 180px)); gap:clamp(10px, 2vw, 18px); place-content:center;
+    transform:rotate(-14deg); opacity:.45; animation:h-deslizar 30s linear infinite alternate; pointer-events:none; }
+  .h-diapo:has(.h-collage) .h-velo { background:radial-gradient(ellipse at 50% 50%, rgba(0,0,0,.66), rgba(0,0,0,.25) 75%); }
+  .h-tesela { aspect-ratio:2/3; border-radius:12px; box-shadow:0 18px 40px rgba(0,0,0,.45); }
+  .h-tesela .h-ini { font-size:clamp(20px, 4vw, 40px); }
+  @keyframes h-deslizar { from { transform:rotate(-14deg) translateY(4%); } to { transform:rotate(-14deg) translateY(-8%); } }
+  .h-centro { position:relative; z-index:1; width:100%; max-width:640px; margin:auto; text-align:center; }  /* margin:auto: centrada y, si no cabe, se desplaza */
+  /* entrada escalonada: cada bloque un poco después del anterior (--i lo pone el JS) */
+  .h-centro > * { animation:h-subir .75s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(var(--i, 0) * 110ms + 80ms); }
+  .h-centro > .h-portada, .h-centro > .h-cara.grande, .h-centro > .h-perfil { animation-name:h-crecer; animation-duration:.9s; }
+  @keyframes h-subir { from { opacity:0; transform:translateY(26px) scale(.97); } to { opacity:1; transform:none; } }
+  @keyframes h-crecer { from { opacity:0; transform:scale(.82) translateY(18px); } to { opacity:1; transform:none; } }
+  @keyframes h-aparecer { from { opacity:0; } to { opacity:1; } }
+  .h-pre { font-size:14px; font-weight:800; letter-spacing:.2em; text-transform:uppercase; opacity:.78; }
+  .h-post { font-size:clamp(17px, 2.6vw, 21px); font-weight:500; margin-top:6px; opacity:.9; text-wrap:balance; }
+  .h-grande { font-size:clamp(72px, 22vw, 180px); font-weight:900; line-height:.95; letter-spacing:-.045em; margin:12px 0 8px; overflow-wrap:anywhere;
+    font-variant-numeric:tabular-nums; text-shadow:0 8px 40px rgba(0,0,0,.3); }
+  .h-grande.texto { font-size:clamp(34px, 8.5vw, 72px); letter-spacing:-.025em; font-weight:850; line-height:1.02; text-wrap:balance; }
+  .h-d { margin-top:12px; font-size:16px; opacity:.92; text-wrap:balance; } .h-d b { font-weight:800; font-size:19px; }
+  .h-pista { margin-top:40px; font-size:13px; opacity:.6; }
+  .h-sub { margin-top:24px; font-size:13px; font-weight:800; opacity:.75; text-transform:uppercase; letter-spacing:.14em; }
+  /* cifras en tarjetas */
+  .h-datos { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; margin:26px auto 0; max-width:520px; }
+  .h-dato { background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.14); border-radius:var(--redondo); padding:16px 14px; text-align:left;
+    display:flex; flex-direction:column; gap:2px; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+  .h-dato > b { font-size:clamp(28px, 6vw, 40px); font-weight:900; letter-spacing:-.03em; font-variant-numeric:tabular-nums; } .h-dato > span { font-size:13px; opacity:.8; }
+  .h-dato > i { width:22px; height:4px; border-radius:2px; background:var(--c, #fff); margin-bottom:8px; }
+  /* personas: la primera en grande (foto redonda) y el resto en lista con su cara */
+  .h-cara { width:44px; height:44px; border-radius:50%; box-shadow:0 4px 14px rgba(0,0,0,.35); }
+  .h-cara .h-ini { font-size:15px; }
+  .h-cara.grande { width:min(200px, 46vw, 26vh); height:auto; aspect-ratio:1; margin:18px auto 14px; box-shadow:0 0 0 4px rgba(255,255,255,.14), 0 30px 70px rgba(0,0,0,.5); }
+  .h-cara.grande .h-ini { font-size:clamp(44px, 11vw, 72px); }
+  .h-cara.grande.peq { width:min(150px, 38vw, 18vh); margin:8px auto 10px; }  /* con «Las caras que más viste» debajo: que quepa todo sin desplazar */
+  .h-ranking { list-style:none; counter-reset:r var(--desde, 1); padding:0; margin:18px auto 0; max-width:440px; text-align:left; display:grid; gap:4px; }
+  .h-ranking li { display:flex; align-items:center; gap:12px; padding:8px 10px; border-radius:10px; background:rgba(255,255,255,.07); font-size:17px; font-weight:700; counter-increment:r; }
+  .h-ranking li::before { content:counter(r); width:1.2em; font-weight:900; opacity:.55; text-align:center; }
+  .h-ranking li > span:not(.h-ini) { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .h-ranking li > b { opacity:.85; font-weight:800; font-variant-numeric:tabular-nums; }
+  .h-ranking .h-mini { width:34px; height:51px; border-radius:6px; box-shadow:none; } .h-ranking .h-mini .h-ini { font-size:12px; }
+  .h-chips { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:16px; }
+  .h-chips span { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.2); border-radius:999px; padding:6px 13px; font-size:15px; font-weight:600; }
+  /* lo del año (peli, serie, anime, manga): cartel grande con sombra y miniaturas del 2.º al 5.º */
+  .h-portada { width:min(230px, 52vw, 34vh); aspect-ratio:2/3; margin:18px auto 18px; border-radius:var(--redondo);
+    box-shadow:0 0 0 1px rgba(255,255,255,.1), 0 30px 80px rgba(0,0,0,.55), 0 10px 24px rgba(0,0,0,.35); }
+  .h-portada .h-ini { font-size:clamp(48px, 13vw, 84px); }
+  .h-titulo { font-size:clamp(24px, 6vw, 40px); font-weight:850; letter-spacing:-.02em; line-height:1.1; overflow-wrap:anywhere; text-wrap:balance; }
+  .h-mini { width:60px; aspect-ratio:2/3; border-radius:8px; box-shadow:0 8px 20px rgba(0,0,0,.4); } .h-mini .h-ini { font-size:18px; }
+  .h-fila { display:flex; justify-content:center; gap:12px; margin-top:22px; }
+  .h-fila-c { width:72px; display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .h-fila-c > span { font-size:12px; font-weight:600; opacity:.85; width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .h-fila-c > small { font-size:11px; opacity:.7; margin-top:-4px; }
+  /* mosaico de carteles (pelis del año…) */
+  .h-mosaico { display:grid; grid-template-columns:repeat(var(--n, 5), minmax(0, 1fr)); gap:10px; margin:24px auto 6px; max-width:520px; }
+  .h-mosaico .h-foto { width:100%; aspect-ratio:2/3; border-radius:10px; box-shadow:0 14px 34px rgba(0,0,0,.45); }
+  .h-mosaico .h-ini { font-size:clamp(16px, 4vw, 28px); }
+  .h-centro .h-mosaico > *, .h-centro .h-fila > * { animation:h-crecer .7s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(var(--k) * 80ms + 300ms); }
+  .h-mosaico > :nth-child(even) { translate:0 14px; }
+  /* columnas (mes a mes, horas del día): crecen al abrir la pantalla (.lista) */
+  .h-meses { display:grid; grid-template-columns:repeat(var(--n, 12), minmax(0, 1fr)); gap:clamp(3px, 1vw, 6px); align-items:end; height:clamp(130px, 22vh, 180px); margin:22px auto 0; max-width:560px; }
+  .h-meses.bajo { height:96px; margin-top:12px; gap:3px; }
+  .h-mes { display:flex; flex-direction:column; align-items:center; gap:4px; height:100%; min-width:0; }
+  .h-mes > div { flex:1; width:100%; display:flex; flex-direction:column; justify-content:flex-end; }
+  .h-mes i { display:block; width:100%; height:0; background:var(--c, rgba(255,255,255,.4)); opacity:.6; transition:height .9s cubic-bezier(.2,.8,.2,1); transition-delay:calc(var(--i) * 50ms + 250ms); }
+  .h-mes i:first-child { border-radius:6px 6px 0 0; } .h-mes i:last-child { border-bottom-left-radius:2px; border-bottom-right-radius:2px; }
+  .h-mes.top i { opacity:1; box-shadow:0 0 22px color-mix(in srgb, var(--c, #fff) 60%, transparent); }
+  .lista .h-mes i { height:max(var(--h), 2px); }
+  .h-mes b { font-size:11px; font-weight:700; opacity:.9; min-height:14px; white-space:nowrap; } .h-mes span { font-size:11px; opacity:.75; }
+  .h-leyenda { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:10px; font-size:13px; opacity:.85; }
+  .h-leyenda span::before { content:""; display:inline-block; width:10px; height:10px; border-radius:3px; background:var(--c); margin-right:6px; vertical-align:-1px; }
+  /* barras horizontales (días de la semana) */
+  .h-hbarras { margin:18px auto 0; max-width:440px; display:grid; gap:7px; text-align:left; }
+  .h-hb { display:grid; grid-template-columns:44px 1fr 44px; gap:10px; align-items:center; font-size:14px; font-weight:700; }
+  .h-hb > div { height:12px; background:rgba(255,255,255,.12); border-radius:6px; overflow:hidden; }
+  .h-hb i { display:block; height:100%; width:0; background:rgba(255,255,255,.55); border-radius:6px; transition:width 1s cubic-bezier(.2,.8,.2,1) .3s; }
+  .h-hb.top i { background:#fff; } .lista .h-hb i { width:var(--w); } .h-hb b { text-align:right; font-variant-numeric:tabular-nums; }
+  /* calendario del año: un cuadrito por día; se encienden semana a semana y la racha brilla */
+  .h-cal { display:grid; grid-template-rows:repeat(7, 1fr); grid-auto-flow:column; grid-auto-columns:1fr; gap:2px; margin:22px auto 0; max-width:620px; aspect-ratio:53/7; }
+  .h-cal i { border-radius:2px; background:rgba(255,255,255,.08); opacity:0; transform:scale(.4); transition:opacity .4s, transform .4s; transition-delay:calc(var(--s) * 22ms + 200ms); }
+  .h-cal i.v { background:color-mix(in srgb, var(--c1) calc(35% + var(--p) * 65%), rgba(255,255,255,.15)); }
+  .h-cal i.r { background:#fff; box-shadow:0 0 8px rgba(255,255,255,.8); }
+  .h-cal i.x { visibility:hidden; }
+  .lista .h-cal i { opacity:1; transform:none; }
+  .h-calm { display:grid; grid-template-columns:repeat(12, 1fr); max-width:620px; margin:4px auto 0; font-size:10px; opacity:.6; text-align:left; }
+  /* aro (anime frente a series) */
+  .aro { width:min(56%,210px); display:block; margin:18px auto 4px; }
   .aro circle { fill:none; stroke-width:12; } .aro .fondo { stroke:rgba(255,255,255,.18); }
-  .aro .valor { stroke:#fff; stroke-linecap:round; transition:stroke-dasharray 1.2s cubic-bezier(.2,.8,.2,1); }
+  .aro .valor { stroke:var(--c, #fff); stroke-linecap:round; transition:stroke-dasharray 1.2s cubic-bezier(.2,.8,.2,1); }
   .aro text { fill:#fff; font-size:22px; font-weight:900; }
-  .collage { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; transform:rotate(-2deg); margin:0 8%; }
-  .collage img { width:100%; aspect-ratio:2/3; object-fit:cover; border-radius:7px; box-shadow:0 8px 20px rgba(0,0,0,.45); }
-  .wrg { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-  .wrg div { background:rgba(0,0,0,.28); border:1px solid rgba(255,255,255,.1); border-radius:12px; padding:7px 11px; font-size:12px; opacity:.95; }
-  .wrg b { display:block; font-size:21px; font-weight:900; letter-spacing:-.02em; }
-  .wrfirma { font-size:11px; letter-spacing:.14em; text-transform:uppercase; opacity:.6; text-align:center; }
-  @media (prefers-reduced-motion:reduce) { .wrc > *, .poster img, .wrm i, .blob { animation:none !important; } }
+  /* géneros como burbujas que flotan */
+  .h-burbujas { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:10px; margin:24px auto 0; max-width:560px; }
+  .h-burbuja { width:var(--d); height:var(--d); border-radius:50%; display:grid; place-items:center; padding:calc(var(--d) * .13); text-align:center; font-weight:800; line-height:1.1;  /* el texto dentro del círculo, no en sus bordes */
+    font-size:calc(var(--d) / 7.5); background:radial-gradient(circle at 32% 28%, rgba(255,255,255,.4), transparent 58%), color-mix(in srgb, var(--c) 70%, #111);
+    box-shadow:0 14px 34px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.2); overflow-wrap:anywhere; animation:h-burbujear 5s ease-in-out infinite alternate; animation-delay:calc(var(--k) * -.9s); }
+  .h-burbuja small { display:block; font-size:.75em; font-weight:600; opacity:.8; }
+  @keyframes h-burbujear { to { transform:translateY(-8px) scale(1.03); } }
+  .h-centro > .h-burbujas { animation-name:h-crecer; }
+  /* países: el mapa con los del año encendidos */
+  .h-mapa { width:100%; max-width:620px; margin:18px auto 0; display:block; }
+  .h-mapa path { fill:rgba(255,255,255,.1); stroke:rgba(0,0,0,.25); stroke-width:.4; }
+  .h-mapa path.on { fill:var(--c1); filter:drop-shadow(0 0 6px var(--c1)); }
+  .h-mapa circle { fill:var(--c1); stroke:#fff; stroke-width:.8; }
+  /* perfil del año: tarjeta con icono grande */
+  .h-perfil { margin:22px auto 6px; max-width:440px; padding:30px 24px 26px; border-radius:24px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.18);
+    box-shadow:0 30px 80px rgba(0,0,0,.4); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+  .h-perfil .ico { font-size:clamp(64px, 18vw, 110px); line-height:1; filter:drop-shadow(0 10px 30px rgba(0,0,0,.4)); }
+  .h-perfil .t { font-size:clamp(30px, 8vw, 52px); font-weight:900; letter-spacing:-.025em; line-height:1.05; margin-top:14px; text-wrap:balance; }
+  .h-perfil .s { font-size:17px; opacity:.88; margin-top:8px; text-wrap:balance; }
+  /* tarjeta final (la que se guarda como imagen) */
+  .h-poster { max-width:470px; margin:0 auto; padding:22px; border-radius:24px; text-align:left; background:rgba(10,12,20,.55); border:1px solid rgba(255,255,255,.16);
+    box-shadow:0 30px 90px rgba(0,0,0,.5); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
+  .h-poster-cab { display:flex; align-items:center; gap:8px; font-size:14px; } .h-poster-cab img { width:24px; height:24px; }
+  .h-poster-cab span { opacity:.75; } .h-poster-anio { margin-left:auto; font-size:28px; font-weight:900; opacity:1 !important; letter-spacing:-.03em; }
+  .h-poster-tira { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:7px; margin:16px 0 14px; }
+  .h-poster-tira .h-foto { width:100%; aspect-ratio:2/3; border-radius:8px; } .h-poster-tira .h-ini { font-size:18px; }
+  .h-poster-perfil { font-size:24px; font-weight:900; letter-spacing:-.02em; margin-bottom:12px; }
+  .h-rejilla { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .h-rejilla > div { background:rgba(255,255,255,.08); border-radius:12px; padding:10px 12px; }
+  .h-rejilla > div:only-child { grid-column:1 / -1; }  /* una sola cifra (un año solo de manga): a lo ancho, sin hueco al lado */
+  .h-rejilla .v { font-size:26px; font-weight:900; letter-spacing:-.03em; font-variant-numeric:tabular-nums; } .h-rejilla .k { font-size:12px; opacity:.75; }
+  .h-poster-cols { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:6px 14px; margin-top:14px; font-size:14px; }
+  .h-poster-cols .k { font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; opacity:.65; }
+  .h-poster-cols .v { font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .h-guardar { display:block; margin:18px auto 0; background:#fff; color:#111; border:0; border-radius:999px; padding:12px 26px; font-size:16px; font-weight:800; min-height:44px; cursor:pointer; }
+  .h-guardar:hover { background:#e9e9e9; } .h-guardar:disabled { opacity:.6; }
+  /* «Resumen del año» en la página: cabecera con los carteles del año, cifras en tarjetas y lo mejor con su cartel */
+  .anioHero { position:relative; overflow:hidden; border-radius:16px; margin-top:12px; color:#fff; isolation:isolate;
+    background:linear-gradient(135deg, color-mix(in srgb, var(--c1) 30%, #06080d), color-mix(in srgb, var(--c2) 42%, #0a0d16)); }
+  .anioHero .h-fondo { animation:none; inset:-25%; }
+  .anioHero .h-velo { background:linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,.12)); }
+  .anioHeroIn { position:relative; z-index:1; display:flex; align-items:center; gap:18px 28px; padding:22px 24px 26px; flex-wrap:wrap; }
+  .anioHeroT { flex:1 1 200px; }
+  .anioY { font-size:clamp(56px, 9vw, 92px); font-weight:900; letter-spacing:-.045em; line-height:.95; margin:6px 0 14px; font-variant-numeric:tabular-nums; }
+  .anioHero .h-guardar { margin:0; }
+  .anioTira { flex:1 1 280px; display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:10px; max-width:460px; }
+  .anioTira .h-foto { aspect-ratio:2/3; border-radius:10px; box-shadow:0 14px 30px rgba(0,0,0,.5); } .anioTira .h-ini { font-size:clamp(14px, 3vw, 22px); }
+  .anioTira > :nth-child(even) { translate:0 10px; }
+  .anioDatos { display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:10px; margin:14px 0 16px; }
+  .anioDato { background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:12px 14px; display:flex; flex-direction:column; gap:2px; }
+  .anioDato::before { content:""; width:22px; height:4px; border-radius:2px; background:var(--c); margin-bottom:6px; }
+  .anioDato b { font-size:26px; font-weight:850; letter-spacing:-.02em; font-variant-numeric:tabular-nums; line-height:1.1; } .anioDato span { font-size:12px; color:var(--muted); }
+  ol.anioLista { list-style:none; margin:8px 0 14px; padding:0; display:grid; gap:7px; }
+  .anioLista li { display:flex; align-items:center; gap:10px; font-size:13.5px; min-width:0; }
+  .anioLista .h-foto { width:30px; aspect-ratio:2/3; border-radius:5px; } .anioLista .h-ini { font-size:11px; }
+  .anioLista span { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .anioLista b { font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .vbars .b i + i { border-radius:0; }
+  @media (prefers-reduced-motion:reduce) {
+    .h-diapo, .h-centro > *, .h-blob, .h-fondo, .h-collage, .h-burbuja, .h-mosaico > *, .h-fila > * { animation:none !important; }
+    .h-mes i, .h-hb i, .h-cal i, .aro .valor { transition:none !important; }
+  }
   .guia { position:fixed; inset:0; background:rgba(0,0,0,.6); display:none; place-items:center; z-index:30; padding:16px; }
   .guia.on { display:grid; }
   .gcaja { background:var(--panel); border:1px solid var(--line); border-radius:16px; width:min(440px,100%); padding:26px 22px 16px; text-align:center; position:relative; }
@@ -335,7 +504,7 @@
     header .wrap { height:auto; flex-wrap:wrap; gap:4px 10px; padding-top:8px; }
     .logo { white-space:nowrap; } .logo img { width:24px; height:24px; }
     nav { order:3; width:calc(100% + 24px); margin:0 -12px; padding:0 8px 6px; overflow-x:auto; scrollbar-width:none; } nav::-webkit-scrollbar { display:none; }
-    nav button { flex:none; padding:8px 12px; }
+    nav { gap:2px; } nav button { flex:none; padding:8px 9px; }  /* las cuatro pestañas caben sin cortar «Configuración» */
     #bOff { margin-left:auto; }
     .cards { grid-template-columns:1fr 1fr; gap:8px; margin:12px 0; } .card { padding:9px 11px; } .card h3 { font-size:11.5px; } .card .v { font-size:14px; } .card .s { font-size:11.5px; }
     .steps { padding:12px; gap:14px; flex-direction:column; align-items:stretch; }
@@ -362,11 +531,51 @@
     .chart { padding:12px; } .calor { grid-template-columns:30px repeat(24, minmax(0,1fr)); gap:1px; font-size:9px; }
     .box { padding:14px; max-height:90vh; } .cfg { padding:12px; }
   }
+  /* ── sistema de diseño (igual que Chronify): mismas tarjetas, botones, chips y huecos en todas las pestañas ── */
+  :root { --radio:12px; --radio-p:8px; --hueco:12px; --sombra:0 1px 2px rgba(0,0,0,.35), 0 6px 18px rgba(0,0,0,.18);
+    --toque:44px; --r:var(--radio); color-scheme:dark; }
+  .card, .stile, .chart, .steps, .group, .app, .idioma, .sinc, .cfg, .bienv, .box, .empty, .curio, .tres .col { border-radius:var(--radio); }
+  .card, .stile, .chart, .steps, .group, .app, .idioma, .sinc, .cfg, .bienv, .box { box-shadow:var(--sombra); }
+  .cards { gap:var(--hueco); } .idioma, .sinc { margin-top:var(--hueco); } .appsg { gap:var(--hueco); }
+  /* botones: uno principal por pantalla (azul; Aplicar en verde cuando toca); el resto secundario, discreto */
+  button { border-radius:var(--radio-p); min-height:36px; }
+  button.pri:hover:not(:disabled), button.danger:hover:not(:disabled) { filter:brightness(1.08); }
+  input, select { border-radius:var(--radio-p); min-height:36px; }
+  .chip { border-radius:999px; }
+  .sttit { font-size:15px; font-weight:600; color:var(--muted); letter-spacing:.1px; }
+  details.avz > summary, details.info > summary, details.spc > summary { padding:6px 0; line-height:20px; }
+  /* estados vacíos: qué falta y un botón para arreglarlo */
+  .empty .acc { margin-top:14px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+  .empty b.neutro { color:var(--text); }
+  /* Revisión: los pasos (Revisar → Elegir → Simular → Aplicar) con el que toca resaltado */
+  .flujo { display:flex; align-items:center; gap:4px; font-size:12.5px; color:var(--muted); flex-wrap:nowrap; white-space:nowrap; }
+  .flujo span { display:inline-flex; align-items:center; gap:5px; padding:3px 8px; border-radius:999px; }
+  .flujo span i { font-style:normal; width:18px; height:18px; border-radius:50%; display:grid; place-items:center; font-size:11px; border:1px solid var(--line); }
+  .flujo span.ya { color:var(--ok); } .flujo span.ya i { border-color:var(--ok); }
+  .flujo span.ahora { color:var(--text); background:var(--panel2); font-weight:650; } .flujo span.ahora i { background:var(--acc); border-color:var(--acc); color:#04121c; }
+  .flujo b { color:var(--line); font-weight:400; }
+  .step.ahora .num { background:var(--acc); border-color:var(--acc); color:#04121c; font-weight:700; }
+  .actionbar .info { font-size:13px; }
+  /* móvil: zonas táctiles de 44 px, filas de chips que se desplazan a lo ancho y nada más ancho que la pantalla */
+  @media (max-width:700px) {
+    body { overflow-x:hidden; }
+    button, select, input:not([type=checkbox]):not([type=radio]), nav button, .seg2 button, .stsel button, .seg label { min-height:var(--toque); }
+    .seg label { display:inline-flex; align-items:center; }
+    .chip { min-height:var(--toque); display:inline-flex; align-items:center; }
+    .chips:not(.cats) { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; padding-bottom:2px; -webkit-overflow-scrolling:touch; }
+    .chips::-webkit-scrollbar { display:none; } .chips:not(.cats) .chip { flex:none; white-space:nowrap; }
+    details.avz > summary, details.info > summary, details.spc > summary, .app details > summary { padding:12px 0; line-height:20px; }
+    .sinc input, .sinc input.codigo { max-width:none; }
+    .sinc a.mini { min-height:var(--toque); display:inline-flex; align-items:center; }
+    .flujo { grid-column:1 / -1; justify-content:space-between; font-size:12px; } .flujo b { display:none; } .flujo span { padding:3px 6px; }
+    .sopc { display:grid; grid-template-columns:minmax(0,1fr); width:100%; } .sopc button { text-align:left; }
+    .row > * { max-width:100%; min-width:0; }
+  }
 </style>
 </head>
 <body>
 <div id="cerrado" style="display:none;position:fixed;inset:0 0 auto 0;z-index:99;padding:10px;text-align:center;background:#7a1f1f;color:#fff">
-  Tri-Sync está cerrado (se apaga al cerrar la pestaña). Ábrelo otra vez con el acceso directo <b>Tri-Sync</b>.</div>
+  UniSync está cerrado (se apaga al cerrar la pestaña). Ábrelo otra vez con el acceso directo <b>UniSync</b>.</div>
 <div id="upd" class="hidden" style="background:#1d3a24;color:#dff5e4;padding:10px 16px;text-align:center;font-size:14px">
   <b>Nueva versión <span id="updV"></span> disponible</b> (tienes la <span id="updA"></span>) ·
   <a id="updN" href="#" target="_blank" style="color:#9fe0b0">ver cambios</a> ·
@@ -374,10 +583,10 @@
   <button onclick="$('upd').classList.add('hidden')">Luego</button>
   <div id="updM" style="margin-top:6px"></div></div>
 <header><div class="wrap">
-  <div class="logo"><img src="/logo.svg?v=2" alt=""><b>Tri<span>-Sync</span></b></div>
+  <div class="logo"><img src="/logo.svg?v=2" alt=""><b>Uni<span>Sync</span></b></div>
   <nav><button id="tRev" class="on" onclick="vista('rev')">Revisión</button><button id="tHist" onclick="vista('hist')">Historial</button><button id="tStats" onclick="vista('stats')">Estadísticas</button><button id="tCfg" onclick="vista('cfg')">Configuración</button></nav>
   <div class="hstat" id="hstat"></div>
-  <button id="bOff" onclick="apagarApp()" title="Cierra Tri-Sync ya (también se apaga solo al cerrar la pestaña)">⏻ Apagar</button>
+  <button id="bOff" onclick="apagarApp()" title="Cierra UniSync ya (también se apaga solo al cerrar la pestaña)">⏻ Apagar</button>
 </div></header>
 
 <!-- ============ REVISIÓN ============ -->
@@ -386,16 +595,16 @@
   <div class="cards" id="cards"></div>
 
   <div class="steps" id="pasos">
-    <div class="step"><span class="num">1</span><div class="stxt"><b>Exports</b><span>descárgalos y, si hace falta, impórtalos</span></div>
+    <div class="step" id="pasoEx"><span class="num">1</span><div class="stxt"><b>Exports</b><span>descárgalos y, si hace falta, impórtalos</span></div>
       <div class="sbtn">
         <button id="bExDx" title="Casi nunca: la API ya da las fechas. Solo para detectar marcas que quites en Dixmax" onclick="window.open('https://playmax.mx/settings.php?module=profile&mode=my_data')">Dixmax <small>(opcional)</small> ↗</button>
         <button id="bExLb" onclick="window.open('https://letterboxd.com/settings/data/')">Letterboxd ↗</button>
-        <button class="imp" onclick="$('fImp').click()" title="Elige el zip del export de Dixmax o de Letterboxd (en el PC también vale dejarlo en Descargas)">⤓ Importar export…</button>
+        <button class="imp" onclick="$('fImp').click()" title="Elige el zip de tu export (en el PC también vale dejarlo en Descargas)">⤓ Importar export…</button>
         <input type="file" id="fImp" accept=".zip,application/zip" class="hidden" onchange="importar(this)"></div></div>
-    <div class="step"><span class="num">2</span><div class="stxt"><b>Revisar</b><span>compara tus apps y te enseña lo que no cuadra</span></div>
+    <div class="step"><span class="num" id="numRev">2</span><div class="stxt"><b>Revisar</b><span>compara tus apps y te enseña lo que no cuadra</span></div>
       <div class="sbtn">
-        <button class="pri" id="bRev" onclick="revisar('rapida')" title="~5-15 s: solo lo nuevo (diario de Serializd, series de Dixmax en las que has visto algo o ha salido un episodio, y tu lista de AniList)">Revisión rápida</button>
-        <button id="bRevC" onclick="revisar('completa')" title="~1 min: todo desde cero (detecta borrados y episodios nuevos de Dixmax por la API)">Completa</button></div></div>
+        <button class="pri" id="bRev" onclick="revisar('rapida')" title="~5-15 s: solo lo nuevo de tus apps">Revisión rápida</button>
+        <button id="bRevC" onclick="revisar('completa')" title="~1 min: todo desde cero (detecta también lo que hayas borrado)">Completa</button></div></div>
     <div class="sprog"><div id="prog"></div><div class="bar" id="bar"><i></i></div></div>
   </div>
 
@@ -415,39 +624,73 @@
 <div id="vCfg" class="wrap hidden">
   <div class="idioma"><div><b>Idioma</b><div class="h">La app en español o en inglés.</div></div>
     <div class="seg2 no-i18n"><button id="lEs" onclick="cambiarIdioma('es')">Español</button><button id="lEn" onclick="cambiarIdioma('en')">English</button></div></div>
-  <div class="idioma"><div><b>Revisar al abrir</b><div class="h">Al abrir la app hace sola una revisión rápida si la última tiene más de 2 horas: lo que hayas cambiado en una web (una nota en Dixmax…) sale listo para pasarlo a las demás con Aplicar. Nunca aplica nada sola.</div></div>
-    <div class="seg2"><button id="arSi" onclick="autoRev(true)">Sí</button><button id="arNo" onclick="autoRev(false)">No</button></div></div>
-  <h3 class="sttit">Tus aplicaciones</h3>
-  <p class="nota" style="color:var(--muted);margin:-4px 0 12px">Conecta solo las que uses, en cualquier combinación. Dixmax es la única que lleva pelis, series y anime: si la tienes, todo se compara con ella. Sin Dixmax, AniList se cruza con Serializd (series de anime) y con Letterboxd (pelis de anime); Letterboxd y Serializd no tienen nada en común (pelis frente a series). Con una sola app ya tienes estadísticas.</p>
-  <div class="appsg" id="appsG"></div>
-  <details class="avz"><summary>Avanzado</summary><div class="cfg" id="cfgForm"></div></details>
-  <div style="display:flex;gap:10px;margin:14px 0;flex-wrap:wrap">
-    <button class="pri" onclick="guardarCfg()">Guardar</button>
-    <button onclick="probar()">Probar conexiones</button>
-    <span id="cfgMsg" style="align-self:center"></span>
+
+  <!-- Sincronizar: elige con qué y salen solo los pasos de este dispositivo -->
+  <div class="sinc" id="sincro">
+    <b class="stit">Sincronizar</b>
+    <div class="h">Junta tus datos con tus otros dispositivos. Nunca pasa por internet.</div>
+    <div class="sque"><span class="h">¿Con qué?</span>
+      <div class="sopc"><button id="sCable" onclick="sincModo('cable')">📱 Móvil por cable</button><button id="sWifi" onclick="sincModo('wifi')">📶 Otro dispositivo por Wi-Fi</button></div></div>
+    <div id="pCable" class="spanel hidden">
+      <div class="solo-pc">
+        <ol class="spasos"><li>Conecta el Android por cable USB, con la depuración USB activada.</li>
+          <li>Pulsa Sincronizar. Si aquí hay una versión más nueva, también se la instala.</li></ol>
+        <button class="pri" id="bCable" onclick="pasarMovil()">📱 Sincronizar</button>
+        <div id="movInfo" class="sres"></div></div>
+      <div class="solo-movil h" id="cableMovil">Conecta el móvil al PC y pulsa allí Sincronizar → Móvil por cable.</div>
+    </div>
+    <div id="pWifi" class="spanel hidden">
+      <div class="solo-movil" id="wfRecibeM">
+        <button class="pri grande" id="wfEsperarM" onclick="wifiEsperar()">Recibir conexión (2 min)</button>
+        <a href="#" class="mini" id="wfVerCon" onclick="verConectar();return false">Conectar a otro ▸</a></div>
+      <div id="wfEspera"></div>
+      <div id="wfConecta">
+        <ol class="spasos"><li>En el otro dispositivo abre Configuración → Sincronizar → Recibir conexión.</li>
+          <li>Escribe aquí el código que te enseña.</li></ol>
+        <div id="wfBusca" class="h"></div>
+        <div class="fila"><input id="wfCod" class="codigo no-i18n" placeholder="XXXXX-XXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" oninput="formatoCodigo(this)">
+          <button class="pri" id="wfConectar" onclick="wifiConectar()">Conectar a otro</button></div>
+        <div class="fila hidden" id="wfDirFila"><input id="wfDir" placeholder="192.168.1.20:8767" autocomplete="off" inputmode="url">
+          <span class="h">Dirección que enseña el otro (si no se encuentra solo)</span></div>
+      </div>
+      <details class="solo-pc spc" id="wfPcRecibe"><summary>Otro PC u otro caso: que este PC reciba</summary>
+        <div class="h">Si Windows pregunta por el cortafuegos, acepta Redes privadas.</div>
+        <button id="wfEsperar" onclick="wifiEsperar()">Recibir conexión (2 min)</button></details>
+      <div class="h hidden" id="wfIosPermiso">iPhone te pedirá permiso para la red local: pulsa Permitir.</div>
+    </div>
+    <div id="wfEstado" class="sres"></div>
+    <details class="info"><summary>ⓘ Cómo funciona</summary>
+      <p>Junta en los dos sentidos tus ajustes, reglas, caché, historial y el export más nuevo de cada web. Si cambias lo mismo en los dos, gana el cambio más reciente.</p>
+      <p>Por cable: solo el PC con un Android (depuración USB). Por Wi-Fi: cualquier pareja (PC, Android o iPhone) en la misma red. Uno recibe y enseña un código; el otro lo encuentra solo en tu red y solo hay que escribir el código.</p>
+      <p>Va cifrado con el código, que solo sirve esos 2 minutos; con 5 intentos fallidos se cierra. Úsalo en tu Wi-Fi de casa, no en redes públicas.</p></details>
   </div>
+
+  <div class="idioma"><div><b>Revisar al abrir</b><div class="h">Al abrir, revisa sola si hace más de 2 h de la última. Nunca aplica nada sola.</div></div>
+    <div class="seg2"><button id="arSi" onclick="autoRev(true)">Sí</button><button id="arNo" onclick="autoRev(false)">No</button></div></div>
+
+  <div class="sthead"><h3 class="sttit">Tus aplicaciones</h3><button onclick="probar()">Probar conexiones</button></div>
+  <p class="nota" style="color:var(--muted);margin:-4px 0 6px">Conecta solo las que uses. Con una sola ya tienes estadísticas.</p>
+  <details class="info" style="margin:0 0 12px"><summary>ⓘ Cómo funciona</summary>
+    <p>Dixmax es la única que lleva pelis, series y anime: si la tienes, todo se compara con ella.</p>
+    <p>Sin Dixmax, AniList se cruza con Serializd (series de anime) y con Letterboxd (pelis de anime); Letterboxd y Serializd no tienen nada en común (pelis frente a series).</p>
+    <p>Lo que escribas se guarda solo al salir de cada campo.</p></details>
   <div id="probar"></div>
-  <div style="margin-top:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-    <span id="verInfo">Versión…</span><button onclick="version(true)">Buscar actualizaciones</button></div>
-  <div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap"><button onclick="abrirGuia(0)">Ver la guía de inicio</button>
-    <button onclick="novedades(true)">Novedades de esta versión</button></div>
-  <div class="sinc"><b>Sincronizar con tus otros dispositivos</b><div class="h">Junta en los dos sentidos tus ajustes, reglas, caché, historial y el export más nuevo de cada web. Si cambias lo mismo en los dos, gana el cambio más reciente. Nunca pasa por internet.</div>
-    <div class="fila solo-pc"><button onclick="pasarMovil()" title="Por el cable USB (adb), nunca por internet">📱 Por USB</button>
-      <span id="movInfo" class="h" style="flex:1 1 220px;margin:0">Android conectado por cable, con la depuración USB activada. Si aquí hay una versión más nueva compilada, se la instala.</span></div>
-    <div class="fila"><button id="wfEsperar" onclick="wifiEsperar()">📶 Esperar por Wi-Fi (2 min)</button></div>
-    <div id="wfEspera"></div>
-    <div class="fila"><input id="wfDir" placeholder="192.168.1.20:8767" autocomplete="off">
-      <input id="wfCod" placeholder="código" autocomplete="off" autocapitalize="characters" style="flex-basis:120px">
-      <button class="pri" id="wfConectar" onclick="wifiConectar()">Conectar por Wi-Fi</button></div>
-    <div id="wfEstado" class="h"></div>
-    <div class="h" style="margin-top:8px">Uno espera y el otro escribe la dirección y el código que enseña. Mejor que espere el móvil y conecte el PC. Va cifrado con el código, que solo sirve esos 2 minutos; con 5 intentos fallidos se cierra. Úsalo en tu Wi-Fi de casa, no en redes públicas.</div></div>
+  <div id="cfgMsg"></div>
+  <div class="appsg" id="appsG"></div>
+
+  <details class="avz"><summary>Avanzado</summary><div class="cfg" id="cfgForm"></div>
+    <div class="fila2"><button onclick="version(true)">Buscar actualizaciones</button><span id="verInfo">Versión…</span></div></details>
+  <details class="avz"><summary>Acerca de</summary>
+    <div class="fila2"><span id="verAcerca">UniSync</span></div>
+    <div class="fila2"><button onclick="abrirGuia(0)">Ver la guía de inicio</button><button onclick="novedades(true)">Novedades de esta versión</button></div></details>
 </div>
 
 <div class="actionbar" id="abar"><div class="wrap">
+  <div class="flujo" id="flujo"></div>
   <div class="info" id="selInfo">Nada seleccionado</div>
-  <button onclick="todas('ignorar')" title="Quitar todo lo seleccionado">Limpiar</button>
-  <button onclick="ejecutar(true)">Simular</button>
-  <button class="danger" onclick="ejecutar(false)">Aplicar</button>
+  <button id="bLimpiar" onclick="todas('ignorar')" title="Quitar todo lo seleccionado">Limpiar</button>
+  <button id="bSim" onclick="ejecutar(true)">Simular</button>
+  <button id="bApl" onclick="ejecutar(false)">Aplicar</button>
 </div></div>
 
 <div class="wr" id="wr" onclick="if(event.target===this)wrCerrar()"><div class="wrs" id="wrs"></div></div>
@@ -456,7 +699,7 @@
   <div class="novl" id="novL"></div><button class="pri" id="novOk" onclick="cerrarNov()"></button></div></div>
 
 <div class="guia" id="guia"><div class="gcaja">
-  <div class="gpaso" data-i="0"><div class="gico">👋</div><h2>Esto es Tri-Sync</h2>
+  <div class="gpaso" data-i="0"><div class="gico">👋</div><h2>Esto es UniSync</h2>
     <p>Mantiene tu historial igual en Dixmax, Letterboxd, Serializd y AniList: busca lo que no cuadra y lo arregla con un clic.</p>
     <div class="seg2 no-i18n"><button onclick="cambiarIdioma('es')" id="gEs">Español</button><button onclick="cambiarIdioma('en')" id="gEn">English</button></div></div>
   <div class="gpaso" data-i="1"><div class="gico">🔌</div><h2>Conecta tus apps</h2>
@@ -465,6 +708,8 @@
     <p>Haz una revisión rápida (unos segundos) o completa. Elige qué hacer con cada diferencia, pulsa Simular para ver qué pasaría y Aplicar para hacerlo.</p></div>
   <div class="gpaso" data-i="3"><div class="gico">📊</div><h2>Mira tus estadísticas</h2>
     <p>Mapa del mundo, rachas, maratones, reparto, curiosidades… En el móvil, desliza a los lados para cambiar de pestaña.</p></div>
+  <div class="gpaso" data-i="4"><div class="gico">🔄</div><h2>Sincroniza tus dispositivos</h2>
+    <p>En Configuración → Sincronizar: el móvil por cable o cualquier otro por Wi-Fi, escribiendo un código. Nunca pasa por internet.</p></div>
   <div class="gpuntos" id="gPuntos"></div>
   <div class="gbotones"><button id="gAtras" onclick="pasoGuia(-1)">Anterior</button><button class="pri" id="gSig" onclick="pasoGuia(1)">Siguiente</button></div>
   <a href="#" class="gsaltar" onclick="cerrarGuia();return false">Saltar</a>
@@ -490,7 +735,9 @@ const MESES_ES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio'
 const MESES_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const RE_MES = MESES_ES.join('|'), mesEn = m => MESES_EN[MESES_ES.indexOf(m)];
 function enIngles(s, lineas) {  // lineas: respeta los saltos de línea (avisos de confirm/alert)
-  if (LANG !== 'en' || !s || !/[a-záéíóúñ]/i.test(s)) return s;
+  if (LANG !== 'en' || !s) return s;
+  if (!/[a-záéíóúñ]/i.test(s)) return /^\s*\d{1,3}(?:\.\d{3})+\s*$/.test(s) ? s.replace(/\./g, ',')  // cifras sueltas de Python: 1.636 → 1,636
+    : s.replace(/(\d),(\d{1,2})\b(?!\d)/g, '$1.$2');  // y notas sueltas: 8,4 → 8.4 · «7,9 ★»
   const k = s.trim().replace(lineas ? /[ \t]+/g : /\s+/g, ' ');
   if (!k) return s;
   const ex = I18N.exactos[k];
@@ -539,7 +786,9 @@ async function cambiarIdioma(l) {
   await fetch('/api/config', {method: 'POST', body: JSON.stringify({IDIOMA: l})});
   location.reload();
 }
-const ANDROID = !!window.TriSyncAndroid;  // la app de Android (WebView)
+const ANDROID = !!window.UniSyncAndroid;  // la app de Android (WebView)
+// antes se llamaba Tri-Sync: se pasan sus ajustes guardados (guía vista, última versión, dirección Wi-Fi) una vez
+try { for (const k of ['guia', 'version', 'wifi_dir']) { const v = localStorage.getItem('trisync_' + k); if (v != null && localStorage.getItem('unisync_' + k) == null) localStorage.setItem('unisync_' + k, v); } } catch (e) {}
 let IOS = false;  // la app del iPhone (lo dice el servidor)
 if (ANDROID) document.body.classList.add('movil');
 fetch('/api/ping').then(r => r.json()).then(p => {
@@ -555,7 +804,7 @@ fetch('/api/ping').then(r => r.json()).then(p => {
     if (a && /^https?:/.test(a.href) && new URL(a.href).host !== location.host) { e.preventDefault(); window.open(a.href); }
   }, true);
 }).catch(() => {});
-const pantalla = si => { try { if (ANDROID) TriSyncAndroid.mantenerPantalla(si); } catch (e) {} };  // que no se pause a medias
+const pantalla = si => { try { if (ANDROID) UniSyncAndroid.mantenerPantalla(si); } catch (e) {} };  // que no se pause a medias
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let DATA = {diferencias: []}, sel = {}, filtroCat = null, poll = null;
 
@@ -563,7 +812,7 @@ const VISTAS = [['rev', 'Rev'], ['hist', 'Hist'], ['stats', 'Stats'], ['cfg', 'C
 let VISTA_ACT = 'rev';
 const elVista = v => $('v' + VISTAS.find(x => x[0] === v)[1]);
 const idx = v => VISTAS.findIndex(x => x[0] === v);
-const cargarVista = v => { if (v === 'cfg') { cargarCfg(); pintarWifi(); } if (v === 'hist') historial(); if (v === 'stats') estadisticas(); };
+const cargarVista = v => { if (v === 'cfg') { cargarCfg(); iniciarSinc(); } if (v === 'hist') historial(); if (v === 'stats') estadisticas(); };
 // anim: al tocar una pestaña, la nueva entra deslizando desde su lado (al arrastrar con el dedo ya se ha deslizado)
 function vista(v, anim = true) {
   const antes = VISTA_ACT;
@@ -585,20 +834,20 @@ let GUIA = 0;
 function abrirGuia(i = 0) { GUIA = i; $('guia').classList.add('on'); pintarGuia(); }
 function pintarGuia() {
   document.querySelectorAll('.gpaso').forEach(p => p.classList.toggle('on', +p.dataset.i === GUIA));
-  $('gPuntos').innerHTML = [0, 1, 2, 3].map(i => `<i class="${i === GUIA ? 'on' : ''}"></i>`).join('');
+  $('gPuntos').innerHTML = [0, 1, 2, 3, 4].map(i => `<i class="${i === GUIA ? 'on' : ''}"></i>`).join('');
   $('gAtras').style.visibility = GUIA ? 'visible' : 'hidden';
-  $('gSig').textContent = t(GUIA === 3 ? 'Empezar' : 'Siguiente');
+  $('gSig').textContent = t(GUIA === 4 ? 'Empezar' : 'Siguiente');
   ['gEs', 'lEs'].forEach(id => $(id).classList.toggle('on', LANG === 'es')); ['gEn', 'lEn'].forEach(id => $(id).classList.toggle('on', LANG === 'en'));
 }
-function pasoGuia(d) { if (GUIA + d > 3) return cerrarGuia(); GUIA = Math.max(0, GUIA + d); pintarGuia(); }
+function pasoGuia(d) { if (GUIA + d > 4) return cerrarGuia(); GUIA = Math.max(0, GUIA + d); pintarGuia(); }
 function cerrarGuia() {
   $('guia').classList.remove('on');
-  try { localStorage.setItem('trisync_guia', '1'); } catch (e) {}
+  try { localStorage.setItem('unisync_guia', '1'); } catch (e) {}
   if (!Object.values(APPS).some(Boolean)) vista('cfg');  // sin nada conectado, a configurarlo
 }
 IDIOMA_LISTO.then(() => {
   ['lEs', 'gEs'].forEach(id => $(id).classList.toggle('on', LANG === 'es')); ['lEn', 'gEn'].forEach(id => $(id).classList.toggle('on', LANG === 'en'));
-  let vista_ = null; try { vista_ = localStorage.getItem('trisync_guia'); } catch (e) {}
+  let vista_ = null; try { vista_ = localStorage.getItem('unisync_guia'); } catch (e) {}
   if (!vista_) abrirGuia(0);
   novedades(false, !vista_);
 });
@@ -608,11 +857,11 @@ IDIOMA_LISTO.then(() => {
 const cmpVer = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number);
   for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); return 0; };
 async function novedades(todas, nueva) {
-  let visto = null; try { visto = localStorage.getItem('trisync_version'); } catch (e) {}
+  let visto = null; try { visto = localStorage.getItem('unisync_version'); } catch (e) {}
   let v, notas;
   try { v = (await (await fetch('/api/ping')).json()).version; notas = await (await fetch('/novedades.json')).json(); } catch (e) { return; }
   if (!v) return;
-  try { localStorage.setItem('trisync_version', v); } catch (e) {}
+  try { localStorage.setItem('unisync_version', v); } catch (e) {}
   const vers = Object.keys(notas).filter(x => /^\d/.test(x)).sort(cmpVer).reverse();
   const ver = todas ? vers.filter(x => cmpVer(x, v) <= 0).slice(0, 1)
     : nueva || visto === v ? [] : vers.filter(x => cmpVer(x, v) <= 0 && (!visto || cmpVer(x, visto) > 0)).slice(0, 5);
@@ -699,7 +948,7 @@ let ANILIST = false, APPS = {}, WEBS = 'tus apps';
 let CRUZAN = true;  // ¿las apps conectadas tienen algo en común que comparar?
 const lista = xs => xs.length > 1 ? xs.slice(0, -1).join(', ') + (LANG === 'en' ? ' and ' : ' y ') + xs[xs.length - 1] : xs.join('');
 async function estado() {
-  const e = await (await fetch('/api/estado')).json();
+  const e = await (await fetch('/api/estado')).json(), antes = JSON.stringify(APPS);
   APPS = e.apps || {};
   const dx = e.exports.dixmax, lb = e.exports.letterboxd, act = Object.keys(NOMBRES).filter(k => APPS[k]);
   ANILIST = !!APPS.anilist;
@@ -710,8 +959,8 @@ async function estado() {
   $('bienvenida').classList.toggle('hidden', listo);
   ['cards', 'pasos', 'tools', 'lista'].forEach(id => $(id).classList.toggle('hidden', !listo));
   $('abar').classList.toggle('hidden', !listo || !$('vCfg').classList.contains('hidden') || $('vRev').classList.contains('hidden'));
-  if (!listo) $('bienvenida').innerHTML = `<div class="bienv"><h2>Bienvenido a Tri-Sync</h2>
-    <p>Tri-Sync compara tu historial entre Dixmax, Letterboxd, Serializd y AniList y te deja arreglar con un clic lo que no cuadra.</p><p>Conecta las que uses: con una ya tienes estadísticas; con dos o más, además las compara.</p>
+  if (!listo) $('bienvenida').innerHTML = `<div class="bienv"><h2>Bienvenido a UniSync</h2>
+    <p>UniSync compara tu historial entre Dixmax, Letterboxd, Serializd y AniList y te deja arreglar con un clic lo que no cuadra.</p><p>Conecta las que uses: con una ya tienes estadísticas; con dos o más, además las compara.</p>
     <div class="logos">${Object.entries(NOMBRES).map(([k, n]) => `<span style="--c:var(--${COLOR[k]})">${n}</span>`).join('')}</div>
     <button class="pri" onclick="vista('cfg')">Configurar mis apps →</button></div>`;
   const card = (k, v, sub) => `<div class="card ${COLOR[k]}"><h3>${NOMBRES[k]}</h3><div class="v">${v}</div><div class="s">${sub}</div></div>`;
@@ -723,7 +972,11 @@ async function estado() {
     (APPS.anilist ? card('anilist', 'En directo', 'solo anime · ' + (e.anilist_dias != null && e.anilist_dias < 30
       ? `<span class="warn">permiso: ${e.anilist_dias < 0 ? 'caducado' : 'caduca en ' + e.anilist_dias + ' días'}</span>` : esc(e.anilist_user || ''))) : '');
   $('bExDx').classList.toggle('hidden', !APPS.dixmax); $('bExLb').classList.toggle('hidden', !APPS.letterboxd);
-  if (DATA && DATA.diferencias && !DATA.diferencias.length) pintar();  // el «Todo cuadra» con las webs que usas
+  $('pasoEx').classList.toggle('hidden', !APPS.dixmax && !APPS.letterboxd);  // las únicas con export
+  $('numRev').textContent = APPS.dixmax || APPS.letterboxd ? '2' : '1';
+  // el «Todo cuadra» con las webs que usas; y si han cambiado las apps (también al abrir, si la revisión llegó antes
+  // que esto: con APPS aún vacío salía todo filtrado), la lista otra vez con las de ahora
+  if (DATA && DATA.diferencias && (!DATA.diferencias.length || antes !== JSON.stringify(APPS))) pintar();
   $('hstat').textContent = e.calculado ? `Última revisión: ${e.calculado}` : 'Sin revisar todavía';
   return e;
 }
@@ -733,9 +986,12 @@ const STAT_TXT = {dx_pelis_vistas: 'pelis vistas Dixmax', dx_pelis_pendientes: '
   dx_series_terminadas: 'series terminadas', dx_series_siguiendo: 'series siguiendo', dx_series_pendientes: 'series pendientes',
   dx_series_favoritas: 'series favoritas', dx_episodios: 'episodios vistos', lb_vistas: 'vistas Letterboxd', lb_watchlist: 'watchlist Letterboxd',
   lb_me_gusta: 'me gusta Letterboxd', lb_diario: 'diario Letterboxd', sz_diario: 'diario Serializd', sz_vistas: 'series vistas Serializd', sz_favoritas: '♥ Serializd', al_anime: 'anime en AniList', al_favoritos: 'favoritos AniList'};
+const STAT_APP = {dx: 'dixmax', lb: 'letterboxd', sz: 'serializd', al: 'anilist'};
+// ¿nombra una app que no está conectada? (lo de una app quitada no sale en ningún sitio)
+const deQuitada = txt => Object.keys(NOMBRES).some(k => !APPS[k] && String(txt || '').includes(NOMBRES[k]));
 async function historial() {
   const h = await (await fetch('/api/historial')).json();
-  if (!h.length) { $('histT').innerHTML = '<div class="empty"><b>Sin revisiones todavía</b></div>'; return; }
+  if (!h.length) { $('histT').innerHTML = `<div class="empty"><b class="neutro">Sin revisiones todavía</b>Cada revisión y cada cambio que apliques quedan aquí.${accVacio()}</div>`; return; }
   HIST = h;
   $('histT').innerHTML = `<p class="nota" style="color:var(--muted);margin:0 0 8px">Pulsa una fila para ver el detalle.</p><table class="hist"><tr><th>Fecha</th><th>Modo</th><th>Duración</th><th>Diferencias</th><th>Cambios desde la anterior</th></tr>` +
     h.map((r, i) => {
@@ -743,9 +999,9 @@ async function historial() {
         return `<tr class="fila" onclick="detalleHist(this, ${i})"><td>${esc(r.fecha)}</td><td><b>aplicación</b></td><td>—</td>
           <td>${r.aplicadas} de ${r.total} aplicadas</td><td>${(r.acciones || []).slice(0, 3).map(a => esc(a.t)).join(' · ')}${r.total > 3 ? ' …' : ''}</td></tr>`;
       const prev = h.slice(i + 1).find(x => x.stats), s = r.stats || {};
-      const deltas = prev ? Object.keys(STAT_TXT).filter(k => s[k] != null && prev.stats?.[k] != null && s[k] !== prev.stats[k])
+      const deltas = prev ? Object.keys(STAT_TXT).filter(k => APPS[STAT_APP[k.slice(0, 2)]] && s[k] != null && prev.stats?.[k] != null && s[k] !== prev.stats[k])
         .map(k => `<span class="delta">${s[k] > prev.stats[k] ? '+' : ''}${s[k] - prev.stats[k]}</span> ${t(STAT_TXT[k])}`).join(' · ') : '';
-      const cats = Object.entries(r.categorias || {}).map(([c, n]) => `${n} ${esc(t(c))}`).join('<br>');
+      const cats = Object.entries(r.categorias || {}).filter(([c]) => !deQuitada(c)).map(([c, n]) => `${n} ${esc(t(c))}`).join('<br>');
       return `<tr class="fila" onclick="detalleHist(this, ${i})"><td>${esc(r.fecha)}</td><td>${esc(r.modo)}</td><td>${r.segundos} s</td><td>${r.diferencias ? cats : '✓ todo cuadra'}</td>
         <td>${deltas || (prev ? 'sin cambios' : '—')}</td></tr>`;
     }).join('') + '</table>';
@@ -757,13 +1013,13 @@ function detalleHist(tr, i) {
   const r = HIST[i], lista = (xs, f) => xs && xs.length ? '<ul>' + xs.map(f).join('') + '</ul>' : '<p>—</p>';
   let html;
   if (r.modo === 'aplicación') {
-    html = `<b>Qué se aplicó</b>` + lista(r.acciones, a => `<li>${a.ok ? '<span class="ok">✓</span>' : '<span class="bad">✗</span>'} <b>${esc(a.t)}</b> · ${esc(t(a.a || ''))} <span style="opacity:.7">(${esc(t(a.c || ''))})</span></li>`);
+    html = `<b>Qué se aplicó</b>` + lista((r.acciones || []).filter(a => !deQuitada(a.c) && !deQuitada(a.a)), a => `<li>${a.ok ? '<span class="ok">✓</span>' : '<span class="bad">✗</span>'} <b>${esc(a.t)}</b> · ${esc(t(a.a || ''))} <span style="opacity:.7">(${esc(t(a.c || ''))})</span></li>`);
   } else {
     const nov = r.novedades;
     html = `<b>Novedades en tus webs desde la revisión anterior</b>` +
       (nov == null ? '<p>No se guardaba en esta revisión (empieza a contar desde la versión 1.8).</p>' : nov.length ? lista(nov, x => `<li>${esc(t(x))}</li>`) : '<p>Nada nuevo.</p>');
     const g = {};
-    (r.detalle || []).forEach(d => (g[d.c] ??= []).push(d));
+    (r.detalle || []).filter(d => !deQuitada(d.c) && !deQuitada(d.d)).forEach(d => (g[d.c] ??= []).push(d));
     html += `<b>Diferencias que encontró</b>` + (r.detalle == null ? '<p>No se guardaba en esta revisión.</p>' : !r.detalle.length ? '<p>Ninguna: todo cuadraba.</p>' :
       Object.entries(g).map(([c, xs]) => `<div style="margin-top:6px">${esc(t(c))} (${xs.length})</div>` + lista(xs, d => `<li><b>${esc(d.t)}</b>${d.d ? ' · ' + esc(t(d.d)) : ''}</li>`)).join(''));
   }
@@ -774,9 +1030,14 @@ function detalleHist(tr, i) {
 // colores por tipo: pelis = celeste (Letterboxd), series = verde (Serializd), anime = azul (AniList), todo = naranja (Dixmax)
 const TIPO = {todo: ['Todo', 'dx'], pelis: ['Películas', 'lb'], series: ['Series', 'sz'], anime: ['Anime', 'al']};
 // solo los tipos que dan tus apps: Letterboxd pelis · Serializd series y anime · AniList anime (series y pelis) · Dixmax todo
-const tipoOn = k => k === 'todo' || (APPS.dixmax || {pelis: APPS.letterboxd || APPS.anilist, series: APPS.serializd,
-  anime: APPS.serializd || APPS.anilist}[k]);
+const tipoApp = k => APPS.dixmax || {pelis: APPS.letterboxd || APPS.anilist, series: APPS.serializd, anime: APPS.serializd || APPS.anilist}[k];
+// …y de esos, los que tienen algo (core/estadisticas.py: con_datos). «Todo» solo si hay dos o más pestañas (con el manga):
+// con una sola, lo de «Todo» (mapa, resumen del año, curiosidades…) va dentro de ella
+const tipoDatos = k => tipoApp(k) && (!ST || !ST.con_datos || ST.con_datos.includes(k));
+const hayTodo = () => !ST || ST.hay_todo == null ? true : ST.hay_todo || !(ST.vistas || []).length;
+const tipoOn = k => k === 'todo' ? hayTodo() : tipoDatos(k);
 const TIPOS = () => Object.entries(TIPO).filter(([k]) => tipoOn(k));
+const SOLO = () => !hayTodo();  // una sola pestaña: esa vista lleva también lo de «Todo»
 let TCAT = 'todas';  // Películas y Series: todas, imagen real, animación o anime (el anime de series tiene su pestaña)
 const catsTipo = t => t === 'pelis' ? ['todas', 'real', 'animacion', 'anime'] : t === 'series' ? ['todas', 'real', 'animacion'] : [];
 const variante = () => {  // la categoría elegida: {tipo, mapa, paises_url}
@@ -787,7 +1048,7 @@ const variante = () => {  // la categoría elegida: {tipo, mapa, paises_url}
 const mapaDe = k => { if (MODO === 'web' && WV && k === WV.tipo) return {[k]: WV.mapa}; const v = k === VISTA && variante(); return v ? {[k]: v.mapa} : ST.mapa; };
 const urlsDe = k => { if (MODO === 'web' && WV && k === WV.tipo) return WV.paises_url || {}; const v = k === VISTA && variante(); return v ? (v.paises_url || {}) : ((ST.paises_url || {})[k] || {}); };
 let ST = null, VISTA = 'todo', MAPA_TIPO = 'todo', MAPA_EST = 'vistas', ANIO = null, MUNDO = null, stPoll = null;
-const nfmt = n => Number(n).toLocaleString('es-ES', {useGrouping: 'always'});  // 4092 → 4.092 (es-ES no agrupa los de 4 cifras)
+const nfmt = n => Number(n).toLocaleString(LANG === 'en' ? 'en-US' : 'es-ES', {useGrouping: 'always'});  // 4092 → 4.092 / 4,092 (es-ES no agrupa los de 4 cifras)
 const mezcla = (c, t) => `color-mix(in oklab, var(--${c}) ${Math.round(12 + 88 * t)}%, var(--panel2))`;
 const ESTADOS = {vistas: 'Vistas o empezadas', terminadas: 'Terminadas', siguiendo: 'Siguiendo', pendientes: 'Pendientes', favoritas: 'Favoritas', todas: 'Todo'};
 const estadosDe = t => t === 'pelis' ? ['vistas', 'pendientes', 'favoritas', 'todas'] : Object.keys(ESTADOS);
@@ -801,8 +1062,10 @@ async function estadisticas() {
   clearTimeout(stPoll);
   if (job.activo) stPoll = setTimeout(() => { if (!$('vStats').classList.contains('hidden')) estadisticas(); }, 2500);
   const nuevo = r.datos && r.datos.tipos && r.datos.mapa && r.datos.mapa.todo && r.datos.mapa.todo.vistas ? r.datos : null;
-  if (!nuevo) { $('statsT').innerHTML = barra + '<div class="empty"><b>Aún no hay estadísticas</b>Haz una revisión (rápida o completa): se calculan solas después. La primera vez tardan unos minutos en descargar las fichas de cada título.</div>'; return; }
+  if (!nuevo) { $('statsT').innerHTML = barra + `<div class="empty"><b class="neutro">Aún no hay estadísticas</b>Haz una revisión (rápida o completa): se calculan solas después. La primera vez tardan unos minutos en descargar las fichas de cada título.${job.activo ? '' : accVacio()}</div>`; return; }
   if (ST && job.activo) { $('stjobBox').innerHTML = barra; return; }  // no repintar mientras se calcula
+  // calculadas con una versión anterior (sin el resumen del año de cada tipo): se recalculan solas una vez
+  if (!nuevo.anios_tipo && !job.activo && !estadisticas.rehechas) { estadisticas.rehechas = true; fetch('/api/estadisticas', {method: 'POST'}).then(() => setTimeout(estadisticas, 1500)); }
   ST = nuevo;
   $('statsT').innerHTML = `<div id="stjobBox">${barra}</div><div class="chips" id="stModo" style="margin-bottom:8px"></div><div class="stsel" id="stSel"></div><div id="stCuerpo"></div>`;
   pintaStats();
@@ -824,11 +1087,15 @@ function cambiaWeb(w) {
 const CATS = {todas: 'Todas', real: 'Imagen real', animacion: 'Animación', anime: 'Anime'};
 const WEB_NOM = {dx: 'Dixmax', lb: 'Letterboxd', sz: 'Serializd', al: 'AniList'};
 const nomTipo = t => t === 'manga' ? 'Manga' : WEB === 'al' && t === 'anime' ? 'Series' : TIPO[t][0];  // en AniList todo es anime: Películas y Series
+// las webs de las estadísticas: solo las de apps conectadas (si acabas de quitar una, no sale aunque las estadísticas
+// aún sean de antes: se rehacen con la revisión)
+const websOn = () => Object.keys(WEB_NOM).filter(w => ((ST && ST.webs) || {})[w] && APPS[STAT_APP[w]] !== false);
 function pintaWeb() {
   const s = ST, W = s.webs || {};
-  const webs = Object.keys(WEB_NOM).filter(w => W[w]);
-  if (!W[WEB]) WEB = webs[0];
-  const tiposW = ['todo', 'pelis', 'series', 'anime', 'manga'].filter(t => W[WEB][t]);
+  const webs = websOn();
+  if (!webs.includes(WEB)) WEB = webs[0];
+  let tiposW = ['todo', 'pelis', 'series', 'anime', 'manga'].filter(t => W[WEB][t]);
+  if (tiposW.length === 2 && tiposW[0] === 'todo') tiposW = tiposW.slice(1);  // «Todo» solo si hay dos o más tipos
   if (!tiposW.includes(WTIPO)) WTIPO = tiposW[0];
   // categorías: todas, imagen real, animación, anime (las que tenga esta web para este tipo)
   const catsW = Object.keys(CATS).filter(k => W[WEB][k === 'todas' ? WTIPO : WTIPO + '.' + k]);
@@ -980,7 +1247,7 @@ function llenaFilas() {
 let _llenaT = null;
 window.addEventListener('resize', () => { clearTimeout(_llenaT); _llenaT = setTimeout(llenaFilas, 150); });
 // Manga (AniList): solo se lee tu lista; tus datos, qué lees, quién lo hace y el cruce con tu anime (sin mapa)
-const MANGA = () => ((ST && ST.webs || {}).al || {}).manga;
+const MANGA = () => APPS.anilist !== false && ((ST && ST.webs || {}).al || {}).manga;
 function htmlManga(X, pinta) {
   let h = `<h3 class="sttit">Tus datos en AniList</h3><div class="grid3">` +
     ORDEN_W.map(k => X.propios.find(b => b.id.endsWith(k))).filter(Boolean).map(b => bloque(pinta(b), b.id.endsWith('_anio') ? 2 : 1)).join('') + '</div>';
@@ -999,8 +1266,11 @@ function pintaStats() {
   requestAnimationFrame(llenaFilas);
   const s = ST;
   $('stModo').innerHTML = ['tipo', 'web'].map(m => `<span class="chip ${m === MODO ? 'on' : ''}" onclick="cambiaModo('${m}')">${m === 'tipo' ? 'Por tipo' : 'Por web'}</span>`).join('');
-  if (MODO === 'web' && s.webs) return pintaWeb();
-  if (VISTA === 'manga' && !MANGA() || VISTA !== 'manga' && !tipoOn(VISTA)) VISTA = MAPA_TIPO = 'todo';
+  const hayWebs = websOn().length > 0;
+  if (!hayWebs) $('stModo').innerHTML = '';
+  if (MODO === 'web' && hayWebs) return pintaWeb();
+  if (VISTA === 'manga' && !MANGA() || VISTA !== 'manga' && !tipoOn(VISTA))
+    VISTA = MAPA_TIPO = hayTodo() ? 'todo' : (TIPOS()[0] || [MANGA() ? 'manga' : 'todo'])[0];
   $('stSel').innerHTML = TIPOS().map(([k, [t, c]]) =>
     `<button class="${k === VISTA ? 'on' : ''}" style="--c:var(--${c})" onclick="VISTA='${k}';MAPA_TIPO='${k}';pintaStats()">${t}</button>`).join('') +
     (MANGA() ? `<button class="${VISTA === 'manga' ? 'on' : ''}" style="--c:var(--al)" onclick="VISTA='manga';pintaStats()">Manga</button>` : '');
@@ -1008,13 +1278,15 @@ function pintaStats() {
     const X = MANGA();
     $('stCuerpo').innerHTML = `<div class="stiles">` + X.resumen.map(x => `<div class="stile al"><div class="v">${esc(x.v)}</div><div class="t">${esc(x.t)}</div></div>`).join('') + '</div>' +
       htmlManga(X, b => Object.assign({}, b, {c: 'al'})) +
+      (Object.keys(X.anios || {}).length ? `<h3 class="sttit">Tu año</h3><div class="grid3">${tarjetaAnio()}</div>` : '') +
       `<div class="avisos"><div>Con los datos de la revisión del ${esc(s.calculado)} · <a href="#" onclick="recalcular();return false">recalcular</a></div></div>`;
     indice();
+    if ($('anioBox')) pintaAnio();
     return;
   }
   if (!catsTipo(VISTA).includes(TCAT)) TCAT = 'todas';
   const T = VISTA === 'todo' ? null : variante() ? variante().tipo : s.tipos[VISTA], c = TIPO[VISTA][1];
-  const tiles = (xs, col) => `<div class="stiles">` + xs.map(x => `<div class="stile ${x.c || col}"><div class="v">${esc(x.v)}</div><div class="t">${esc(x.t)}</div></div>`).join('') + '</div>';
+  const tiles = (xs, col) => `<div class="stiles${xs.length === 8 ? ' cuatro' : ''}"${xs.length < 6 ? ` style="--n:${xs.length}"` : ''}>` + xs.map(x => `<div class="stile ${x.c || col}"><div class="v">${esc(x.v)}</div><div class="t">${esc(x.t)}</div></div>`).join('') + '</div>';
   let h = '';
   if (!T) {
     h += tiles(s.resumen);
@@ -1033,17 +1305,11 @@ function pintaStats() {
     }).join('') + colMg + '</div>';
     const mapa = `<div class="grid3">` + tarjeta('¿De dónde es lo que ves?', 'países de producción (las coproducciones cuentan en cada uno) · ' + AYUDA_MAPA,
       `<div class="chips" id="mapaTipos"></div><div class="chips" id="mapaEst"></div><div id="mapaBox"></div>`, 3) + '</div>';
-    let g3 = `<h3 class="sttit">Cuándo lo ves</h3><div class="grid3">`;
-    const anios = Object.keys(s.anios || {});
-    if (anios.length) g3 += tarjeta('Resumen del año', 'lo que viste cada año: horas, lo que más, tus mejores notas y tus géneros', `<div class="chips" id="anioChips"></div><div id="anioBox"></div>`, 3);
-    g3 += tarjeta('¿Cuándo ves series y anime?', 'episodios por día y hora en que los marcaste (sin los marcados de golpe)', calor(s.semana), 3) + '</div>';
+    const g3 = cuandoLoVes(s);
     // mismo orden en el PC y en el móvil: de dónde es, lo más visto de cada tipo, sagas, cuándo y curiosidades
     const sf = [s.sagas].filter(Boolean);
     h += mapa + `<h3 class="sttit">Lo más visto de cada tipo</h3>` + cols + (sf.length ? `<h3 class="sttit">Sagas</h3><div class="grid3">` + sf.map(b => bloque(b, sf.length === 1 ? 3 : b.ancho)).join('') + '</div>' : '') + g3;
-    // selección variada: se van alternando pelis, series, anime y lo general (16 tarjetas)
-    const grupos = ['lb', 'sz', 'al', 'dx'].map(c => s.curiosidades.filter(x => x.c === c)), mezcla16 = [];
-    for (let i = 0; mezcla16.length < 16 && grupos.some(g => g[i]); i++) grupos.forEach(g => g[i] && mezcla16.length < 16 && mezcla16.push(g[i]));
-    h += curiosidades(mezcla16);
+    h += curiosidades(mezcla16(s));
   } else {
     // Películas y Series: todas, imagen real, animación, anime (las mismas que en la vista por web)
     const cs = catsTipo(VISTA).filter(k => k === 'todas' || (((s.cats || {})[k] || {}).tipos || {})[VISTA]);
@@ -1053,7 +1319,11 @@ function pintaStats() {
         `<span class="chip ${k === TCAT ? 'on' : ''}" onclick="TCAT='${k}';pintaStats()">${k === 'todas' ? 'Todas' : CATS[k]}<b>${esc(nCat(k))}</b></span>`).join('') + '</div>';
     h += tiles(T.resumen, c);
     h += secciones(VISTA, T.bloques, b => bloque(b, b.ancho));
-    if (!variante()) h += curiosidades(s.curiosidades.filter(x => x.c === c));
+    // su propio resumen del año (solo lo de este tipo); con una sola pestaña ya va en «Cuándo lo ves»
+    if (!SOLO() && !variante() && Object.keys((s.anios_tipo || {})[VISTA] || {}).length) h += `<h3 class="sttit">Tu año</h3><div class="grid3">${tarjetaAnio()}</div>`;
+    // una sola pestaña (sin «Todo»): aquí también el resumen del año, cuándo lo ves y todas las curiosidades
+    if (SOLO() && !variante()) h += cuandoLoVes(s, true);  // debajo de «Cuándo», sin otro título
+    if (!variante()) h += curiosidades(SOLO() ? mezcla16(s) : s.curiosidades.filter(x => x.c === c));
   }
   h += `<div class="avisos">${(s.avisos || []).map(a => `<div>${esc(a)}</div>`).join('')}
     <div>Con los datos de la revisión del ${esc(s.calculado)} · <a href="#" onclick="recalcular();return false">recalcular</a></div></div>`;
@@ -1061,7 +1331,23 @@ function pintaStats() {
   indice();
   pintaMapaChips();
   pintaMapa();
-  if (!T && Object.keys(s.anios || {}).length) pintaAnio();
+  if ($('anioBox')) pintaAnio();
+}
+const tarjetaAnio = () => tarjeta('Resumen del año', 'tu año de un vistazo: carteles, cifras y lo mejor; ▶ para verlo a pantalla completa', `<div class="chips" id="anioChips"></div><div id="anioBox"></div>`, 3);
+// «Cuándo lo ves»: el resumen de cada año y, si hay episodios, a qué hora y qué día los ves
+function cuandoLoVes(s, sinTitulo) {
+  let g3 = '';
+  if (Object.keys(s.anios || {}).length)
+    g3 += tarjetaAnio();
+  if (tipoOn('series') || tipoOn('anime'))
+    g3 += tarjeta(tipoOn('series') && tipoOn('anime') ? '¿Cuándo ves series y anime?' : tipoOn('anime') ? '¿Cuándo ves anime?' : '¿Cuándo ves series?', 'episodios por día y hora en que los marcaste (sin los marcados de golpe)', calor(s.semana), 3);
+  return g3 ? (sinTitulo ? '' : `<h3 class="sttit">Cuándo lo ves</h3>`) + `<div class="grid3">` + g3 + '</div>' : '';
+}
+// selección variada de curiosidades: se van alternando pelis, series, anime y lo general (16 tarjetas)
+function mezcla16(s) {
+  const grupos = ['lb', 'sz', 'al', 'dx'].map(c => s.curiosidades.filter(x => x.c === c)), m = [];
+  for (let i = 0; m.length < 16 && grupos.some(g => g[i]); i++) grupos.forEach(g => g[i] && m.length < 16 && m.push(g[i]));
+  return m;
 }
 function pintaMapaChips() {
   const n = (k, e) => Object.keys((mapaDe(k)[k] || {})[e] || {}).length;
@@ -1073,7 +1359,8 @@ function pintaMapaChips() {
 }
 
 // enlace a la web que filtra ese dato (core/enlaces_stats.py): Letterboxd para pelis, Serializd para series, AniList para anime
-const lk = (u, t, ext) => u ? `<a class="lk" href="${esc(u)}" target="_blank" rel="noopener"${ext ? ` title="se abre en ${esc(ext)}"` : ''}>${esc(t)}</a>` +
+const uOk = u => { const f = u && fuente(u), k = f && Object.keys(NOMBRES).find(k => NOMBRES[k] === f); return k && !APPS[k] ? null : u; };
+const lk = (u0, t, ext, u = uOk(u0)) => u ? `<a class="lk" href="${esc(u)}" target="_blank" rel="noopener"${ext ? ` title="se abre en ${esc(ext)}"` : ''}>${esc(t)}</a>` +
   (ext ? `<small class="ext" title="se abre en ${esc(ext)}">↗</small>` : '') : esc(t);
 // nombre con su foto pequeña (si el bloque tiene fotos; las que no tienen, un hueco igual para que todo quede alineado)
 const CARAS = new Set(['dir', 'cast', 'favdir', 'mejordir', 'dirpct', 'rep']);
@@ -1090,7 +1377,7 @@ function verSaga(i) {
     const img = y.img ? `<img class="th" src="${esc(y.img)}" loading="lazy" alt="" onerror="this.style.visibility='hidden'">` : `<i class="th"></i>`;
     // a medias (series y anime): ◐ y lo que llevas, para ver qué te falta
     return `<li class="${y.v ? 'v' : ''}${y.pr ? ' m' : ''}"${y.pr ? ` title="${esc(y.pr)}"` : ''}><span class="ok">${y.pr ? '◐' : y.v ? '✓' : '·'}</span>${img}` +
-      (y.u ? `<a href="${esc(y.u)}" target="_blank" rel="noopener">${esc(y.t)}</a>` : `<span class="tx">${esc(y.t)}</span>`) +
+      (uOk(y.u) ? `<a href="${esc(uOk(y.u))}" target="_blank" rel="noopener">${esc(y.t)}</a>` : `<span class="tx">${esc(y.t)}</span>`) +
       (y.pr ? `<span class="pr">${esc(y.pr)}</span>` : '') + `<small>${y.f ? esc(y.f) + ' · ' : ''}${esc(y.y || '')}</small></li>`;
   };
   const falta = x.lista.filter(y => !y.v).length, medias = x.lista.filter(y => y.pr).length;
@@ -1098,7 +1385,7 @@ function verSaga(i) {
   $('sagaB').innerHTML = `<div class="cab"><h2>${esc(x.k)}</h2><span>${esc(x.v)} · ${esc(x.det || '')}</span></div>` +
     (leyenda ? `<div class="cab"><span>${esc(leyenda)}</span></div>` : '') +
     grupos.map(k => (grupos.length > 1 ? `<h4>${g[k]}</h4>` : '') + `<ol>${x.lista.filter(y => y.g === k).map(fila).join('')}</ol>`).join('') +
-    `<div class="pie">${x.u ? `<a href="${esc(x.u)}" target="_blank" rel="noopener">Ver la saga entera ↗</a>` : '<span></span>'}` +
+    `<div class="pie">${uOk(x.u) ? `<a href="${esc(uOk(x.u))}" target="_blank" rel="noopener">Ver la saga entera ↗</a>` : '<span></span>'}` +
     `<button onclick="$('sagaM').classList.remove('on')">Cerrar</button></div>`;
   traducir && traducir($('sagaB'));
   $('sagaM').classList.add('on');
@@ -1174,143 +1461,482 @@ function calor(m) {
     m.map((fila, d) => `<div class="h" style="text-align:right;padding-right:6px">${dias[d]}</div>` + fila.map((v, h) =>
       `<div class="c" data-tip="${dias[d]} ${h}:00–${h + 1}:00: ${v} episodios" style="background:${v ? mezcla('sz', v / max) : 'var(--panel2)'}"></div>`).join('')).join('') + '</div>';
 }
+// «Resumen del año» en la página: en «Todo» (o en la única pestaña) el de todo; en la pestaña de cada tipo, solo lo suyo.
+// Arriba, el año con sus carteles y el botón de las historias; debajo, las cifras en tarjetas, mes a mes y lo mejor.
+const anioSolo = () => VISTA === 'manga' ? 'manga' : VISTA !== 'todo' && !SOLO() && (ST.anios_tipo || {})[VISTA] ? VISTA : null;
 function pintaAnio() {
-  const s = ST, anios = Object.keys(s.anios);
-  if (!ANIO || !s.anios[ANIO]) ANIO = anios[anios.length - 1];
-  const a = s.anios[ANIO];
-  $('anioChips').innerHTML = anios.map(y => `<span class="chip ${y === ANIO ? 'on' : ''}" onclick="ANIO='${y}';pintaAnio()">${y}</span>`).join('');
-  const meses = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'], mx = Math.max(1, ...a.meses);
-  const dato = (v, t, c) => `<div class="stile ${c}"><div class="v" style="font-size:22px">${v}</div><div class="t">${t}</div></div>`;
-  $('anioBox').innerHTML = `<button class="pri" style="margin-top:12px" onclick="wrapped('${ANIO}')">▶ <span>Ver tu resumen</span></button>` +
-    `<div class="stiles cuatro" style="margin:12px 0">` + dato(nfmt(a.pelis), 'películas', 'lb') + dato(nfmt(a.episodios), 'episodios', 'sz') +
-    dato(a.series, 'series y animes', 'sz') + dato(a.series_nuevas, 'empezadas este año', 'sz') + '</div>' +
-    (a.horas != null ? `<div class="stiles cuatro" style="margin:0 0 12px">` + dato(nfmt(a.horas), 'horas', 'dx') + dato(nfmt(a.dias), 'días con algo visto', 'dx') +
-      dato(a.racha, a.racha === 1 ? 'día seguido' : 'días seguidos (racha)', 'dx') + dato(nfmt(a.ep_anime), 'episodios de anime', 'al') + '</div>' : '') +
-    `<div class="anio2"><div><div class="nota">Películas y episodios por mes</div><div class="vbars" style="height:110px">` +
-    a.meses.map((v, i) => `<div class="b" data-tip="${meses[i]} ${ANIO}: ${v}"><i style="height:${100 * v / mx}%;background:var(--dx)"></i></div>`).join('') +
-    `</div><div class="vlab">${meses.map(m => `<span>${m}</span>`).join('')}</div></div><div>` +
-    (a.top_series.length ? `<div class="nota">Lo que más viste</div><div class="hbars">` + a.top_series.map(x => `<div class="r"><span>${esc(x.k)}</span><i style="width:${100 * x.n / a.top_series[0].n}%;background:var(--sz)"></i><span>${x.n}</span></div>`).join('') + '</div>' : '') +
-    `<p class="nota" style="margin-top:10px">${a.mejor_peli ? `⭐ Mejor nota del año: <b>${esc(a.mejor_peli)}</b><br>` : ''}${a.primera ? `▶ Primera peli: ${esc(a.primera)}<br>⏹ Última: ${esc(a.ultima)}` : ''}</p></div></div>` +
-    ((a.generos || []).length || (a.mejores || []).length ? `<div class="anio2" style="margin-top:12px">` +
-      `<div>${(a.generos || []).length ? `<div class="nota">Tus géneros del año</div><div class="hbars">` + a.generos.map(x => `<div class="r"><span>${esc(x.k)}</span><i style="width:${100 * x.n / a.generos[0].n}%;background:var(--dx)"></i><span>${x.n}</span></div>`).join('') + '</div>' : ''}</div>` +
-      `<div>${(a.mejores || []).length ? `<div class="nota">Tus pelis mejor puntuadas del año</div><ol class="mini">` + a.mejores.map(x => `<li><span>${esc(x.k)}</span><b>${esc(x.v)}</b></li>`).join('') + '</ol>' : ''}</div></div>` : '');
+  const solo = anioSolo(), A = aniosDe(solo), anios = Object.keys(A).sort();
+  if (!anios.length || !$('anioBox')) return;
+  if (!ANIO || !A[ANIO]) ANIO = anios[anios.length - 1];
+  const y = ANIO, D = datosAnio(y, solo), {a, mg, P, Se, An, E} = D, cE = solo ? ANIO_SOLO[solo][1] : Se ? 'sz' : 'al';
+  $('anioChips').innerHTML = anios.map(x => `<span class="chip ${x === y ? 'on' : ''}" onclick="ANIO='${x}';pintaAnio()">${x}</span>`).join('');
+  const fondo = D.conFoto.find(x => x.img), meses = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  const hero = `<div class="anioHero" style="--c1:var(--${D.hay[0]});--c2:var(--${D.hay[1] || D.hay[0]})">` +
+    (fondo ? `<div class="h-foto h-fondo"><img src="${esc(fotoGrande(fondo.img))}" alt="" onload="this.parentNode.classList.add('con-img')" onerror="this.remove()"></div>` : '') +
+    `<i class="h-velo"></i><div class="anioHeroIn"><div class="anioHeroT"><div class="h-pre">${esc(solo ? ANIO_SOLO[solo][0] : 'Tu resumen del año')}</div>` +
+    `<div class="anioY">${esc(y)}</div><button class="h-guardar" onclick="wrapped('${y}'${solo ? `, '${solo}'` : ''})">▶ <span>Ver tu ${esc(y)}</span></button></div>` +
+    (D.conFoto.length ? `<div class="anioTira">${D.conFoto.slice(0, 5).map(x => wrFoto(x, '')).join('')}</div>` : '') + '</div></div>';
+  // cifras en tarjetas (solo lo que dan tus apps: solo Letterboxd, sin episodios; sin pelis, sin películas)
+  const caps = mg ? Math.max(mg.caps || 0, mg.caps_h || 0) : 0;
+  const c = (v, t_, col) => v ? `<div class="anioDato" style="--c:var(--${col})"><b>${nfmt(v)}</b><span>${esc(t_)}</span></div>` : '';
+  const datos = [c(a.horas, 'horas', 'dx'), P && c(a.pelis, 'películas', 'lb'), E && c(a.episodios, 'episodios', cE),
+    E && c(a.series, Se && An ? 'series y animes' : An ? 'animes' : 'series', cE), E && c(a.series_nuevas, 'empezadas este año', cE),
+    mg && c(mg.terminados, 'mangas terminados', 'al'), mg && c(caps, 'capítulos de manga', 'al'), c(a.dias, 'días con algo visto', 'dx'),
+    a.racha > 1 && c(a.racha, 'días seguidos (racha)', 'dx'), !solo && An && Se && c(a.ep_anime, 'episodios de anime', 'al')].filter(Boolean).slice(0, 8);
+  // mes a mes: pelis y episodios apilados (o los capítulos de manga)
+  const pila = [P && a.meses_p && {v: a.meses_p, c: 'lb', n: 'películas'}, E && a.meses_e && {v: a.meses_e, c: cE, n: 'episodios'}].filter(s_ => s_ && s_.v.some(Boolean));
+  if (!pila.length && mg && (mg.meses || []).some(Boolean)) pila.push({v: mg.meses, c: 'al', n: 'capítulos'});
+  const tot = meses.map((_, i) => pila.reduce((s_, x) => s_ + x.v[i], 0)), mx = Math.max(1, ...tot), top = tot.indexOf(Math.max(...tot));
+  const barras = pila.length ? `<div class="nota">Mes a mes</div><div class="vbars" style="height:130px">` + meses.map((m, i) =>
+    `<div class="b" data-tip="${m} ${y}: ${pila.map(s_ => `${s_.v[i]} ${s_.n}`).join(' · ')}"><em>${i === top ? nfmt(tot[i]) : ''}</em>` +
+    pila.slice().reverse().map(s_ => `<i style="height:${100 * s_.v[i] / mx}%;background:var(--${s_.c});opacity:${i === top ? 1 : .7}"></i>`).join('') + '</div>').join('') +
+    `</div><div class="vlab">${meses.map(m => `<span>${m}</span>`).join('')}</div>` : '';
+  const gens = (a.generos || []).slice(0, 6);
+  const generos = gens.length ? `<div class="nota" style="margin-top:14px">Tus géneros del año</div><div class="hbars">` + gens.map(x => `<div class="r"><span>${esc(x.k)}</span><i style="width:${100 * x.n / gens[0].n}%;background:var(--${D.hay[0]})"></i><span>${x.n}</span></div>`).join('') + '</div>' : '';
+  // lo mejor del año con su cartel
+  const lista = (tit, xs, v) => xs.length ? `<div class="nota">${esc(tit)}</div><ol class="anioLista">` + xs.slice(0, 5).map(x => `<li>${wrFoto(x, '')}<span class="no-i18n">${esc(x.k)}</span><b>${esc(v(x))}</b></li>`).join('') + '</ol>' : '';
+  const listas = lista('Tus pelis mejor puntuadas del año', D.mejores, x => x.v) +
+    lista(solo === 'anime' ? 'Los animes que más viste' : solo === 'series' ? 'Las series que más viste' : 'Lo que más viste', D.series_, x => `${nfmt(x.n)} eps`) +
+    lista('Lo que más leíste', D.lectura, x => x.n ? `${nfmt(x.n)} caps` : x.v || '');
+  const extra = [P && a.primera && `▶ <span>Primera peli:</span> <b class="no-i18n">${esc(a.primera)}</b>`, P && a.ultima && `⏹ <span>Última:</span> <b class="no-i18n">${esc(a.ultima)}</b>`,
+    mg && mg.autor && `✍ <span>Tu mangaka del año</span>: <b class="no-i18n">${esc(mg.autor.k)}</b>`].filter(Boolean);
+  $('anioBox').innerHTML = hero + (datos.length ? `<div class="anioDatos">${datos.join('')}</div>` : '') +
+    (barras || generos || listas ? `<div class="anio2"><div>${barras}${generos}</div><div>${listas}${extra.length ? `<p class="nota" style="margin-top:4px">${extra.join('<br>')}</p>` : ''}</div></div>` : '');
 }
 
-// Tu año a pantalla completa, como historias: una cosa por pantalla; toca a la derecha para avanzar y a la izquierda
-// para volver (o flechas del teclado); mantén pulsado para pausar; Esc o ✕ para salir
+// Tu año a pantalla completa, como historias: una idea por pantalla, avanza sola (barras de arriba); toca a la derecha
+// para avanzar y a la izquierda para volver (o flechas del teclado); mantén pulsado para pausar; Esc, ✕ o atrás para salir.
+// Solo salen pantallas de lo que dan tus apps conectadas y con datos. Carteles y caras: los de las estadísticas (x.img);
+// sin foto (o sin red), el título con su color e iniciales. Fondo: el cartel protagonista difuminado o el color del tipo.
+// Los textos van en nodos aparte de las cifras (se traducen tal cual); los títulos, en .no-i18n.
 let WR = null;
 const DIAS_SEM = ['los lunes', 'los martes', 'los miércoles', 'los jueves', 'los viernes', 'los sábados', 'los domingos'];
 // fotos más grandes que las miniaturas de las tablas (TMDB, AniList y Dixmax tienen tamaños mayores)
-const fotoGrande = u => (u || '').replace('/w92/', '/w342/').replace('/w45/', '/w185/').replace('/cover/small/', '/cover/large/').replace('/img/c/100/', '/img/c/300/');
-function wrapped(y) {
-  const a = ST.anios[y], mg = ((MANGA() || {}).anios || {})[y], S = [];
-  const k = x => `<div class="k">${esc(x)}</div>`, tt = (x, xl) => `<div class="t${xl ? ' xl' : ''}">${esc(x)}</div>`;
-  const n = v => `<div class="n" data-n="${v}">${nfmt(v)}</div>`;
-  const sub = (...xs) => `<div class="s">${xs.map(x => typeof x === 'number' ? `<b>${nfmt(x)}</b>` : `<span>${esc(x)}</span>`).join(' ')}</div>`;
-  // si no hay versión grande (algunas portadas antiguas de AniList), la de la tabla; si tampoco, nada
-  const foto = (x, cls = '') => x && x.img ? `<img${cls} src="${esc(fotoGrande(x.img))}" data-o="${esc(x.img)}" alt="" onerror="if(this.dataset.o&&this.src!==this.dataset.o)this.src=this.dataset.o;else this.style.visibility='hidden'">` : '<i class="ph"></i>';
-  const ol = (xs, caras) => `<ol${caras ? ' class="caras"' : ''}>` + xs.map((x, i) => `<li><em>${i + 1}</em>${xs.some(z => z.img) ? foto(x) : ''}<span>${esc(x.k)}</span>` +
-    `${x.v || x.n ? `<b>${esc(String(x.v || nfmt(x.n)))}</b>` : ''}</li>`).join('') + '</ol>';
-  const poster = (x, gr) => x && x.img ? `<div class="poster${gr ? ' gr' : ''}">${foto(x)}</div>` : '';
-  // cada pantalla: colores de sus manchas (webs) y, si tiene, la foto difuminada de fondo
-  const add = (cs, html, bg) => S.push({cs, html, bg: bg && bg.img ? fotoGrande(bg.img) : null});
-  const fecha = d => { const [yy, mm, dd] = d.split('-'); return `${+dd} de ${MESES_ES[mm - 1]} de ${yy}`; };
+const fotoGrande = u => (u || '').replace('/w92/', '/w342/').replace('/w45/', '/w185/').replace('/cover/small/', '/cover/large/').replace('/cover/medium/', '/cover/large/').replace('/img/c/100/', '/img/c/300/');
+const wrTono = t => [...String(t)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
+const wrIni = t => String(t).replace(/\(.*?\)|\[.*?\]/g, '').split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)).slice(0, 2).map(w => [...w][0].toUpperCase()).join('');
+// el resumen del año de un tipo (solo = 'pelis', 'series', 'anime' o 'manga') o de todo (solo = null): sus datos
+const ANIO_SOLO = {pelis: ['Tu año en películas', 'lb'], series: ['Tu año en series', 'sz'], anime: ['Tu año en anime', 'al'], manga: ['Tu año en manga', 'al']};
+const aniosDe = solo => solo === 'manga' ? (MANGA() || {}).anios || {} : solo ? (ST.anios_tipo || {})[solo] || {} : ST.anios || {};
+function datosAnio(y, solo) {
+  const a = solo === 'manga' ? {} : aniosDe(solo)[y] || {}, mg = !solo || solo === 'manga' ? ((MANGA() || {}).anios || {})[y] : null;
+  const P = solo ? solo === 'pelis' : tipoOn('pelis'), Se = solo ? solo === 'series' : tipoOn('series'), An = solo ? solo === 'anime' : tipoOn('anime');
+  const sinRepes = xs => [...new Map(xs.filter(x => x && x.k).map(x => [x.k, x])).values()];
+  const series_ = Se || An ? (a.top_series || []).filter(x => x.an ? An : Se) : [];
+  const serieAnio = series_.filter(x => !x.an), animeAnio = series_.filter(x => x.an);
+  const lectura = mg ? (mg.lectura || []).length ? mg.lectura : mg.top || [] : [];
+  const mejores = P ? a.mejores || [] : [];
+  const todas = sinRepes([...mejores.slice(0, 5), ...serieAnio.slice(0, 5), ...animeAnio.slice(0, 5), ...lectura.slice(0, 5), P && a.larga]);
+  // los colores, solo de lo que tienes (solo Letterboxd: todo celeste); en el de un tipo, el suyo
+  const hay = solo ? [ANIO_SOLO[solo][1]] : [P && 'lb', Se && 'sz', (An || mg) && 'al', APPS.dixmax && 'dx'].filter(Boolean);
+  if (!hay.length) hay.push('dx');
+  // primero las que tienen cartel (el mosaico y la tira lucen más)
+  return {a, mg, P, Se, An, E: Se || An, series_, serieAnio, animeAnio, lectura, mejores, todas, conFoto: [...todas.filter(x => x.img), ...todas.filter(x => !x.img)], hay};
+}
+// cartel o foto con iniciales debajo (la imagen entra encima cuando carga; si falla, se quedan las iniciales)
+const wrFoto = (x, cls, nombre) => {
+  const nom = nombre || (x && x.k) || '';
+  const im = x && x.img ? `<img src="${esc(fotoGrande(x.img))}" data-o="${esc(x.img)}" alt="" decoding="async" draggable="false" onload="this.parentNode.classList.add('con-img')" onerror="if(this.dataset.o&&this.src!==this.dataset.o)this.src=this.dataset.o;else this.remove()">` : '';
+  return `<div class="h-foto ${cls}" style="--h:${wrTono(nom)}"><span class="h-ini no-i18n">${esc(wrIni(nom) || '★')}</span>${im}</div>`;
+};
+async function wrapped(y, solo = null) {
+  wrDesbloquear();  // aún dentro del toque que lo abre: así luego puede sonar la música
+  const {a, mg, P, Se, An, E, series_, serieAnio, animeAnio, lectura, mejores, conFoto, hay} = datosAnio(y, solo), S = [];
+  if ((a.paises || []).length && !MUNDO) try { MUNDO = await (await fetch('/mundo.json')).json(); } catch (e) {}
+  const col = cs => cs.map((c, j) => hay.includes(c) ? c : hay[j % hay.length]);
+  // m: lo que sale en esa pantalla (su música de fondo); si no se dice, el del fondo
+  const add = (cs, html, fondo, capa, m) => S.push({cs: col(cs), html, fondo: fondo && fondo.img ? fondo : null, capa, m: m || fondo || null});
+  const MES = LANG === 'en' ? MESES_EN : MESES_ES, cEp = Se ? 'sz' : 'al';
+  const suma = xs => (xs || []).reduce((s_, v) => s_ + v, 0);
+  // piezas
+  const txt = s => `<span>${esc(s)}</span>`, tit = s => `<span class="no-i18n">${esc(s)}</span>`;
+  const num = v => `<span class="h-num" data-n="${v}">${nfmt(v)}</span>`;
+  const partes = xs => xs.filter(x => x !== '' && x != null).map(x => typeof x === 'number' ? `<b>${num(x)}</b>` : typeof x === 'object' ? x.h : txt(x)).join(' ');
+  const pre = s => `<div class="h-pre">${txt(s)}</div>`, post = (...xs) => `<div class="h-post">${partes(xs)}</div>`;
+  const d = (...xs) => `<div class="h-d">${partes(xs)}</div>`, h = s => ({h: s}), T = s => ({h: `<b>${tit(s)}</b>`});
+  const grande = v => `<div class="h-grande">${typeof v === 'number' ? num(v) : esc(v)}</div>`;
+  const titular = (s, i18n) => `<div class="h-grande texto">${i18n ? txt(s) : tit(s)}</div>`;
+  const subt = s => `<div class="h-sub">${txt(s)}</div>`;
+  const foto = wrFoto;
+  const dato = (v, k_, c) => `<div class="h-dato" style="--c:var(--${c})"><i></i><b>${num(v)}</b>${txt(k_)}</div>`;
+  const datos = xs => { xs = xs.filter(Boolean); return xs.length ? `<div class="h-datos">${xs.slice(0, xs.length >= 4 ? 4 : xs.length >= 2 ? 2 : 1).join('')}</div>` : ''; };
+  const mosaico = xs => xs.length ? `<div class="h-mosaico" style="--n:${xs.length}">` + xs.map((x, k_) => `<div style="--k:${k_}">${foto(x, '')}</div>`).join('') + '</div>' : '';
+  const fila = (xs, v) => xs.length ? `<div class="h-fila">` + xs.map((x, k_) => `<div class="h-fila-c" style="--k:${k_}">${foto(x, 'h-mini')}${tit(x.k)}${v ? `<small>${esc(v(x))}</small>` : ''}</div>`).join('') + '</div>' : '';
+  const ranking = (xs, desde, v, cls = 'h-cara') => xs.length ? `<ol class="h-ranking" style="--desde:${desde - 1}">` + xs.map(x => `<li>${foto(x, cls)}${tit(x.k)}<b>${esc(v(x))}</b></li>`).join('') + '</ol>' : '';
+  // columnas: series [{v: [12 valores], c: color, n: nombre}] apiladas; la más alta, resaltada
+  const columnas = (series, etiquetas, bajo, rotulo) => {
+    const n = etiquetas.length, tot = etiquetas.map((_, i) => suma(series.map(s_ => s_.v[i]))), max = Math.max(1, ...tot), top = tot.indexOf(Math.max(...tot));
+    return `<div class="h-meses${bajo ? ' bajo' : ''}" style="--n:${n}">` + etiquetas.map((e, i) => `<div class="h-mes${i === top ? ' top' : ''}"><b>${i === top ? nfmt(tot[i]) : ''}</b><div>` +
+      series.map(s_ => `<i style="--h:${100 * s_.v[i] / max}%;--i:${i};--c:var(--${s_.c})"></i>`).join('') + `</div><span>${rotulo ? rotulo(e, i) : esc(e)}</span></div>`).join('') + '</div>' +
+      (series.length > 1 ? `<div class="h-leyenda">` + series.map(s_ => `<span style="--c:var(--${s_.c})">${esc(s_.n)}</span>`).join('') + '</div>' : '');
+  };
 
-  add(['dx', 'al', 'sz'], k('Tri-Sync') + `<div class="n" style="font-size:min(130px,32vw)">${esc(y)}</div>` + tt('Tu año en pelis, series y anime') + sub('Toca para avanzar'));
-  if (a.horas) {
-    const anillos = Math.round(a.horas * 60 / 683);  // la trilogía de El Señor de los Anillos (versión extendida): 683 min
-    add(['dx', 'lb'], k('Este año has visto') + n(a.horas) + tt('horas') + sub('Son', Math.round(a.horas / 24), 'días enteros delante de la pantalla.') +
-      (anillos > 1 ? sub('Como ver', anillos, 'veces la trilogía de El Señor de los Anillos en versión extendida.') : ''));
+  // 1. portada: mosaico de carteles inclinado
+  add(['dx', 'al', 'sz'], pre(solo ? ANIO_SOLO[solo][0] : 'Tu resumen del año') + `<div class="h-grande">${esc(y)}</div>` + post(solo === 'manga' ? 'Lo que leíste este año, capítulo a capítulo' : 'Lo que viste este año, día a día') +
+    `<div class="h-pista">${txt('Toca para avanzar · mantén pulsado para pausar')}</div>`, null,
+    conFoto.length ? `<div class="h-collage">` + Array.from({length: 36}, (_, k_) => foto(conFoto[k_ % conFoto.length], 'h-tesela')).join('') + '</div>' : '', conFoto[0]);
+  // 2. las cifras del año
+  const cifras = [P && a.pelis && ['pelis', a.pelis, 'películas', 'lb'], E && a.episodios && ['eps', a.episodios, 'episodios', cEp],
+    mg && (mg.caps_h || mg.caps) && ['manga', Math.max(mg.caps || 0, mg.caps_h || 0), 'capítulos de manga', 'al'],
+    a.dias && ['dias', a.dias, 'días con algo visto', 'dx'], a.racha > 1 && ['racha', a.racha, 'días seguidos (racha)', 'dx'],
+    E && a.series && ['series', a.series, Se && An ? 'series y animes' : An ? 'animes' : 'series', cEp]].filter(Boolean);
+  if (a.horas || cifras.length) {
+    const prota = a.horas ? null : cifras[0];
+    const anillos = Math.round((a.horas || 0) * 60 / 683);  // la trilogía de El Señor de los Anillos (versión extendida): 683 min
+    add(['dx', 'lb', 'sz'], pre(solo === 'manga' ? 'Este año has leído' : 'Este año has visto') + grande(a.horas || prota[1]) + post(a.horas ? 'horas delante de la pantalla' : prota[2]) +
+      datos(cifras.filter(c => c !== prota).map(c => dato(c[1], c[2], c[3]))) +
+      (anillos > 1 ? d('Como ver', anillos, 'veces la trilogía de El Señor de los Anillos en versión extendida.') : ''));
   }
-  if (a.dias) add(['sz', 'dx'], k('Días con algo visto') + n(a.dias) + sub('De 365.', a.racha > 1 ? 'Tu racha más larga:' : '', a.racha > 1 ? a.racha : '', a.racha > 1 ? 'días seguidos.' : '') +
-    (a.top_dia ? sub('Tu día más intenso:', fecha(a.top_dia.d) + ':', ...(a.top_dia.p ? [a.top_dia.p, a.top_dia.p === 1 ? 'peli' : 'pelis'] : []), ...(a.top_dia.p && a.top_dia.e ? ['y'] : []), ...(a.top_dia.e ? [a.top_dia.e, a.top_dia.e === 1 ? 'episodio.' : 'episodios.'] : [])) : ''));
-  if (a.dia_semana != null || a.hora != null) add(['al', 'sz'], k('Tu momento') + (a.dia_semana != null ? tt(DIAS_SEM[a.dia_semana], true) : '') +
-    (a.hora != null ? sub('Sobre todo hacia las', `${String(a.hora).padStart(2, '0')}:00`) : '') + sub('Es cuando más pelis y episodios marcas.'));
-  // mes a mes: pelis y episodios por separado (cada gráfica con su escala) y el mes más fuerte de cada uno
-  if (a.meses_p && (Math.max(...a.meses_p) || Math.max(...a.meses_e) || mg && mg.meses && Math.max(...mg.meses))) {
-    const ini = ['E', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
-    const graf = (xs, nom, c) => {
-      const m = Math.max(...xs);
-      if (!m) return '';
-      return `<div class="wrmt"><span>${esc(nom)}</span> <b>${nfmt(xs.reduce((s_, v) => s_ + v, 0))}</b></div><div class="wrm">` +
-        xs.map((v, i) => `<div class="${v === m ? 'max' : ''}"><em>${v === m ? nfmt(v) : ''}</em><i style="--h:${Math.max(3, 100 * v / m)}%;background:var(--${c});animation-delay:${0.25 + i * 0.05}s"></i>${ini[i]}</div>`).join('') + '</div>' +
-        sub('Su mes más fuerte:', MESES_ES[xs.indexOf(m)] + ',', 'con', m, nom.toLowerCase() + '.');
-    };
-    add(['lb', 'sz'], k('Tu año mes a mes') + graf(a.meses_p, 'Películas', 'lb') + graf(a.meses_e, 'Episodios', 'sz') +
-      (mg && mg.meses ? graf(mg.meses, 'Capítulos de manga', 'al') : ''));
+  // 3. el calendario del año: un cuadrito por día; la racha más larga, encendida
+  if (a.dias && (a.cal || []).length) {
+    const cal = a.cal, max = Math.max(1, ...cal), off = (new Date(+y, 0, 1).getDay() + 6) % 7;
+    let ini = -1, mejor = [0, -1];
+    cal.forEach((v, i) => { if (v) { if (ini < 0) ini = i; if (i - ini > mejor[1] - mejor[0]) mejor = [ini, i]; } else ini = -1; });
+    const celdas = Array.from({length: off}, () => '<i class="x"></i>').join('') + cal.map((v, i) =>
+      `<i class="${v ? 'v' : ''}${a.racha > 1 && i >= mejor[0] && i <= mejor[1] ? ' r' : ''}" style="--p:${(v / max).toFixed(2)};--s:${Math.floor((i + off) / 7)}"></i>`).join('');
+    const sem = m => Math.floor(((new Date(+y, m, 1) - new Date(+y, 0, 1)) / 864e5 + off) / 7);
+    const td = a.top_dia, fecha = x => { const [yy, mm, dd] = x.split('-'); return `${+dd} de ${MESES_ES[mm - 1]} de ${yy}`; };
+    add(['sz', 'dx'], pre('Días con algo visto') + grande(a.dias) + post(cal.length === 366 ? 'De 366.' : 'De 365.') +
+      `<div class="h-cal">${celdas}</div><div class="h-calm" style="grid-template-columns:repeat(${Math.ceil((cal.length + off) / 7)},1fr)">` +
+      MES.map((m, i) => `<span style="grid-column:${sem(i) + 1} / span 4">${esc(m.slice(0, 3))}</span>`).join('') + '</div>' +
+      (a.racha > 1 ? d('Tu racha más larga:', a.racha, 'días seguidos.') : '') +
+      (td ? d('Tu día más intenso:', fecha(td.d) + ':', ...(td.p ? [td.p, td.p === 1 ? 'peli' : 'pelis'] : []), ...(td.p && td.e ? ['y'] : []), ...(td.e ? [td.e, td.e === 1 ? 'episodio.' : 'episodios.'] : [])) : ''));
   }
-  if (a.pelis) add(['lb', 'dx'], k('Películas') + n(a.pelis) + (a.revisionadas ? sub(a.pelis_nuevas, 'por primera vez y', a.revisionadas, 'que volviste a ver.') : '') +
-    (a.primera ? sub('La primera:', a.primera) + sub('La última:', a.ultima) : '') + (a.decada ? `<div class="chip2"><span>Tu década favorita:</span> <b>${esc(+a.decada[0] < 2000 ? "los " + a.decada[0].slice(2) : a.decada[0] + 's')}</b></div>` : ''));
-  if ((a.mejores || []).length) add(['lb', 'sz'], k('Tus pelis mejor puntuadas') + poster(a.mejores[0]) + ol(a.mejores), a.mejores[0]);
-  if ((a.directores || []).length || (a.actores || []).length) add(['dx', 'lb'], ((a.directores || []).length ? k('Tus directores del año') + ol(a.directores.map(x => Object.assign({}, x, {v: nfmt(x.n) + ' pelis'})), true) : '') +
-    ((a.actores || []).length ? k('Las caras que más viste') + ol(a.actores.map(x => Object.assign({}, x, {v: nfmt(x.n) + ' pelis'})), true) : ''));
-  if (a.larga) add(['lb', 'al'], k('La más larga') + poster(a.larga, true) + tt(a.larga.k) + sub(a.larga.v, 'minutos de una tacada.'), a.larga);
-  if (a.episodios) add(['sz', 'al'], k('Episodios') + n(a.episodios) + sub('De', a.series, 'series y animes.') + (a.series_nuevas ? sub(a.series_nuevas, 'empezadas este año.') : ''));
-  if ((a.top_series || []).length) add(['sz', 'dx'], k('Lo que más viste') + poster(a.top_series[0]) + ol(a.top_series.map(x => Object.assign({}, x, {v: nfmt(x.n) + ' eps'}))), a.top_series[0]);
-  if (a.ep_anime) {
+  // 4. mes a mes: pelis y episodios apilados; el manga, aparte (otra unidad)
+  {
+    const pila = [P && suma(a.meses_p) && {v: a.meses_p, c: 'lb', n: 'Películas'}, E && suma(a.meses_e) && {v: a.meses_e, c: cEp, n: 'Episodios'}].filter(Boolean);
+    const mm = mg && suma(mg.meses) ? {v: mg.meses, c: 'al', n: 'Capítulos de manga'} : null;
+    const base = pila.length ? pila : mm ? [mm] : [];
+    if (base.length) {
+      const tot = MES.map((_, i) => suma(base.map(s_ => s_.v[i]))), top = tot.indexOf(Math.max(...tot));
+      add(['lb', 'sz', 'al'], pre('Tu mes más fuerte') + titular(MES[top]) +
+        d(...base.filter(s_ => s_.v[top]).flatMap((s_, j) => [...(j ? ['·'] : []), s_.v[top], s_.n.toLowerCase()])) + columnas(base, MES.map(m => m[0].toUpperCase()), false) +
+        (pila.length && mm ? subt('Capítulos de manga') + columnas([mm], MES.map(m => m[0].toUpperCase()), true) : ''));
+    }
+  }
+  // 5. tu momento: el día de la semana y la hora
+  if (a.dia_semana != null || a.hora != null) {
+    const dias = LANG === 'en' ? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] : ['lun', 'mar', 'mié', 'jue', 'vie', 'sáb', 'dom'];
+    const pd = a.por_dia || [], mx = Math.max(1, ...pd);
+    add(['al', 'sz', 'dx'], pre('Tu momento') + (a.dia_semana != null ? titular(DIAS_SEM[a.dia_semana], true) : '') +
+      (suma(pd) ? `<div class="h-hbarras">` + pd.map((v, i) => `<div class="h-hb${i === a.dia_semana ? ' top' : ''}"><span>${esc(dias[i])}</span><div><i style="--w:${100 * v / mx}%"></i></div><b>${nfmt(v)}</b></div>`).join('') + '</div>' : '') +
+      (suma(a.por_hora) ? subt('A lo largo del día') + columnas([{v: a.por_hora, c: 'dx', n: ''}], [...Array(24).keys()], true, (e) => e % 6 ? '' : e + 'h') : '') +
+      (a.hora != null ? d('Sobre todo hacia las', `${String(a.hora).padStart(2, '0')}:00`) : '') +
+      post(P && E ? 'Es cuando más pelis y episodios marcas.' : P ? 'Es cuando más pelis marcas.' : 'Es cuando más episodios marcas.'));
+  }
+  // 6. películas
+  if (P && a.pelis) add(['lb', 'dx'], pre('Películas') + grande(a.pelis) + (a.revisionadas ? post(a.pelis_nuevas, 'por primera vez y', a.revisionadas, 'que volviste a ver.') : post('películas')) +
+    (mejores.length ? mosaico(mejores.slice(0, 5)) : suma(a.meses_p) ? columnas([{v: a.meses_p, c: 'lb', n: ''}], MES.map(m => m[0].toUpperCase()), true) : '') +
+    (a.decada ? `<div class="h-chips"><span>${txt('Tu década favorita:')} <b>${esc(+a.decada[0] < 2000 ? (LANG === 'en' ? 'the ' : 'los ') + a.decada[0].slice(2) + (LANG === 'en' ? 's' : '') : a.decada[0] + 's')}</b></span></div>` : '') +
+    (a.primera ? d('La primera:', T(a.primera)) + d('La última:', T(a.ultima)) : ''), mejores[0]);
+  // 7. la peli del año (la mejor puntuada) y del 2.º al 5.º
+  if (mejores.length) add(['lb', 'sz'], pre('Tu peli del año') + foto(mejores[0], 'h-portada') + `<div class="h-titulo">${tit(mejores[0].k)}</div>` +
+    d('Tu nota:', T(mejores[0].v)) + fila(mejores.slice(1, 5), x => x.v), mejores[0]);
+  // 8. personas: directores y actores, con su cara (o sus iniciales)
+  const dirs = P ? a.directores || [] : [], acts = P ? a.actores || [] : [];
+  if (dirs.length || acts.length) {
+    const [uno, resto, otros] = dirs.length ? [dirs[0], dirs.slice(1), acts] : [acts[0], acts.slice(1), []];
+    const pel = x => `${nfmt(x.n)} ${t(x.n === 1 ? 'peli' : 'pelis')}`;
+    add(['dx', 'lb'], pre(dirs.length ? 'Tu director del año' : 'Las caras que más viste') + foto(uno, otros.length ? 'h-cara grande peq' : 'h-cara grande') + titular(uno.k) +
+      d(uno.n, 'pelis suyas este año.') + ranking(resto, 2, pel) + (otros.length ? subt('Las caras que más viste') + ranking(otros, 1, pel) : ''));
+  }
+  // 9. la más larga
+  if (P && a.larga) add(['lb', 'al'], pre('La más larga') + foto(a.larga, 'h-portada') + `<div class="h-titulo">${tit(a.larga.k)}</div>` +
+    datos([dato(a.larga.v, 'minutos de una tacada.', 'lb'), dato(Math.round(a.larga.v / 6) / 10, 'horas', 'dx')]), a.larga);
+  // 10. episodios
+  if (E && a.episodios) {
     const pct = Math.round(100 * a.ep_anime / Math.max(1, a.episodios));
-    add(['al', 'sz'], k('Anime') + `<svg class="aro" viewBox="0 0 120 120"><circle class="fondo" cx="60" cy="60" r="50"/><circle class="valor" cx="60" cy="60" r="50" transform="rotate(-90 60 60)" pathLength="100" stroke-dasharray="0 100" data-p="${pct}"/>` +
-      `<text x="60" y="68" text-anchor="middle">${pct} %</text></svg>` + sub(a.ep_anime, 'de tus episodios fueron de anime.'));
+    add([cEp, 'al'], pre('Episodios') + grande(a.episodios) + post('De', a.series, Se && An ? 'series y animes.' : An ? 'animes.' : 'series.') +
+      (Se && An && a.ep_anime && a.ep_series ? `<svg class="aro" viewBox="0 0 120 120" style="--c:var(--al)"><circle class="fondo" cx="60" cy="60" r="50"/><circle class="valor" cx="60" cy="60" r="50" transform="rotate(-90 60 60)" pathLength="100" stroke-dasharray="0 100" data-p="${pct}"/>` +
+        `<text x="60" y="68" text-anchor="middle">${pct} %</text></svg>` + d(a.ep_anime, 'de tus episodios fueron de anime.') : mosaico(series_.slice(0, 5))) +
+      (a.series_nuevas ? d(a.series_nuevas, 'empezadas este año.') : ''), series_[0]);
   }
-  // manga: con el historial de AniList, lo que leíste ese año; sin él, los que terminaste
-  if (mg && mg.caps_h) {
-    // los terminados cuentan sus capítulos aunque los pasaras a la lista de golpe; lo marcado día a día va aparte
-    const caps = Math.max(mg.caps || 0, mg.caps_h);
-    add(['al', 'lb'], k('Manga') + n(mg.terminados || caps) + tt(mg.terminados ? (mg.terminados === 1 ? 'manga terminado' : 'mangas terminados') : 'capítulos leídos') +
-      (mg.terminados ? sub(caps, 'capítulos: unas', Math.round(caps * 5 / 60), 'horas leyendo.') : sub('Unas', Math.round(caps * 5 / 60), 'horas leyendo.')) +
-      sub('Marcaste capítulos en', mg.dias, 'días.') + (mg.racha > 1 ? sub('Tu racha leyendo:', mg.racha, 'días seguidos.') : ''));
-    if (mg.lectura.length) add(['al', 'dx'], k('Lo que más leíste') + poster(mg.lectura[0]) + ol(mg.lectura.map(x => Object.assign({}, x, {v: nfmt(x.n) + ' caps'}))), mg.lectura[0]);
-    if (mg.autor || mg.nicho) add(['lb', 'al'], (mg.autor ? k('Tu mangaka del año') + tt(mg.autor.k, true) + sub(mg.autor.n, 'capítulos suyos.') : '') +
-      (mg.nicho ? k('Tu joya oculta') + poster(mg.nicho) + tt(mg.nicho.k) + sub('Solo', mg.nicho.pop, 'personas lo tienen en AniList.') : ''), mg.nicho);
-  } else if (mg && mg.terminados) add(['al', 'lb'], k('Manga') + n(mg.terminados) + tt(mg.terminados === 1 ? 'manga terminado' : 'mangas terminados') +
-    (mg.caps ? sub(mg.caps, 'capítulos.') : '') + (mg.top.length ? ol(mg.top) : ''));
-  if ((a.generos || []).length) add(['dx', 'al'], k('Tu género del año') + tt(a.generos[0].k, true) + ol(a.generos.slice(1, 5)));
-  // tu perfil del año: lo que más te define
+  // 11. la serie y el anime del año
+  const eps = x => `${nfmt(x.n)} ${t('eps')}`;
+  if (serieAnio.length) add(['sz', 'dx'], pre('Tu serie del año') + foto(serieAnio[0], 'h-portada') + `<div class="h-titulo">${tit(serieAnio[0].k)}</div>` +
+    d(serieAnio[0].n, 'episodios.') + fila(serieAnio.slice(1, 5), eps), serieAnio[0]);
+  if (animeAnio.length) add(['al', 'sz'], pre('Tu anime del año') + foto(animeAnio[0], 'h-portada') + `<div class="h-titulo">${tit(animeAnio[0].k)}</div>` +
+    d(animeAnio[0].n, 'episodios.') + fila(animeAnio.slice(1, 5), eps), animeAnio[0]);
+  // 12. manga: con el historial de AniList, lo que leíste ese año; sin él, los que terminaste
+  if (mg && (mg.caps_h || mg.terminados)) {
+    const caps = Math.max(mg.caps || 0, mg.caps_h || 0);  // los terminados cuentan sus capítulos aunque los pasaras a la lista de golpe
+    add(['al', 'lb'], pre('Manga') + grande(mg.terminados || caps) + post(mg.terminados ? (mg.terminados === 1 ? 'manga terminado' : 'mangas terminados') : 'capítulos leídos') +
+      mosaico(lectura.slice(0, 5)) +
+      (caps ? d(caps, 'capítulos: unas', Math.round(caps * 5 / 60), 'horas leyendo.') : '') + (mg.dias ? d('Marcaste capítulos en', mg.dias, 'días.') : '') +
+      (mg.racha > 1 ? d('Tu racha leyendo:', mg.racha, 'días seguidos.') : ''), lectura[0]);
+    if (lectura.length) add(['al', 'dx'], pre('Tu manga del año') + foto(lectura[0], 'h-portada') + `<div class="h-titulo">${tit(lectura[0].k)}</div>` +
+      (lectura[0].n ? d(lectura[0].n, 'capítulos.') : lectura[0].v ? d('Tu nota:', T(lectura[0].v)) : '') +
+      fila(lectura.slice(1, 5), x => x.n ? `${nfmt(x.n)} ${t('caps')}` : x.v || ''), lectura[0]);
+    if (mg.autor || mg.nicho) add(['lb', 'al'], (mg.nicho ? pre('Tu joya oculta') + foto(mg.nicho, 'h-portada') + `<div class="h-titulo">${tit(mg.nicho.k)}</div>` +
+      d('Solo', mg.nicho.pop, 'personas lo tienen en AniList.') : '') +
+      (mg.autor ? (mg.nicho ? subt('Tu mangaka del año') : pre('Tu mangaka del año') + foto(mg.autor, 'h-cara grande')) + `<div class="h-titulo">${tit(mg.autor.k)}</div>` + d(mg.autor.n, 'capítulos suyos.') : ''), mg.nicho);
+  }
+  // 13. géneros como burbujas (el tamaño, lo que pesa cada uno)
+  const gens = (a.generos || []).slice(0, 7);
+  if (gens.length) {
+    const mx = gens[0].n;
+    add(['dx', 'al', 'lb'], pre('Tu género del año') + titular(gens[0].k, true) + `<div class="h-burbujas">` + gens.map((g, k_) =>
+      `<div class="h-burbuja" style="--d:${Math.round(64 + 104 * Math.sqrt(g.n / mx))}px;--c:var(--${hay[k_ % hay.length]});--k:${k_}">${txt(g.k)}<small>${nfmt(g.n)}</small></div>`).join('') + '</div>');
+  }
+  // 14. países: el mapa con los del año encendidos
+  if ((a.paises || []).length) {
+    const on = new Set(a.paises.map(p => p.k)), nom = c => { const m = MUNDO && MUNDO.paises.find(p => p.c === c); return nombrePais(c, m ? m.n : c); };
+    const mapa = MUNDO ? `<svg class="h-mapa" viewBox="0 0 ${MUNDO.w} ${MUNDO.h * 0.86}">` + MUNDO.paises.map(m => m.d ? `<path d="${m.d}"${on.has(m.c) ? ' class="on"' : ''}/>` : '').join('') +
+      MUNDO.paises.filter(m => on.has(m.c) && !m.d && m.p).map(m => `<circle cx="${m.p[0]}" cy="${m.p[1]}" r="3.5"/>`).join('') + '</svg>' : '';
+    add(['dx', 'lb', 'sz'], pre('Tus países del año') + grande(a.paises.length) + post(a.paises.length === 1 ? 'país en lo que viste' : 'países en lo que viste') + mapa +
+      `<div class="h-chips no-i18n">` + a.paises.slice(0, 6).map(p => `<span>${esc(nom(p.k))} <b>${nfmt(p.n)}</b></span>`).join('') + '</div>');
+  }
+  // 15. tu perfil del año: lo que más te define (tarjeta con icono)
   const perfil = [];
-  if (a.episodios && a.ep_anime / a.episodios > 0.6) perfil.push(['Otaku de corazón', 'El anime manda en tu año.']);
-  if (a.top_dia && a.top_dia.n >= 15) perfil.push(['Rey del maratón', 'Hay días en los que no hay quien te pare.']);
-  if (a.pelis >= 100) perfil.push(['Cinéfilo empedernido', 'Más de cien pelis en un año.']);
-  if (a.racha >= 30) perfil.push(['Constante', 'Un mes seguido o más sin fallar ni un día.']);
-  if ((a.generos || []).length >= 5 && a.generos[4].n >= a.generos[0].n / 3) perfil.push(['Ecléctico', 'De todo un poco: ningún género te encasilla.']);
-  if (perfil.length) add(['al', 'dx', 'lb'], k('Tu perfil del año') + tt(perfil[0][0], true) + sub(perfil[0][1]) +
-    (perfil.length > 1 ? `<div class="chips2">` + perfil.slice(1).map(p => `<div class="chip2">${esc(p[0])}</div>`).join('') + '</div>' : ''));
-  // el póster final: carteles de lo mejor del año y las cifras
-  const fotos = [...(a.mejores || []), ...(a.top_series || [])].filter(x => x.img).slice(0, 8);
-  add(['dx', 'al', 'sz'], (fotos.length >= 4 ? `<div class="collage">` + fotos.slice(0, 4).map(x => foto(x)).join('') + '</div>' : '') +
-    `<div class="t">Tu ${esc(y)}</div><div class="wrg">` + [[a.horas, 'horas'], [a.pelis, 'películas'], [a.episodios, 'episodios'], [a.dias, 'días con algo visto'],
-    [a.racha, 'días seguidos (racha)'], [mg ? mg.terminados : 0, 'mangas terminados']].filter(([v]) => v).map(([v, t_]) => `<div><b>${nfmt(v)}</b><span>${esc(t_)}</span></div>`).join('') + '</div>' +
-    `<div class="chips2">` + ((a.generos || [])[0] ? `<div class="chip2">${esc(a.generos[0].k)}</div>` : '') + (perfil[0] ? `<div class="chip2">${esc(perfil[0][0])}</div>` : '') + '</div>' + `<div class="wrfirma">Tri-Sync · ${esc(y)}</div>`);
-  WR = {S, i: 0, t: null, y};
+  const pctA = Math.round(100 * a.ep_anime / Math.max(1, a.episodios));
+  if (An && a.episodios && a.ep_anime / a.episodios > 0.6) perfil.push(['Otaku de corazón', 'El anime manda en tu año.', '🎌', d({h: `<b>${pctA} %</b>`}, 'de tus episodios fueron de anime.')]);
+  if (a.top_dia && a.top_dia.n >= 15) perfil.push(['Rey del maratón', 'Hay días en los que no hay quien te pare.', '🍿', d(a.top_dia.n, 'cosas vistas en un solo día.')]);
+  if (P && a.pelis >= 100) perfil.push(['Cinéfilo empedernido', 'Más de cien pelis en un año.', '🎬', d(a.pelis, 'películas.')]);
+  if (a.racha >= 30) perfil.push(['Constante', 'Un mes seguido o más sin fallar ni un día.', '🔥', d(a.racha, 'días seguidos.')]);
+  if (gens.length >= 5 && gens[4].n >= gens[0].n / 3) perfil.push(['Ecléctico', 'De todo un poco: ningún género te encasilla.', '🎨', `<div class="h-chips">${gens.slice(0, 5).map(g => `<span>${txt(g.k)}</span>`).join('')}</div>`]);
+  if (perfil.length) add(['al', 'dx', 'lb'], pre('Tu perfil del año') + `<div class="h-perfil"><div class="ico">${perfil[0][2]}</div><div class="t">${txt(perfil[0][0])}</div><div class="s">${txt(perfil[0][1])}</div></div>` +
+    perfil[0][3] + (perfil.length > 1 ? subt('Y además') + `<div class="h-chips">` + perfil.slice(1).map(p => `<span>${p[2]} ${txt(p[0])}</span>`).join('') + '</div>' : ''));
+  // 16. la tarjeta final (la que se guarda como imagen): carteles, cifras y lo mejor del año
+  const cif = [a.horas && [a.horas, 'horas'], ...cifras.filter(c => c[0] !== 'series').map(c => [c[1], c[2]])].filter(Boolean).slice(0, 4);
+  const cols = [mejores[0] && ['Tu peli del año', mejores[0].k], serieAnio[0] && ['Tu serie del año', serieAnio[0].k], animeAnio[0] && ['Tu anime del año', animeAnio[0].k],
+    lectura[0] && ['Tu manga del año', lectura[0].k], gens[0] && ['Tu género del año', gens[0].k, true]].filter(Boolean).slice(0, 4);
+  const tira = conFoto.slice(0, 5);
+  // mes a mes para la imagen: pelis y episodios juntos (o los capítulos de manga)
+  const mesesC = MES.map((_, i) => (P ? (a.meses_p || [])[i] || 0 : 0) + (E ? (a.meses_e || [])[i] || 0 : 0) + (!P && !E && mg ? (mg.meses || [])[i] || 0 : 0));
+  WR = {S: [], i: 0, y, cartel: {fondo: conFoto.find(x => x.img), tira, perfil: perfil[0], cif: cif.length % 2 && cif.length > 1 ? cif.slice(0, -1) : cif, cols, meses: mesesC, titulo: solo ? ANIO_SOLO[solo][0] : 'Resumen del año'}};
+  const C = WR.cartel;
+  add(['dx', 'al', 'sz'], `<div class="h-poster"><div class="h-poster-cab"><img src="/logo.svg" alt=""><b>UniSync</b>${txt('Resumen del año')}<span class="h-poster-anio">${esc(y)}</span></div>` +
+    (tira.length ? `<div class="h-poster-tira">${tira.map(x => foto(x, '')).join('')}</div>` : '') +
+    (C.perfil ? `<div class="h-poster-perfil">${C.perfil[2]} ${txt(C.perfil[0])}</div>` : '') +
+    `<div class="h-rejilla">` + C.cif.map(([v, k_]) => `<div><div class="v">${num(v)}</div><div class="k">${txt(k_)}</div></div>`).join('') + '</div>' +
+    (cols.length ? `<div class="h-poster-cols">` + cols.map(([k_, v, tr]) => `<div><div class="k">${txt(k_)}</div><div class="v">${tr ? txt(v) : tit(v)}</div></div>`).join('') + '</div>' : '') +
+    `</div><button class="h-guardar" onclick="wrGuardar(this)">${txt('Guardar imagen')}</button>`, C.fondo);
+  // la música de cada pantalla: la banda sonora (o el opening) de lo que sale; se buscan ya, una a una
+  // el manga, con el opening de su anime (si lo tiene); el id de AniList ayuda a dar con el disco bueno
+  const tipoDe = x => lectura.includes(x) || mg && x === mg.nicho ? 'manga' : x.an ? 'anime' : series_.includes(x) ? 'serie' : 'peli';
+  const idAL = x => ((x.u || '') + ' ' + ((x.us || {}).al || '')).match(/anilist\.co\/(?:anime|manga)\/(\d+)/);
+  S.forEach(s_ => { const x = s_.m, k = x && x.k ? tipoDe(x) : null, al = k && idAL(x);
+    s_.mus = k ? {t: x.k, k, a: al ? al[1] : ''} : null; });
+  WR.S = S;
+  (async () => { for (const s_ of S) if (s_.mus && WR && WR.S === S) await wrUrlMusica(s_.mus); })();
   $('wr').classList.add('on');
   document.body.style.overflow = 'hidden';
+  document.activeElement && document.activeElement.blur();  // que el espacio no vuelva a pulsar el botón que lo abrió
   wrPinta();
 }
 function wrPinta() {
-  const {S, i, y} = WR, x = S[i], el = $('wrs');
+  const {S, i, y} = WR, x = S[i], el = $('wrs'), [c1, c2, c3] = [...x.cs, ...x.cs, ...x.cs];
   el.classList.remove('pausa');
-  el.innerHTML = (x.bg ? `<div class="wrbg" style="background-image:url('${esc(x.bg)}')"></div>` : '') +
-    x.cs.map((c, j) => `<div class="blob b${j + 1}" style="--c:var(--${c})"></div>`).join('') + '<div class="grano"></div>' +
-    `<div class="wrbar">${S.map((_, j) => `<i class="${j < i ? 'ya' : j === i ? 'ahora' : ''}"><b></b></i>`).join('')}</div>` +
-    `<div class="wrtop">${esc(y)}</div><button class="wrx" onclick="event.stopPropagation();wrCerrar()" aria-label="Cerrar">✕</button><div class="wrc">${x.html}</div>`;
-  // las cifras grandes suben desde cero; el aro se llena
+  const fondo = x.fondo ? `<div class="h-foto h-fondo"><img src="${esc(fotoGrande(x.fondo.img))}" alt="" onload="this.parentNode.classList.add('con-img')" onerror="this.remove()"></div>` : '';
+  el.innerHTML = `<div class="wrbar">${S.map((_, j) => `<i class="${j < i ? 'ya' : j === i ? 'ahora' : ''}"><b></b></i>`).join('')}</div>` +
+    `<div class="wrcab"><div class="wrsuena no-i18n" hidden></div>` +
+    `<button class="wrsonido" onclick="event.stopPropagation();wrMudo()" title="Música">${WRM.mudo ? '🔇' : '🔊'}</button>` +
+    `<button class="wrx" onclick="event.stopPropagation();wrCerrar()" aria-label="Cerrar" title="Cerrar">✕</button></div>` +
+    `<div class="h-diapo" style="--c1:var(--${c1});--c2:var(--${c2});--c3:var(--${c3})"><i class="h-blob b1"></i><i class="h-blob b2"></i><i class="h-blob b3"></i>` +
+    fondo + (x.capa || '') + `<i class="h-velo"></i><div class="h-scroll"><div class="h-centro">${x.html}</div></div></div>`;
+  const diapo = el.querySelector('.h-diapo');
+  [...el.querySelector('.h-centro').children].forEach((c, k) => c.style.setProperty('--i', k));  // entrada escalonada
+  // la barra avanza sola; la última se queda puesta hasta que la cierres
+  if (i < S.length - 1) el.querySelector('.wrbar i.ahora b').addEventListener('animationend', () => { if (WR && WR.i === i) wrPaso(1); }, {once: true});
+  // las cifras suben desde cero; el aro se llena; las gráficas crecen (.lista)
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  el.querySelectorAll('.n[data-n]').forEach(e => {
-    const fin = +e.dataset.n;
+  el.querySelectorAll('.h-num[data-n]').forEach(e => {
+    const fin = +e.dataset.n, dec = !Number.isInteger(fin);
     if (quieto || !fin) return;
     const t0 = performance.now();
-    const paso = t => { const p = Math.min(1, (t - t0) / 1100); e.textContent = nfmt(Math.round(fin * (1 - Math.pow(1 - p, 3)))); if (p < 1 && el.contains(e)) requestAnimationFrame(paso); };
+    const paso = t => {
+      const p = Math.min(1, Math.max(0, (t - t0) / 1100)), v = fin * (1 - Math.pow(1 - p, 3));
+      e.textContent = nfmt(p < 1 ? (dec ? Math.round(v * 10) / 10 : Math.round(v)) : fin);
+      if (p < 1 && e.isConnected) requestAnimationFrame(paso);
+    };
+    e.textContent = nfmt(0);
     requestAnimationFrame(paso);
   });
   el.querySelectorAll('.aro .valor').forEach(c => setTimeout(() => c.setAttribute('stroke-dasharray', `${c.dataset.p} 100`), quieto ? 0 : 300));
-  clearTimeout(WR.t);
-  WR.t = setTimeout(() => wrPaso(1), 7500);
+  requestAnimationFrame(() => requestAnimationFrame(() => diapo.classList.add('lista')));
+  wrPintaSuena(true);
+  wrSuena();
 }
+// «está sonando» arriba a la izquierda, como en las historias de las redes: portada mini, «Tema · Artista» de iTunes (se
+// desplaza si no cabe) y ondas mientras suena. Oculto si no suena nada; atenuado si está silenciado
+function wrPintaSuena(nuevo) {
+  const c = document.querySelector('.wrsuena'), m = WRM.info;
+  if (!c) return;
+  c.hidden = !WRM.url || !m || !m.url;
+  if (c.hidden) return;
+  c.classList.toggle('mudo', WRM.mudo);
+  c.classList.toggle('parado', WRM.mudo || wrAudio().paused);
+  if (!nuevo && c.dataset.url === m.url) return;
+  c.dataset.url = m.url;
+  const txt = [m.trackName, m.artistName].filter(Boolean).join(' · ');
+  c.innerHTML = (m.artworkUrl ? `<img class="wrsuena-p" src="${esc(m.artworkUrl)}" alt="" draggable="false" onerror="this.remove()">` : '<i class="wrsuena-p">♪</i>') +
+    `<div class="wrsuena-t"><span>${esc(txt)}</span></div><i class="h-ondas"><b></b><b></b><b></b><b></b></i>`;
+  requestAnimationFrame(() => wrMarquesina(c.querySelector('.wrsuena-t')));
+  c.classList.toggle('parado', WRM.mudo || wrAudio().paused);
+}
+function wrMarquesina(t) {
+  if (!t || !t.firstChild) return;
+  const d = t.firstChild.scrollWidth - t.clientWidth;
+  t.classList.toggle('largo', d > 2);
+  t.style.setProperty('--x', `${-d - 14}px`);
+  t.style.setProperty('--t', `${Math.max(7, 4 + d / 20)}s`);
+}
+addEventListener('resize', () => { if (WR) wrMarquesina(document.querySelector('.wrsuena-t')); });
+// música de fondo: el fragmento de 30 s de la banda sonora de lo que sale en cada pantalla (core/musica.py); si una
+// pantalla no tiene o no se encuentra, sigue la de antes. Fundido al cambiar; calla al pausar, al cerrar y en segundo plano
+const WRM = {el: null, url: '', info: null, mudo: localStorage.getItem('wrMudo') === '1', urls: {}, fundido: null}, WR_VOL = 0.35;
+const wrAudio = () => {
+  if (!WRM.el) {
+    WRM.el = new Audio(); WRM.el.loop = true; WRM.el.preload = 'auto';
+    for (const ev of ['playing', 'pause']) WRM.el.addEventListener(ev, () => wrPintaSuena());  // las ondas, solo mientras suena
+  }
+  return WRM.el;
+};
+function wrDesbloquear() {  // un sonido vacío dentro del toque: los móviles dejan sonar después a ese mismo <audio>
+  const a = wrAudio();
+  if (WRM.url) return;
+  a.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
+  a.play().catch(() => {});
+}
+function wrFundir(hasta, ms, fin) {
+  clearInterval(WRM.fundido);
+  const a = wrAudio(), v0 = a.volume, t0 = performance.now();
+  WRM.fundido = setInterval(() => {
+    const p = Math.min(1, (performance.now() - t0) / ms);
+    a.volume = Math.max(0, Math.min(1, v0 + (hasta - v0) * p));
+    if (p >= 1) { clearInterval(WRM.fundido); if (fin) fin(); }
+  }, 40);
+}
+const wrUrlMusica = m => {
+  const k = m.k + '|' + m.t + '|' + (m.a || '');
+  // {url, trackName, artistName, artworkUrl} (core/musica.buscar_info)
+  if (!(k in WRM.urls)) WRM.urls[k] = fetch(`/api/musica?t=${encodeURIComponent(m.t)}&k=${m.k}&a=${m.a || ''}`).then(r => r.json()).then(d => d && d.url ? d : {url: ''}).catch(() => ({url: ''}));
+  return WRM.urls[k];
+};
+function wrSuena() {
+  if (!WR) return;
+  const m = WR.S[WR.i].mus, i = WR.i;
+  if (!m) return wrSigue();
+  wrUrlMusica(m).then(info => {
+    const url = info.url;
+    if (!WR || WR.i !== i) return;
+    if (!url || url === WRM.url) return wrSigue();
+    const a = wrAudio(), cambia = () => { a.src = url; WRM.url = url; WRM.info = info; a.volume = 0; wrPintaSuena(); wrSigue(); };
+    if (WRM.url && !a.paused) wrFundir(0, 500, cambia); else cambia();
+  });
+}
+function wrSigue() {
+  const a = wrAudio();
+  if (!WR || WRM.mudo || !WRM.url || document.hidden || $('wrs').classList.contains('pausa')) return;
+  if (a.paused) a.play().catch(() => {});
+  wrFundir(WR_VOL, 900);
+}
+function wrCalla(parar) {
+  const a = wrAudio();
+  wrFundir(0, parar ? 400 : 200, () => { a.pause(); if (parar) { a.removeAttribute('src'); a.load(); WRM.url = ''; } });
+}
+function wrMudo() {
+  WRM.mudo = !WRM.mudo;
+  localStorage.setItem('wrMudo', WRM.mudo ? '1' : '0');
+  const b = document.querySelector('.wrsonido');
+  if (b) b.textContent = WRM.mudo ? '🔇' : '🔊';
+  wrPintaSuena();
+  if (WRM.mudo) wrCalla(false); else if (WRM.url) wrSigue(); else wrSuena();
+}
+document.addEventListener('visibilitychange', () => { if (!WR) return; if (document.hidden) wrAudio().pause(); else wrSigue(); });
 function wrPaso(d) {
   if (!WR) return;
   const i = WR.i + d;
-  if (i >= WR.S.length) { clearTimeout(WR.t); return; }  // la última se queda hasta que la cierres
+  if (i >= WR.S.length) return;  // la última se queda hasta que la cierres
   WR.i = Math.max(0, i);
   wrPinta();
+}
+// la tarjeta final como imagen (1080×1350) para compartirla: dibujada en un canvas con las mismas cifras. Los carteles
+// se piden con CORS (TMDB y AniList lo dan); los que no lo permiten salen con su color e iniciales
+async function wrGuardar(b) {
+  if (!WR || b.disabled) return;
+  const {y, cartel: C} = WR, W = 1080, H = 1350, cv = document.createElement('canvas'), x = cv.getContext('2d');
+  cv.width = W; cv.height = H;
+  b.disabled = true;
+  const cargar = url => new Promise(ok => { if (!url) return ok(null); const i = new Image(); i.crossOrigin = 'anonymous';
+    i.onload = () => ok(i); i.onerror = () => ok(null); setTimeout(() => ok(null), 8000);
+    // otra dirección que la de la página: si el navegador ya la tiene guardada sin CORS (de un <img>), no vale para el canvas
+    i.src = url + (url.includes('?') ? '&' : '?') + 'lienzo=1'; });
+  const tr = s => enIngles(s), css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || '#4a63e8';
+  const fuente = (p, w = 800) => { x.font = `${w} ${p}px system-ui, -apple-system, "Segoe UI", sans-serif`; };
+  const corta = (s, max) => { s = String(s); while (x.measureText(s).width > max && s.length > 1) s = s.slice(0, -2) + '…'; return s; };
+  const cubrir = (im, X, Y, w, h) => { const r = Math.max(w / im.width, h / im.height), iw = im.width * r, ih = im.height * r; x.drawImage(im, X + (w - iw) / 2, Y + (h - ih) / 2, iw, ih); };
+  const g = x.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, '#070912'); g.addColorStop(1, '#0d1222');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  [[css('--' + (WR.S[0].cs[0] || 'dx')), 150, 150], [css('--' + (WR.S[0].cs[1] || 'al')), 930, 1200]].forEach(([c, cx, cy]) => {
+    const r = x.createRadialGradient(cx, cy, 0, cx, cy, 760); r.addColorStop(0, c + '88'); r.addColorStop(1, c + '00'); x.fillStyle = r; x.fillRect(0, 0, W, H);
+  });
+  const fondo = C.fondo && await cargar(fotoGrande(C.fondo.img));
+  if (fondo) {  // Safari antiguo no tiene filter en el canvas: el cartel, solo muy tenue
+    x.save(); if ('filter' in x) x.filter = 'blur(60px) brightness(.45) saturate(1.4)'; else x.globalAlpha = .18;
+    cubrir(fondo, -150, -150, W + 300, H + 300); x.restore();
+  }
+  x.fillStyle = '#fff'; x.textBaseline = 'alphabetic';
+  fuente(34, 700); x.globalAlpha = .8; x.fillText(`UniSync · ${tr(C.titulo)}`, 80, 112); x.globalAlpha = 1;
+  fuente(150, 900); x.fillText(String(y), 72, 262);
+  // tira de carteles (2:3)
+  const ims = await Promise.all(C.tira.map(p => cargar(p.img ? fotoGrande(p.img) : null)));
+  const L = (W - 160 - 4 * 22) / 5, A = L * 1.5;
+  ims.forEach((im, k) => {
+    const X = 80 + k * (L + 22), Y = 310, nom = C.tira[k].k;
+    x.save(); x.beginPath(); x.roundRect(X, Y, L, A, 16); x.clip();
+    if (im) cubrir(im, X, Y, L, A);
+    else { const hu = wrTono(nom), gg = x.createLinearGradient(X, Y, X + L, Y + A); gg.addColorStop(0, `hsl(${hu} 60% 42%)`); gg.addColorStop(1, `hsl(${hu + 120} 55% 20%)`);
+      x.fillStyle = gg; x.fillRect(X, Y, L, A); x.fillStyle = '#fff'; fuente(56, 900); x.textAlign = 'center'; x.fillText(wrIni(nom) || '★', X + L / 2, Y + A / 2 + 20); x.textAlign = 'left'; }
+    x.restore();
+  });
+  let Y = C.tira.length ? 310 + A + 90 : 380;
+  if (C.perfil) { fuente(62, 900); x.fillText(corta(`${C.perfil[2]} ${tr(C.perfil[0])}`, W - 160), 80, Y); Y += 50; }
+  C.cif.forEach(([v, k], j) => {
+    const X = 80 + (j % 2) * 470, YY = Y + Math.floor(j / 2) * 160;
+    x.fillStyle = 'rgba(255,255,255,.1)'; x.beginPath(); x.roundRect(X, YY, C.cif.length === 1 ? 920 : 450, 140, 24); x.fill();
+    x.fillStyle = '#fff'; fuente(66, 900); x.fillText(nfmt(v), X + 28, YY + 80); fuente(28, 600); x.globalAlpha = .8; x.fillText(corta(tr(k), 400), X + 28, YY + 118); x.globalAlpha = 1;
+  });
+  Y += Math.ceil(C.cif.length / 2) * 160 + 30;
+  // mes a mes: doce columnas (la más alta, en blanco)
+  const mx = Math.max(...C.meses);
+  if (mx && Y + 230 < H - 100 - Math.ceil(C.cols.length / 2) * 100) {
+    const ini = (LANG === 'en' ? MESES_EN : MESES_ES).map(m => m[0].toUpperCase()), bw = (W - 160 - 11 * 14) / 12, alto = 150;
+    fuente(24, 800); x.globalAlpha = .65; x.fillText(tr('Mes a mes').toUpperCase(), 80, Y + 20); x.globalAlpha = 1;
+    C.meses.forEach((v, i) => {
+      const h = Math.max(4, alto * v / mx), X = 80 + i * (bw + 14);
+      x.fillStyle = v === mx ? '#fff' : 'rgba(255,255,255,.35)'; x.beginPath(); x.roundRect(X, Y + 40 + alto - h, bw, h, 8); x.fill();
+      x.fillStyle = '#fff'; fuente(22, 700); x.globalAlpha = .7; x.textAlign = 'center'; x.fillText(ini[i], X + bw / 2, Y + 40 + alto + 32); x.textAlign = 'left'; x.globalAlpha = 1;
+    });
+    Y += 270;
+  }
+  C.cols.forEach(([k, v, t_], j) => {
+    const X = 80 + (j % 2) * 470, YY = Y + Math.floor(j / 2) * 100;
+    if (YY > H - 90) return;
+    fuente(24, 800); x.globalAlpha = .65; x.fillText(tr(k).toUpperCase(), X, YY); x.globalAlpha = 1;
+    fuente(36, 800); x.fillText(corta(t_ ? tr(v) : v, 440), X, YY + 46);
+  });
+  fuente(24, 700); x.globalAlpha = .55; x.fillText('UniSync', 80, H - 50); x.globalAlpha = 1;
+  const blob = await new Promise(ok => { try { cv.toBlob(ok, 'image/png'); } catch (e) { ok(null); } });  // una imagen sin CORS «ensucia» el canvas
+  const listo = msg => { b.disabled = false; const sp = b.querySelector('span') || b; const antes = sp.textContent; sp.textContent = t(msg); setTimeout(() => { sp.textContent = antes; }, 2600); };
+  if (!blob) return listo('No se pudo crear la imagen');
+  const nombre = `unisync-${y}.png`;
+  try {
+    if (ANDROID || IOS) {  // la app: se guarda en el servidor y se baja a Descargas (Android) o se comparte (iPhone)
+      const png = await new Promise(ok => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.readAsDataURL(blob); });
+      const r = await (await fetch('/api/imagen', {method: 'POST', body: JSON.stringify({anio: y, png})})).json();
+      if (!r.archivo) return listo('No se pudo crear la imagen');
+      if (IOS) compartir(r.archivo); else { const l = document.createElement('a'); l.href = '/api/descargar/' + r.archivo; l.click(); }
+      return listo(IOS ? 'Listo' : 'Imagen guardada en Descargas');
+    }
+    const f = new File([blob], nombre, {type: 'image/png'});
+    if (matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({files: [f]})) { await navigator.share({files: [f]}); return listo('Listo'); }
+  } catch (e) { if (e.name === 'AbortError') return listo('Listo'); }
+  const u = URL.createObjectURL(blob), l = document.createElement('a');
+  l.href = u; l.download = nombre; l.click();
+  setTimeout(() => URL.revokeObjectURL(u), 5000);
+  listo('Imagen guardada en Descargas');
 }
 // botón atrás del móvil (MainActivity): cierra lo que esté abierto encima (resumen del año, novedades); true = ya hecho
 function atrasApp() {
@@ -1318,20 +1944,31 @@ function atrasApp() {
   if ($('nov').classList.contains('on')) { cerrarNov(); return true; }
   return false;
 }
-function wrCerrar() { if (WR) clearTimeout(WR.t); WR = null; $('wr').classList.remove('on'); $('wrs').innerHTML = ''; document.body.style.overflow = ''; }  // vacío: se paran sus animaciones
+function wrCerrar() { if (WR) wrCalla(true); WR = null; $('wr').classList.remove('on'); $('wrs').innerHTML = ''; document.body.style.overflow = ''; }  // vacío: se paran sus animaciones
 (() => {
   const el = $('wrs');
-  let t0 = 0, pausa = null;
-  el.addEventListener('pointerdown', () => { t0 = Date.now(); pausa = setTimeout(() => { if (WR) { clearTimeout(WR.t); el.classList.add('pausa'); } }, 250); });
-  el.addEventListener('pointerup', e => {
-    clearTimeout(pausa);
-    if (!WR || e.target.closest('.wrx')) return;
-    if (el.classList.contains('pausa')) { el.classList.remove('pausa'); WR.t = setTimeout(() => wrPaso(1), 3500); return; }  // soltar: sigue
-    if (Date.now() - t0 < 400) wrPaso(e.clientX - el.getBoundingClientRect().left < el.offsetWidth / 3 ? -1 : 1);
+  let pulsado = null;
+  // mantener pulsado pausa (la barra se para); un toque corto pasa de pantalla: el tercio izquierdo, atrás
+  el.addEventListener('pointerdown', e => {
+    if (!WR || e.target.closest('a, button')) return;
+    pulsado = {t: Date.now(), x: e.clientX};
+    el.classList.add('pausa');
+    if (WRM.url) wrCalla(false);
   });
+  const soltar = e => {
+    if (!pulsado) return;
+    el.classList.remove('pausa');
+    const corto = Date.now() - pulsado.t < 250, px = pulsado.x;
+    pulsado = null;
+    if (corto && e.type === 'pointerup' && WR) wrPaso(px - el.getBoundingClientRect().left < el.offsetWidth / 3 ? -1 : 1);
+    else wrSigue();
+  };
+  el.addEventListener('pointerup', soltar);
+  el.addEventListener('pointercancel', soltar);
+  el.addEventListener('contextmenu', e => { if (WR) e.preventDefault(); });  // mantener pulsado en el móvil no abre menús
   document.addEventListener('keydown', e => {
     if (!WR) return;
-    if (e.key === 'Escape') wrCerrar(); else if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); wrPaso(1); } else if (e.key === 'ArrowLeft') wrPaso(-1);
+    if (e.key === 'Escape') wrCerrar(); else if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); wrPaso(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); wrPaso(-1); }
   });
 })();
 
@@ -1339,7 +1976,7 @@ async function pintaMapa() {
   MUNDO = MUNDO || await (await fetch('/mundo.json')).json();
   const datos = (mapaDe(MAPA_TIPO)[MAPA_TIPO] || {})[MAPA_EST] || {}, c = TIPO[MAPA_TIPO][1];
   // pinchar un país: tus pelis de ese país en Letterboxd (en «Todo» y «Películas») o los animes de ese país en AniList
-  const urls = MAPA_TIPO === 'series' ? {} : urlsDe(MAPA_TIPO === 'anime' ? 'anime' : 'pelis');
+  const urls = MAPA_TIPO === 'series' || !APPS[MAPA_TIPO === 'anime' ? 'anilist' : 'letterboxd'] ? {} : urlsDe(MAPA_TIPO === 'anime' ? 'anime' : 'pelis');
   const web = MAPA_TIPO === 'anime' ? 'AniList' : 'Letterboxd', TACTIL = matchMedia('(pointer:coarse)').matches;
   const max = Math.max(1, ...Object.values(datos).map(p => p.n)), L = Math.log1p(max);
   const color = n => mezcla(c, 0.15 + 0.85 * Math.log1p(n) / L);
@@ -1449,6 +2086,11 @@ async function revisar(modo) {
   }, 900);
 }
 
+// el botón de un estado vacío: sin apps, a conectarlas; con apps, a revisar (de ahí sale todo lo demás)
+function accVacio() {
+  return Object.values(APPS).some(Boolean) ? `<div class="acc"><button class="pri" onclick="vista('rev');revisar('rapida')">Revisar ahora</button></div>`
+    : `<div class="acc"><button class="pri" onclick="vista('cfg')">Conectar mis apps</button></div>`;
+}
 // una app que acabas de quitar: sus diferencias dejan de salir ya, sin esperar a revisar
 const deAppQuitada = d => Object.keys(d.enlaces || {}).some(n => { const k = Object.keys(NOMBRES).find(k => NOMBRES[k] === n); return k && !APPS[k]; });
 function pintar() {
@@ -1461,8 +2103,8 @@ function pintar() {
     Object.entries(cats).map(([c, n]) => `<span class="chip ${filtroCat === c ? 'on' : ''}" onclick='filtroCat=${JSON.stringify(c)};pintar()'>${esc(c)}<b>${n}</b></span>`).join('');
   const items = all.filter(d => (!filtroCat || d.categoria === filtroCat) && (!q || d.titulo.toLowerCase().includes(q)));
   if (!DATA.calculado && !all.length) { $('lista').innerHTML = `<div class="empty"><b>Aún no has revisado</b>Pulsa «Revisión rápida» (o «Completa» la primera vez).</div>`; return contar(); }
-  if (!all.length && !CRUZAN) { $('lista').innerHTML = `<div class="empty"><b>Con estas apps no hay nada que comparar</b>${Object.values(APPS).filter(Boolean).length < 2 ? 'Con una sola app no hay con qué comparar: conecta otra para revisar. Las estadísticas ya salen con lo que tienes.' : `Letterboxd lleva películas y Serializd series: no tienen nada en común. Conecta Dixmax o AniList para revisar; las estadísticas sí salen con lo que tienes.`}</div>`; return contar(); }
-  if (!all.length) { $('lista').innerHTML = `<div class="empty"><b>✓ Todo cuadra</b>${esc(WEBS)} están sincronizados.</div>`; return contar(); }
+  if (!all.length && !CRUZAN) { $('lista').innerHTML = `<div class="empty"><b>Con estas apps no hay nada que comparar</b>${Object.values(APPS).filter(Boolean).length < 2 ? 'Con una sola app no hay con qué comparar: conecta otra para revisar. Las estadísticas ya salen con lo que tienes.' : `Letterboxd lleva películas y Serializd series: no tienen nada en común. Conecta Dixmax o AniList para revisar; las estadísticas sí salen con lo que tienes.`}<div class="acc"><button class="pri" onclick="vista('cfg')">Conectar otra app</button><button onclick="vista('stats')">Ver estadísticas</button></div></div>`; return contar(); }
+  if (!all.length) { $('lista').innerHTML = `<div class="empty"><b>✓ Todo cuadra</b>${esc(WEBS)} están sincronizados.<div class="acc"><button onclick="vista('stats')">Ver estadísticas</button></div></div>`; return contar(); }
   const g = {};
   items.forEach(d => (g[d.seccion + '|' + d.categoria] ??= []).push(d));
   $('lista').innerHTML = Object.entries(g).map(([k, lst]) => {
@@ -1511,7 +2153,26 @@ function elegidas() {
     .map(d => ({id: d.id, categoria: d.categoria, titulo: d.titulo, accion: sel[d.id], datos: d.datos,
                 texto: (d.opciones.find(o => o.clave === sel[d.id]) || {}).texto}));
 }
-function contar() { const n = elegidas().length; $('selInfo').textContent = n ? `${n} acciones seleccionadas` : 'Nada seleccionado'; }
+function contar() { const n = elegidas().length; $('selInfo').textContent = n ? `${n} acciones seleccionadas` : 'Nada seleccionado'; pintarFlujo(); }
+// Revisión en cuatro pasos: Revisar → Elegir → Simular → Aplicar. El que toca va resaltado y su botón es el principal
+// (uno solo a la vez); simular es opcional: Aplicar sigue a mano, pero se destaca después de simular lo elegido.
+let SIMULADO = null;
+const firmaSel = () => JSON.stringify(elegidas().map(a => [a.id, a.accion]));
+function pasoRev() {
+  const n = elegidas().length, hay = (DATA.diferencias || []).some(d => !deAppQuitada(d));
+  return !hay ? 0 : !n ? 1 : SIMULADO !== firmaSel() ? 2 : 3;
+}
+function pintarFlujo() {
+  const p = pasoRev(), n = elegidas().length;
+  $('flujo').innerHTML = ['Revisar', 'Elegir', 'Simular', 'Aplicar'].map((x, i) =>
+    `<span class="${i < p ? 'ya' : i === p ? 'ahora' : ''}"><i>${i < p ? '✓' : i + 1}</i>${esc(t(x))}</span>`).join('<b>›</b>');
+  $('bRev').classList.toggle('pri', p === 0);
+  $('bSim').classList.toggle('pri', p === 2);
+  $('bApl').classList.toggle('danger', p === 3);
+  ['bLimpiar', 'bSim', 'bApl'].forEach(id => $(id).disabled = !n);
+  document.querySelectorAll('#pasos .step').forEach(el => el.classList.remove('ahora'));
+  if (p === 0) $('numRev').parentElement.classList.add('ahora');
+}
 
 let runPoll = null;
 async function ejecutar(simulacion) {
@@ -1534,7 +2195,7 @@ function seguirRun() {
     if (r.error || r.activo === undefined) {
       clearInterval(runPoll); $('mP').classList.add('hidden'); $('bCancel').classList.add('hidden'); $('bCerrar').classList.remove('hidden');
       $('mT').textContent = 'No puedo seguir el progreso';
-      $('mF').innerHTML = '<p class="bad">Tri-Sync está desactualizado o cerrado: pulsa ⏻ Apagar (o espera a que se cierre) y ábrelo de nuevo desde el acceso directo. Lo que se aplicó queda en la carpeta logs.</p>';
+      $('mF').innerHTML = '<p class="bad">UniSync está desactualizado o cerrado: pulsa ⏻ Apagar (o espera a que se cierre) y ábrelo de nuevo desde el acceso directo. Lo que se aplicó queda en la carpeta logs.</p>';
       return;
     }
     const pct = r.total ? Math.round(100 * Math.max(0, r.hechos - (r.activo ? 1 : 0)) / r.total) : 0;
@@ -1542,7 +2203,7 @@ function seguirRun() {
     $('mPi').style.width = (r.activo ? pct : 100) + '%';
     $('mPt').textContent = r.activo ? `${Math.max(0, r.hechos - 1)} de ${r.total} · ${r.actual}` +
       (r.cancelar ? ' · cancelando (termina la acción en curso)…' : '') : '';
-    if (!r.activo && r.resultado) { clearInterval(runPoll); pantalla(false); fin(r); }
+    if (!r.activo && r.resultado) { clearInterval(runPoll); pantalla(false); if (r.simulacion) { SIMULADO = firmaSel(); pintarFlujo(); } fin(r); }
   };
   paso(); runPoll = setInterval(paso, 700);
 }
@@ -1585,54 +2246,127 @@ async function importar(inp) {
   $('prog').innerHTML = r.ok ? `<span class="ok">✓ Export de ${r.tipo === 'dixmax' ? 'Dixmax' : 'Letterboxd'} importado</span>` : `<span class="bad">${esc(r.texto)}</span>`;
   estado();
 }
-async function pasarMovil() {
-  const r = await (await fetch('/api/movil', {method: 'POST'})).json();
-  if (!r.ok) { $('movInfo').innerHTML = `<span class="bad">${esc(r.texto)}</span>`; return; }
-  const t = setInterval(async () => {
-    const m = await (await fetch('/api/movil/estado', {method: 'POST'})).json();
-    $('movInfo').innerHTML = m.error ? `<span class="bad">${esc(m.error)}</span>` : m.fin ? `<span class="ok">✓ Listo · aquí: ${esc(listaCambios(m.fin.aqui))} · en el móvil: ${esc(listaCambios(m.fin.alli))}</span>` : esc(m.mensajes.slice(-1)[0] || 'Empezando…');
-    if (!m.activo) { clearInterval(t); if (m.fin) { estado(); cargarDiff(); cargarCfg(); } }
-  }, 800);
-}
-
-// ---------- sincronizar por Wi-Fi (core/wifi.py): uno espera con dirección + código, el otro conecta ----------
-let WIFI_VIGILAR = false;
-const apiW = async (ruta, cuerpo) => (await fetch(ruta, {method: 'POST', body: JSON.stringify(cuerpo || {})})).json();
+// ---------- sincronizar: por cable (PC con un Android, adb) o por Wi-Fi (core/wifi.py) ----------
 const CAMBIOS_EN = {'ajustes': 'settings', 'reglas': 'rules', 'caché': 'cache', 'historial': 'history',
   'export de Dixmax': 'Dixmax export', 'export de Letterboxd': 'Letterboxd export'};
 const listaCambios = l => !l.length ? (LANG === 'en' ? 'nothing new' : 'nada nuevo')
   : l.map(x => LANG === 'en' ? (CAMBIOS_EN[x] || x.replace('(pulsa Instalar allí)', '(tap Install there)').replace('(pulsa Instalar)', '(tap Install)')) : x).join(', ');
+// el mismo resultado por cable y por Wi-Fi: lo recibido aquí y lo enviado al otro (ya en su idioma: no-i18n)
+const resultadoSinc = (aqui, alli) => `<span class="ok no-i18n">${LANG === 'en' ? '✓ Synced · Received: ' : '✓ Sincronizado · Recibido: '}${esc(listaCambios(aqui || []))}` +
+  `${LANG === 'en' ? ' · Sent: ' : ' · Enviado: '}${esc(listaCambios(alli || []))}</span>`;
+const MOVIL = () => document.body.classList.contains('movil');
+let SINC = null;
+try { SINC = localStorage.getItem('unisync_sinc'); } catch (e) {}
+function sincModo(m) {
+  SINC = m;
+  try { localStorage.setItem('unisync_sinc', m); } catch (e) {}
+  $('sCable').classList.toggle('on', m === 'cable'); $('sWifi').classList.toggle('on', m === 'wifi');
+  $('pCable').classList.toggle('hidden', m !== 'cable'); $('pWifi').classList.toggle('hidden', m !== 'wifi');
+  if (IOS) $('cableMovil').textContent = t('Por cable solo va con Android: usa el Wi-Fi.');
+  let visto = null; try { visto = localStorage.getItem('unisync_red_ios'); } catch (e) {}
+  $('wfIosPermiso').classList.toggle('hidden', !IOS || !!visto);
+  if (m === 'wifi') { $('wfConecta').classList.toggle('plegado', MOVIL() && !CONECTA_M); pintarWifi(); if (!MOVIL() || CONECTA_M) buscarWifi(); }
+}
+let CONECTA_M = false;  // en el móvil, «Conectar a otro» está plegado debajo de «Recibir conexión»
+function verConectar() {
+  CONECTA_M = !CONECTA_M;
+  $('wfConecta').classList.toggle('plegado', !CONECTA_M);
+  $('wfVerCon').textContent = t(CONECTA_M ? 'Conectar a otro ▾' : 'Conectar a otro ▸');
+  if (CONECTA_M) buscarWifi();
+}
+function iniciarSinc() { sincModo(SINC === 'cable' || SINC === 'wifi' ? SINC : MOVIL() ? 'wifi' : 'cable'); }
+async function pasarMovil() {
+  $('bCable').disabled = true;
+  const r = await (await fetch('/api/movil', {method: 'POST'})).json();
+  if (!r.ok) { $('bCable').disabled = false; $('movInfo').innerHTML = `<span class="bad">${esc(r.texto)}</span>`; return; }
+  const iv = setInterval(async () => {
+    const m = await (await fetch('/api/movil/estado', {method: 'POST'})).json();
+    $('movInfo').innerHTML = m.error ? `<span class="bad">${esc(m.error)}</span>` : m.fin ? resultadoSinc(m.fin.aqui, m.fin.alli) : esc(m.mensajes.slice(-1)[0] || 'Empezando…');
+    if (!m.activo) { clearInterval(iv); $('bCable').disabled = false; if (m.fin) { estado(); cargarDiff(); cargarCfg(); } }
+  }, 800);
+}
+
+let WIFI_VIGILAR = false, WF_ELEGIDA = '', WF_BUSCA = null, WF_ENC = [];
+const apiW = async (ruta, cuerpo) => (await fetch(ruta, {method: 'POST', body: JSON.stringify(cuerpo || {})})).json();
+let RED = null;  // Android: mientras recibe, que el Wi-Fi no descarte las preguntas de quien busca (difusión UDP)
+const redLocal = si => { if (si === RED) return; RED = si; try { if (ANDROID) UniSyncAndroid.redLocal(si); } catch (e) {} };
+// el código se escribe como se quiera (minúsculas, sin guion): aquí se pone en mayúsculas con su guion
+function formatoCodigo(el) {
+  const v = el.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10);
+  el.value = v.length > 5 ? v.slice(0, 5) + '-' + v.slice(5) : v;
+}
+// busca UniSync esperando en tu red (core/wifi.py, UDP): si hay uno, solo hace falta el código; si no, vuelve a mirar
+async function buscarWifi(vuelta = 0) {
+  clearTimeout(WF_BUSCA);
+  if (SINC !== 'wifi' || $('vCfg').classList.contains('hidden') || $('wfConecta').classList.contains('plegado')) return;
+  if (!vuelta) $('wfBusca').textContent = t('Buscando en tu red…');
+  let r; try { r = await apiW('/api/wifi/buscar'); } catch (e) { r = {encontrados: []}; }
+  WF_ENC = r.encontrados || [];
+  if (!WF_ENC.some(x => x.direccion === WF_ELEGIDA)) WF_ELEGIDA = WF_ENC.length === 1 ? WF_ENC[0].direccion : '';
+  pintarBusca();
+  // el otro puede ponerse a recibir dentro de un rato: se mira cada pocos segundos durante unos 2 minutos
+  if (!WF_ENC.length && vuelta < 20) WF_BUSCA = setTimeout(() => buscarWifi(vuelta + 1), 3000);
+}
+function pintarBusca() {
+  const nom = x => `${t(x.nombre || 'Dispositivo')} · UniSync ${x.version}`;
+  $('wfDirFila').classList.toggle('hidden', WF_ENC.length > 0);
+  $('wfBusca').innerHTML = !WF_ENC.length ? esc(t('Todavía no veo ninguno recibiendo: sigo buscando. Si no aparece, escribe también la dirección que enseña el otro.'))
+    : WF_ENC.length === 1 ? `<span class="ok">✓ ${esc(t('Encontrado:'))} <span class="no-i18n">${esc(nom(WF_ENC[0]))}</span></span>`
+    : esc(t('Hay varios recibiendo: elige cuál.')) + `<div class="wfLista no-i18n">` + WF_ENC.map(x =>
+      `<button class="${x.direccion === WF_ELEGIDA ? 'on' : ''}" onclick="WF_ELEGIDA='${esc(x.direccion)}';pintarBusca()">${esc(nom(x))} <small>${esc(x.direccion)}</small></button>`).join('') + '</div>';
+}
+let PANT = null;
+const pantallaSinc = si => {  // que el móvil no se duerma esperando (iPhone: si se bloquea, iOS corta la conexión)
+  if (si === PANT) return; PANT = si;
+  pantalla(si);
+  if (IOS) fetch('/api/pantalla', {method: 'POST', body: JSON.stringify({si})}).catch(() => {});
+};
 async function pintarWifi() {
   let w; try { w = await apiW('/api/wifi'); } catch (e) { return; }
-  $('wfEsperar').textContent = w.esperando ? 'Cancelar la espera' : '📶 Esperar por Wi-Fi (2 min)';
-  $('wfEspera').innerHTML = w.esperando ? `<div class="codigoWifi"><div><span class="h">Dirección</span><b class="no-i18n">${esc(w.direccion)}</b></div>
-    <div><span class="h">Código</span><b class="no-i18n">${esc(w.codigo)}</b></div><div class="h">Escríbelos en el otro dispositivo · quedan ${w.quedan} s</div></div>` : '';
-  $('wfConectar').disabled = w.conectando || w.esperando;
+  const vivo = w.esperando || w.conectando;
+  ['wfEsperar', 'wfEsperarM'].forEach(id => { $(id).disabled = w.conectando; $(id).classList.toggle('hidden', w.esperando); });
+  $('wfVerCon').classList.toggle('hidden', w.esperando);
+  if (w.esperando) $('wfConecta').classList.add('plegado');
+  else $('wfConecta').classList.toggle('plegado', MOVIL() && !CONECTA_M);
+  if (!MOVIL()) $('wfConecta').classList.toggle('hidden', w.esperando);
+  const ip = (w.direccion || '').split(':')[0];
+  $('wfEspera').innerHTML = w.esperando ? `<div class="codigoWifi"><div class="que">En el otro dispositivo pulsa Conectar a otro y escribe:</div>
+    <div class="cod no-i18n">${esc(w.codigo)}</div><div class="dir h"><span>Dirección, si hace falta:</span> <b class="no-i18n">${esc(w.direccion)}</b></div>
+    <div class="h">${esc(t('quedan {n} s', {n: w.quedan}))}</div>` +
+    (IOS ? `<div class="aviso">No bloquees el iPhone ni cambies de app hasta que termine.</div>` : '') +
+    `<button onclick="wifiParar()">Cancelar</button></div>` : '';
+  $('wfConectar').disabled = vivo;
   const r = w.resultado;
   $('wfEstado').innerHTML = (w.conectando ? `<div>${esc(w.log.slice(-1)[0] || 'Conectando…')}</div>` : '')
     + (w.error ? `<div class="bad">${esc(w.error)}</div>` : '')
-    + (r && !w.conectando ? `<div><span class="ok">✓ Sincronizado</span> ${esc(r.t)} · aquí: ${esc(listaCambios(r.aqui))} · allí: ${esc(listaCambios(r.alli))}</div>` : '')
-    + (w.apk_listo && ANDROID ? `<div style="margin-top:8px"><button class="pri" onclick="location.href='/android/instalar'">Instalar Tri-Sync ${esc(w.apk_listo)}</button></div>` : '');
-  const vivo = w.esperando || w.conectando;
-  pantalla(vivo);  // que el móvil no se duerma esperando
+    + (r && !w.conectando ? `<div>${resultadoSinc(r.aqui, r.alli)}</div>` : '')
+    + (w.apk_listo && ANDROID ? `<button class="pri instalar" onclick="location.href='/android/instalar'">${esc(t('Instalar versión {v}', {v: w.apk_listo}))}</button>` : '');
+  pantallaSinc(vivo);
+  redLocal(!!w.esperando);
   if (vivo) { WIFI_VIGILAR = true; setTimeout(pintarWifi, 1000); }
-  else if (WIFI_VIGILAR) { WIFI_VIGILAR = false; if (r) { estado(); cargarDiff(); cargarCfg(); } }
+  else if (WIFI_VIGILAR) {
+    WIFI_VIGILAR = false;
+    try { localStorage.setItem('unisync_red_ios', '1'); } catch (e) {}
+    if (r) { estado(); cargarDiff(); cargarCfg(); }
+  }
 }
 async function wifiEsperar() {
-  const w = await apiW('/api/wifi');
-  const r = await apiW(w.esperando ? '/api/wifi/parar' : '/api/wifi/esperar');
+  clearTimeout(WF_BUSCA);
+  const r = await apiW('/api/wifi/esperar');
   if (r.ok === false) $('wfEstado').innerHTML = `<span class="bad">${esc(r.texto)}</span>`;
   else pintarWifi();
 }
+async function wifiParar() { await apiW('/api/wifi/parar'); pintarWifi(); }
 async function wifiConectar() {
-  const direccion = $('wfDir').value.trim(), codigo = $('wfCod').value.trim();
-  try { localStorage.setItem('trisync_wifi_dir', direccion); } catch (e) {}
+  clearTimeout(WF_BUSCA);
+  const direccion = WF_ELEGIDA || $('wfDir').value.trim(), codigo = $('wfCod').value.trim();
+  if (!WF_ELEGIDA && direccion) try { localStorage.setItem('unisync_wifi_dir', direccion); } catch (e) {}
   const r = await apiW('/api/wifi/conectar', {direccion, codigo});
   if (r.ok === false) { $('wfEstado').innerHTML = `<span class="bad">${esc(r.texto)}</span>`; return; }
   $('wfCod').value = '';
   pintarWifi();
 }
-try { $('wfDir').value = localStorage.getItem('trisync_wifi_dir') || ''; } catch (e) {}
+try { $('wfDir').value = localStorage.getItem('unisync_wifi_dir') || ''; } catch (e) {}
 
 // ---------- configuración ----------
 // cada app: qué es, sus campos y cómo se conecta
@@ -1654,9 +2388,10 @@ const APPCFG = {
 };
 const CAMPOS = () => [  // Avanzado
   ...(document.body.classList.contains('movil') ? [] : [['DATA_DIR', 'Carpetas de exports', 'Dónde buscar los zips o carpetas de Dixmax y Letterboxd. Varias separadas por ; · vacío = Descargas. También vale «Importar export».']]),
-  ['GITHUB_TOKEN', 'Token de GitHub', 'Solo para avisar de versiones nuevas (el repo es privado). github.com/settings/personal-access-tokens/new → Repository access: Only select → tri-sync · Permissions → Contents: Read-only.', 1],
+  ['GITHUB_TOKEN', 'Token de GitHub', 'Solo para avisar de versiones nuevas (el repo es privado). github.com/settings/personal-access-tokens/new → Repository access: Only select → unisync · Permissions → Contents: Read-only.', 1],
 ];
-const campo = (c, [k, t, h, sec]) => `<label for="f_${k}">${t}</label><input id="f_${k}" ${sec ? 'type="password" autocomplete="off"' : ''} value="${sec ? '' : esc(c[k])}"
+// cada campo se guarda solo al salir de él (onchange): no hay un «Guardar» general que se pueda olvidar
+const campo = (c, [k, t, h, sec]) => `<label for="f_${k}">${t}</label><input id="f_${k}" onchange="guardarCampo(this)" ${sec ? 'type="password" autocomplete="off"' : ''} value="${sec ? '' : esc(c[k])}"
     placeholder="${sec ? (c[k] && c[k].puesto ? '•••••• guardado (escribe para cambiarlo)' : 'sin poner') : ''}">${h ? `<div class="h">${esc(h)}</div>` : ''}`;
 let CFG = {};
 async function cargarCfg() {
@@ -1679,7 +2414,7 @@ async function cargarCfg() {
   $('cfgForm').innerHTML = CAMPOS().map(f => `<div>${campo(c, f)}</div>`).join('');
 }
 async function quitarApp(k) {
-  if (!confirm(`¿Quitar ${NOMBRES[k]} de Tri-Sync?\n\nSe borran sus claves de este ${document.body.classList.contains('movil') ? 'móvil' : 'PC'} (y de tus otros dispositivos cuando sincronices) y deja de revisarse. En ${NOMBRES[k]} no se toca nada.`)) return;
+  if (!confirm(`¿Quitar ${NOMBRES[k]} de UniSync?\n\nSe borran sus claves de este ${document.body.classList.contains('movil') ? 'móvil' : 'PC'} (y de tus otros dispositivos cuando sincronices) y deja de revisarse. En ${NOMBRES[k]} no se toca nada.`)) return;
   await fetch('/api/app/quitar', {method: 'POST', body: JSON.stringify({app: k})});
   cargarCfg();
 }
@@ -1688,11 +2423,11 @@ async function conectarLetterboxd() {
   const r = await (await fetch('/api/letterboxd/conectar', {method: 'POST'})).json();
   if (!r.ok) { $('cfgMsg').innerHTML = `<span class="bad">${esc(r.texto)}</span>`; return; }
   window.open(r.url, '_blank');
-  $('cfgMsg').textContent = 'Autoriza Tri-Sync en Letterboxd; al volver, esto se actualiza solo.';
+  $('cfgMsg').textContent = 'Autoriza UniSync en Letterboxd; al volver, esto se actualiza solo.';
 }
 function conectarAnilist() {
   fetch('/api/anilist/conectar', {method: 'POST'});  // sin esperar: abrir la ventana tiene que ir pegado al clic
-  // en otra pestaña: esta sigue abierta (si no, Tri-Sync se apagaría mientras autorizas)
+  // en otra pestaña: esta sigue abierta (si no, UniSync se apagaría mientras autorizas)
   window.open('https://anilist.co/api/v2/oauth/authorize?client_id=56451&response_type=token', '_blank');
   $('cfgMsg').textContent = 'Pulsa «Authorize» en AniList; al volver, esto se actualiza solo.';
 }
@@ -1703,6 +2438,16 @@ async function guardarCfg(callado) {
   await fetch('/api/config', {method: 'POST', body: JSON.stringify(body)});
   if (callado === true) return;
   $('cfgMsg').innerHTML = '<span class="ok">Guardado</span>'; await cargarCfg(); version(true);
+}
+async function guardarCampo(el) {
+  const k = el.id.slice(2), antes = JSON.stringify(APPS);
+  await fetch('/api/config', {method: 'POST', body: JSON.stringify({[k]: el.value})});
+  if (el.type === 'password' && el.value.trim()) { el.value = ''; el.placeholder = t('•••••• guardado (escribe para cambiarlo)'); }
+  $('cfgMsg').innerHTML = `<span class="ok">${esc(t('✓ Guardado'))}</span>`;
+  clearTimeout(guardarCampo.t); guardarCampo.t = setTimeout(() => { $('cfgMsg').innerHTML = ''; }, 2500);
+  if (k === 'GITHUB_TOKEN') version(true);
+  const e = await (await fetch('/api/estado')).json();
+  if (antes !== JSON.stringify(e.apps || {})) cargarCfg();  // se ha conectado una app: se pinta (y se revisa) con su estado nuevo
 }
 async function probar() {
   $('probar').innerHTML = 'Probando…';
@@ -1719,7 +2464,7 @@ estado().then(e => {
   if (e.trabajo && e.trabajo.activo) revisar();
   else if (AUTO_REV() && e.calculado && horasDesde(e.calculado) > 2 && Object.values(e.apps || {}).some(Boolean)) revisar('rapida');
 });
-// Tri-Sync se apaga solo al cerrar esta pestaña (el servidor espera unos segundos por si es una recarga)
+// UniSync se apaga solo al cerrar esta pestaña (el servidor espera unos segundos por si es una recarga)
 const PESTANA = Math.random().toString(36).slice(2);
 function latido() {
   fetch('/api/latido', {method: 'POST', body: JSON.stringify({id: PESTANA})})
@@ -1732,12 +2477,13 @@ addEventListener('pagehide', () => navigator.sendBeacon('/api/cerrar', JSON.stri
 async function apagarApp() {
   const r = await (await fetch('/api/apagar', {method: 'POST'})).json();
   if (!r.ok) { alert(r.texto); return; }
-  document.body.innerHTML = `<div class="empty" style="margin-top:20vh"><b>Tri-Sync apagado</b>Ya puedes cerrar esta pestaña.
-    Para volver a usarlo, abre el acceso directo Tri-Sync.</div>`;
+  document.body.innerHTML = `<div class="empty" style="margin-top:20vh"><b>UniSync apagado</b>Ya puedes cerrar esta pestaña.
+    Para volver a usarlo, abre el acceso directo UniSync.</div>`;
 }
 // ---------- actualizaciones ----------
 async function version(forzar) {
   const v = await (await fetch('/api/version', forzar ? {method: 'POST'} : {})).json();
+  if ($('verAcerca')) $('verAcerca').innerHTML = `UniSync <b class="no-i18n">${esc(v.actual)}</b>`;
   if ($('verInfo')) $('verInfo').innerHTML = `Versión instalada: <b>${esc(v.actual)}</b> · ` + (v.nueva ? `<span class="warn">hay una nueva: ${esc(v.nueva)}</span>`
     : v.error ? `<span class="bad">${esc(v.error)}</span>` : '<span class="ok">es la última</span>');
   if (v.nueva && !v.git) {
@@ -1748,7 +2494,7 @@ async function version(forzar) {
 }
 async function actualizar() {
   if (IOS) { window.open($('updN').href); return; }  // iPhone: se instala el IPA nuevo de la release
-  if (!confirm(ANDROID ? '¿Actualizar Tri-Sync ahora?\n\nSe descarga el APK de la versión nueva y se abre el instalador de Android. Tu configuración, claves e historial no se tocan.' : '¿Actualizar Tri-Sync ahora?\n\nSe descarga la versión nueva, se guarda una copia de la actual en la carpeta logs y se reinicia solo en unos segundos. Tu configuración, claves e historial no se tocan.')) return;
+  if (!confirm(ANDROID ? '¿Actualizar UniSync ahora?\n\nSe descarga el APK de la versión nueva y se abre el instalador de Android. Tu configuración, claves e historial no se tocan.' : '¿Actualizar UniSync ahora?\n\nSe descarga la versión nueva, se guarda una copia de la actual en la carpeta logs y se reinicia solo en unos segundos. Tu configuración, claves e historial no se tocan.')) return;
   const r = await (await fetch('/api/actualizar', {method: 'POST'})).json();
   if (!r.ok) { $('updM').textContent = r.texto; return; }
   const t = setInterval(async () => {

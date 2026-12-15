@@ -60,7 +60,7 @@ jobs:
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b
           xcrun simctl status_bar "$UDID" override --time 9:41 --batteryLevel 100 --batteryState charged || true
-          APP=$(find build/trisync/ios/xcode -name "Tri-Sync.app" -path "*iphonesimulator*" | head -1)
+          APP=$(find build/trisync/ios/xcode -name "UniSync.app" -path "*iphonesimulator*" | head -1)
           echo "App: $APP"
           xcrun simctl install "$UDID" "$APP"
           mkdir -p shots
@@ -69,27 +69,27 @@ jobs:
           xcrun simctl io "$UDID" screenshot shots/1-arranque.png
           sleep 35
           xcrun simctl io "$UDID" screenshot shots/2-un-minuto.png
-          xcrun simctl spawn "$UDID" log show --last 3m --style compact --predicate 'process == "Tri-Sync"' > shots/log.txt || true
+          xcrun simctl spawn "$UDID" log show --last 3m --style compact --predicate 'process == "UniSync"' > shots/log.txt || true
           tail -60 shots/log.txt || true
 
       - name: IPA sin firmar
         run: |
           set -o pipefail
-          xcodebuild build -project "build/trisync/ios/xcode/Tri-Sync.xcodeproj" -scheme "Tri-Sync" -configuration Release \
+          xcodebuild build -project "build/trisync/ios/xcode/UniSync.xcodeproj" -scheme "UniSync" -configuration Release \
             -sdk iphoneos -destination "generic/platform=iOS" -derivedDataPath build/device \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" EXPANDED_CODE_SIGN_IDENTITY="-" | tail -20
           # EXPANDED_CODE_SIGN_IDENTITY="-": Briefcase firma las librerías de Python con esa identidad; «-» es la firma
           # provisional (sin certificado). Sideloadly/AltStore la cambian por la tuya al instalar.
           mkdir -p build/ipa/Payload
-          cp -R build/device/Build/Products/Release-iphoneos/Tri-Sync.app build/ipa/Payload/
-          (cd build/ipa && zip -qry "../../Tri-Sync-$V-iOS.ipa" Payload)
-          ls -l "Tri-Sync-$V-iOS.ipa"
+          cp -R build/device/Build/Products/Release-iphoneos/UniSync.app build/ipa/Payload/
+          (cd build/ipa && zip -qry "../../UniSync-$V-iOS.ipa" Payload)
+          ls -l "UniSync-$V-iOS.ipa"
 
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: Tri-Sync-iOS
+          name: UniSync-iOS
           path: |
-            Tri-Sync-*-iOS.ipa
+            UniSync-*-iOS.ipa
             shots/
           if-no-files-found: warn

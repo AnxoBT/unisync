@@ -1,5 +1,31 @@
 {
   "_info": "Novedades que ve el usuario al actualizar (la más nueva arriba). Al subir VERSION, añade aquí la entrada de esa versión: 3-5 frases cortas en español e inglés.",
+  "1.4.0": {
+    "es": [
+      "Tri-Sync ahora se llama UniSync: ya no son tres webs ni tres tipos (también hay manga). Tus datos, claves y ajustes siguen igual.",
+      "El resumen del año empieza con «Tu resumen del año», sin dar por hecho qué ves.",
+      "Resumen del año renovado: carteles de fondo, tu peli, serie, anime y manga del año, calendario, mapa de países, géneros en burbujas y una tarjeta final para guardar como imagen.",
+      "Con música: cada pantalla del resumen suena con la banda sonora o el opening de lo que sale (30 s, sin cuenta). Solo si es seguro que es de esa obra; el botón de arriba la quita.",
+      "Resumen del año de cada tipo: además del de todo, uno solo de películas, series, anime o manga.",
+      "Más textos traducidos al inglés en Estadísticas y en el resumen del año (meses, «Por tipo», «Cuándo lo ves»…).",
+      "Sincronizar, más fácil: elige con qué (cable o Wi-Fi) y salen solo tus pasos. Por Wi-Fi, el otro se encuentra solo en tu red: basta con escribir el código.",
+      "Configuración más clara: Sincronizar arriba, textos más cortos, lo técnico en Avanzado y cada campo se guarda solo.",
+      "Solo ves lo de tus apps: sin pestañas vacías y sin «Todo» si solo tienes un tipo (pelis, series…).",
+      "Etiquetas de AniList en español y notas y decimales con coma (8,4)."
+    ],
+    "en": [
+      "Tri-Sync is now called UniSync: it's no longer three sites or three kinds (there's manga too). Your data, keys and settings stay the same.",
+      "The year in review opens with «Your year in review», without assuming what you watch.",
+      "Revamped year in review: posters in the background, your film, show, anime and manga of the year, a calendar, a map of countries, genres as bubbles and a final card you can save as an image.",
+      "With music: each screen of the year in review plays the soundtrack or opening of what it shows (30 s, no account). Only when it surely belongs to that title; the button on top mutes it.",
+      "A year in review for each kind: besides the one for everything, one just for films, series, anime or manga.",
+      "More English translations in Statistics and the year in review (months, «By type», «When you watch»…).",
+      "Easier sync: choose how (cable or Wi-Fi) and only your steps show. On Wi-Fi the other device is found on your network by itself: just type the code.",
+      "Clearer Settings: Sync at the top, shorter texts, technical stuff under Advanced and each field saves by itself.",
+      "You only see what your apps have: no empty tabs and no “All” if you only have one kind (films, series…).",
+      "AniList tags in Spanish when the app is in Spanish, and ratings with the right decimal mark for each language."
+    ]
+  },
   "1.3.0": {
     "es": [
       "Manga: pestaña nueva en AniList con lo que lees, autores, sagas, «Te falta poco», «Qué leer ahora», tu historial de lectura y curiosidades.",

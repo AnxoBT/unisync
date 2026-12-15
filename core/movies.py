@@ -82,7 +82,7 @@ def _dir_lb(uri):
     import html as h
     import urllib.request
     try:
-        req = urllib.request.Request(uri, headers={"User-Agent": "Mozilla/5.0 (Tri-Sync)"})
+        req = urllib.request.Request(uri, headers={"User-Agent": "Mozilla/5.0 (UniSync)"})
         with urllib.request.urlopen(req, timeout=25) as r:
             pag = r.read().decode("utf-8", "replace")
     except Exception:

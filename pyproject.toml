@@ -1,16 +1,16 @@
 # Solo para la app de iPhone (BeeWare Briefcase): mete Python y este código en una app de iOS.
 # La compila GitHub Actions en un Mac (.github/workflows/ios.yml). En el PC no hace falta para nada.
 [tool.briefcase]
-project_name = "Tri-Sync"
+project_name = "UniSync"
 bundle = "com.anxobt"
-version = "1.3.0"  # el workflow la pone igual que VERSION
-url = "https://github.com/AnxoBT/tri-sync"
+version = "1.4.0"  # el workflow la pone igual que VERSION
+url = "https://github.com/AnxoBT/unisync"
 license.text = "GPL-3.0-only"
 author = "AnxoBT"
 author_email = "349251559+AnxoBT@users.noreply.github.com"
 
 [tool.briefcase.app.trisync]
-formal_name = "Tri-Sync"
+formal_name = "UniSync"
 description = "Sincroniza tu historial entre Dixmax, Letterboxd, Serializd y AniList"
 long_description = "Compara Dixmax con Letterboxd, Serializd y AniList y te deja arreglar lo que no cuadra."
 icon = "ios/icono/icono"
@@ -19,7 +19,7 @@ requires = ["tzdata", "certifi"]
 
 [tool.briefcase.app.trisync.iOS]
 requires = ["toga-iOS~=0.5.0", "std-nslog~=1.0.3"]
-# el servidor de Tri-Sync va por http en el propio iPhone (127.0.0.1)
+# el servidor de UniSync va por http en el propio iPhone (127.0.0.1)
 info."NSAppTransportSecurity" = { NSAllowsLocalNetworking = true, NSAllowsArbitraryLoadsInWebContent = true }
 # sincronizar por Wi-Fi con el PC (core/wifi.py): iOS pide permiso para la red local
-info."NSLocalNetworkUsageDescription" = "Para sincronizar Tri-Sync por Wi-Fi con tu PC u otro dispositivo de tu red de casa."
+info."NSLocalNetworkUsageDescription" = "Para sincronizar UniSync por Wi-Fi con tu PC u otro dispositivo de tu red de casa."

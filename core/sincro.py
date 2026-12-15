@@ -1,4 +1,4 @@
-"""Sincronizar dos Tri-Sync (PC ↔ móvil, o PC ↔ PC) en los dos sentidos, por USB (movil.py) o por Wi-Fi (wifi.py).
+"""Sincronizar dos UniSync (PC ↔ móvil, o PC ↔ PC) en los dos sentidos, por USB (movil.py) o por Wi-Fi (wifi.py).
 
 Cada lado empaqueta lo suyo (datos()) y fusiona lo del otro (recibir()):
   .env          por clave, gana el cambio más reciente (config.SELLOS). Sin fechas en los dos: se rellena lo que

@@ -10,7 +10,7 @@ import math
 from collections import defaultdict
 from datetime import datetime, timezone
 
-from .config import LOGS, env
+from .config import LOGS, decimal, env
 from .letterboxd import write_import_csv
 
 
@@ -160,7 +160,7 @@ def _lb_api(por, dry, out, tick, api):
         m = a["datos"]["dx"]
         estrellas = float(_stars(m.get("rating10")) or 0) or None
         fecha = (m.get("date") or "")[:10] if a["accion"] == "lb_log" else None
-        out(f"[Letterboxd] {m['title']}: " + (f"diario {fecha}" if fecha else "nota") + (f" · {estrellas:g}★" if estrellas else "")
+        out(f"[Letterboxd] {m['title']}: " + (f"diario {fecha}" if fecha else "nota") + (f" · {decimal(estrellas)}★" if estrellas else "")
             + (" · ♥" if m.get("favorite") and fecha else ""))
         if not dry:
             try:
@@ -342,7 +342,7 @@ def _execute(por, dry, out, tick, archivos, ctl):
         tick(a)
         m, f = a["datos"]["dx"], a["datos"]["lb"]
         v = f["rating"] * 2
-        out(f"[Dixmax] {m['title']}: nota {m['rating10']} -> {v:g}")
+        out(f"[Dixmax] {m['title']}: nota {decimal(m['rating10']) if m.get('rating10') else '—'} -> {decimal(v)}")
         if not dry:
             out(f"   {dx.rate(m['id'], int(v) if v == int(v) else v)}")
     for a in por["dx_nota"]:
@@ -351,7 +351,7 @@ def _execute(por, dry, out, tick, archivos, ctl):
         notas = [x["rating"] for x in sh.get("sz_reviews", []) if x.get("rating")]
         if not notas:
             continue
-        out(f"[Dixmax] {a['titulo']}: nota {sh['rating10']} -> {notas[0]}")
+        out(f"[Dixmax] {a['titulo']}: nota {decimal(sh['rating10']) if sh.get('rating10') else '—'} -> {decimal(notas[0])}")
         if not dry:
             out(f"   {dx.rate(sh['id'], notas[0])}")
 

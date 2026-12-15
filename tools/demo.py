@@ -2,10 +2,14 @@
 
 Nunca usa tus datos: lo escribe todo en la carpeta que le digas (vacía), con un .env propio cuyas carpetas de exports
 apuntan solo a un export de Letterboxd de mentira que crea ahí mismo, y claves falsas. Las estadísticas se calculan
-con el código de la app (core/estadisticas.py) a partir de fichas escritas a mano, sin conectarse a nada.
+con el código de la app (core/estadisticas.py) a partir de fichas escritas a mano, sin conectarse a nada. El manga
+(lista, fichas e historial de lectura de AniList) va en la caché de anilist.manga(), que sin red se usa tal cual.
 
     python -m tools.demo <carpeta>            # crea la demo
-    set TRISYNC_DATOS=<carpeta> && python sync.py --puerto 8772   # la abre (no pulses Revisar: las claves son falsas)
+    set UNISYNC_DATOS=<carpeta> && python sync.py --puerto 8772   # la abre (no pulses Revisar: las claves son falsas)
+
+Antes de abrirla, apaga «Revisar al abrir» en ese navegador (localStorage autoRev = '0'): la última revisión de la
+demo es antigua y si no haría una revisión rápida sola contra las webs de verdad con las claves falsas.
 """
 import csv
 import json
@@ -200,6 +204,52 @@ Mushishi|2005|JP|Adventure,Mystery,Slice of Life,Supernatural|Artland|24|14|drop
 ANIME_PENDIENTES = """Monster|2004|JP
 Ping Pong the Animation|2014|JP
 Chainsaw Man|2022|JP"""
+
+# ---------------- manga (AniList, solo lectura) ----------------
+# título|año|país|formato|estado|capítulos|géneros|etiquetas|autores (nombre:rol;…)|tu estado|leídos|nota|♥|popularidad|media|
+# anime que lo adapta (a<n.º de ANIME> o pa<n.º de ANIME_PENDIENTES> o id:formato:popularidad)|secuela/precuela (n.º:REL)|
+# fin (año)|capítulos marcados en el historial de AniList (desde cuándo)
+MANGA = """
+Frieren: Beyond Journey's End|2020|JP|MANGA|RELEASING||Adventure,Drama,Fantasy|Elf,Travel,Iyashikei|Kanehito Yamada:Story;Tsukasa Abe:Art|CURRENT|140|9|1|260000|89|a0|||60:2026-03-02
+Fullmetal Alchemist|2001|JP|MANGA|FINISHED|116|Action,Adventure,Drama,Fantasy|Alchemy,Military,Brothers|Hiromu Arakawa:Story & Art|COMPLETED|116|10|1|300000|91|a1||2024|
+Berserk|1989|JP|MANGA|HIATUS|380|Action,Adventure,Drama,Fantasy,Horror|Dark Fantasy,Revenge,Medieval|Kentaro Miura:Story & Art|CURRENT|330|10|1|330000|94|170001:TV:180000|||50:2026-01-03
+Vagabond|1998|JP|MANGA|HIATUS|327|Action,Adventure,Drama|Samurai,Historical,Philosophy|Takehiko Inoue:Story & Art|PAUSED|250|9|0|190000|92||||
+Monster|1994|JP|MANGA|FINISHED|162|Drama,Mystery,Psychological,Thriller|Detective,Doctor,Serial Killer|Naoki Urasawa:Story & Art|COMPLETED|162|10|1|170000|90|pa0||2025|
+20th Century Boys|1999|JP|MANGA|FINISHED|249|Drama,Mystery,Psychological,Sci-Fi|Conspiracy,Cult,Friendship|Naoki Urasawa:Story & Art|COMPLETED|249|9|0|110000|89||6:SEQUEL|2026|60:2026-06-06
+21st Century Boys|2007|JP|MANGA|FINISHED|16|Drama,Mystery,Sci-Fi|Conspiracy|Naoki Urasawa:Story & Art|COMPLETED|16|8|0|40000|86||5:PREQUEL|2026|16:2026-07-04
+Pluto|2003|JP|MANGA|FINISHED|65|Drama,Mystery,Sci-Fi|Robots,Detective|Naoki Urasawa:Story & Art;Osamu Tezuka:Original Story|PLANNING|0|0|0|60000|88|170003:ONA:90000|||
+Chainsaw Man|2018|JP|MANGA|RELEASING||Action,Comedy,Drama,Horror|Devils,Gore,Anti-Hero|Tatsuki Fujimoto:Story & Art|CURRENT|190|9|0|350000|86|pa2|||70:2026-01-10
+Look Back|2021|JP|ONE_SHOT|FINISHED|1|Drama,Slice of Life|Art,Coming of Age|Tatsuki Fujimoto:Story & Art|COMPLETED|1|9|0|90000|88|||2026|1:2026-05-16
+Fire Punch|2016|JP|MANGA|FINISHED|83|Action,Drama,Psychological,Sci-Fi|Post-Apocalyptic,Revenge|Tatsuki Fujimoto:Story & Art|COMPLETED|83|7|0|70000|78|||2025|
+Goodnight Punpun|2007|JP|MANGA|FINISHED|147|Drama,Psychological,Slice of Life|Coming of Age,Tragedy|Inio Asano:Story & Art|COMPLETED|147|9|0|160000|87|||2024|
+Solanin|2005|JP|MANGA|FINISHED|28|Drama,Romance,Slice of Life|Music,Adulthood|Inio Asano:Story & Art|PLANNING|0|0|0|30000|83||||
+Vinland Saga|2005|JP|MANGA|RELEASING|220|Action,Adventure,Drama|Vikings,Historical,Revenge|Makoto Yukimura:Story & Art|CURRENT|205|9|0|200000|90|a12|||45:2026-08-15
+Planetes|1999|JP|MANGA|FINISHED|26|Drama,Sci-Fi|Space,Astronauts|Makoto Yukimura:Story & Art|PLANNING|0|0|0|25000|85||||
+One Piece|1997|JP|MANGA|RELEASING||Action,Adventure,Comedy,Fantasy|Pirates,Ensemble Cast,Super Power|Eiichiro Oda:Story & Art|CURRENT|1131|9|1|520000|90|a11|||40:2026-05-01
+Spy x Family|2019|JP|MANGA|RELEASING||Action,Comedy,Slice of Life|Spies,Found Family|Tatsuya Endo:Story & Art|CURRENT|108|8|0|210000|85|a7|||25:2026-04-04
+Jujutsu Kaisen|2018|JP|MANGA|FINISHED|271|Action,Drama,Supernatural|Curses,Shounen,School|Gege Akutami:Story & Art|COMPLETED|271|7|0|330000|82|a8||2026|90:2026-02-01
+Haikyu!!|2012|JP|MANGA|FINISHED|402|Comedy,Drama,Sports|Volleyball,Teamwork|Haruichi Furudate:Story & Art|PAUSED|220|8|0|200000|87|a9|||
+Mob Psycho 100|2012|JP|MANGA|FINISHED|101|Action,Comedy,Slice of Life,Supernatural|Psychics,Coming of Age|ONE:Story & Art|COMPLETED|101|9|0|130000|87|a10||2025|
+One-Punch Man|2012|JP|MANGA|RELEASING||Action,Comedy,Sci-Fi|Superheroes,Parody|ONE:Story;Yusuke Murata:Art|CURRENT|180|8|0|280000|86|170010:TV:700000|||30:2026-10-20
+Death Note|2003|JP|MANGA|FINISHED|108|Mystery,Psychological,Supernatural,Thriller|Detective,Anti-Hero|Tsugumi Ohba:Story;Takeshi Obata:Art|COMPLETED|108|8|0|260000|85|a3||2023|
+Bakuman|2008|JP|MANGA|FINISHED|176|Comedy,Drama,Romance,Slice of Life|Manga Industry,Rivals|Tsugumi Ohba:Story;Takeshi Obata:Art|PLANNING|0|0|0|80000|83||||
+Attack on Titan|2009|JP|MANGA|FINISHED|139|Action,Drama,Fantasy,Mystery|Military,Post-Apocalyptic,Tragedy|Hajime Isayama:Story & Art|COMPLETED|139|9|0|360000|84|a2||2024|
+Dorohedoro|2000|JP|MANGA|FINISHED|167|Action,Comedy,Horror,Fantasy|Magic,Dark Fantasy|Q Hayashida:Story & Art|COMPLETED|167|8|0|60000|86|170012:ONA:150000||2025|
+Blue Period|2017|JP|MANGA|RELEASING||Drama,Slice of Life|Art,School,Coming of Age|Tsubasa Yamaguchi:Story & Art|CURRENT|62|8|0|50000|85||||
+Dandadan|2021|JP|MANGA|RELEASING||Action,Comedy,Romance,Sci-Fi,Supernatural|Aliens,Ghosts|Yukinobu Tatsu:Story & Art|CURRENT|160|8|0|160000|85|170014:TV:300000|||40:2026-10-27
+A Silent Voice|2013|JP|MANGA|FINISHED|64|Drama,Romance,Slice of Life|Disability,Bullying,School|Yoshitoki Oima:Story & Art|COMPLETED|64|9|0|170000|86|170015:MOVIE:350000||2023|
+Witch Hat Atelier|2016|JP|MANGA|RELEASING||Adventure,Fantasy|Magic,Witch,Iyashikei|Kamome Shirahama:Story & Art|CURRENT|78|9|1|70000|90||||35:2026-02-14
+Blame!|1997|JP|MANGA|FINISHED|66|Action,Sci-Fi|Cyberpunk,Post-Apocalyptic|Tsutomu Nihei:Story & Art|PLANNING|0|0|0|30000|80||||
+Mushishi|1999|JP|MANGA|FINISHED|50|Adventure,Mystery,Slice of Life,Supernatural|Iyashikei,Episodic|Yuki Urushibara:Story & Art|COMPLETED|50|9|0|40000|87|a15||2025|
+Delicious in Dungeon|2014|JP|MANGA|FINISHED|97|Adventure,Comedy,Fantasy|Cooking,Dungeon|Ryoko Kui:Story & Art|COMPLETED|97|9|1|150000|88|170020:TV:300000||2026|97:2026-01-03
+Tokyo Ghoul|2011|JP|MANGA|FINISHED|143|Action,Drama,Horror,Psychological|Ghouls,Tragedy|Sui Ishida:Story & Art|COMPLETED|143|8|0|240000|80|170022:TV:900000|33:SEQUEL|2023|
+Tokyo Ghoul:re|2014|JP|MANGA|FINISHED|179|Action,Drama,Horror,Psychological|Ghouls|Sui Ishida:Story & Art|PAUSED|90|7|0|150000|78||32:PREQUEL||
+Solo Leveling|2018|KR|MANGA|FINISHED|179|Action,Adventure,Fantasy|Dungeon,Overpowered|Chugong:Original Story;DUBU:Art|COMPLETED|179|7|0|270000|84|170024:TV:500000|35:SEQUEL|2025|
+Solo Leveling: Ragnarok|2024|KR|MANGA|RELEASING||Action,Fantasy|Dungeon|Chugong:Original Story|PLANNING|0|0|0|20000|72||34:PREQUEL||
+Tower of God|2010|KR|MANGA|RELEASING||Action,Adventure,Drama,Fantasy|Tower,Webtoon|SIU:Story & Art|DROPPED|120|6|0|120000|80||||
+Tales of Demons and Gods|2015|CN|MANGA|RELEASING||Action,Fantasy|Cultivation,Reincarnation|Mad Snail:Original Story|DROPPED|40|5|0|30000|70||||
+Spice and Wolf|2006|JP|NOVEL|FINISHED|24|Adventure,Fantasy,Romance|Merchant,Travel|Isuna Hasekura:Story|PLANNING|0|0|0|40000|83||||
+"""
 
 
 def _filas(txt):
@@ -417,6 +467,53 @@ def _historial(base, difs):
     return hist
 
 
+def _manga(base):
+    """Caché de anilist.manga() (lista, fichas, favoritos e historial de lectura) con los mangas de arriba."""
+    rng = random.Random(11)
+    anime_ids = [base["anime"][str(s["id"])] for s in base["series"] if str(s["id"]) in base["anime"]]
+    filas = _filas(MANGA)
+    ids = [str(40000 + i) for i in range(len(filas))]
+    autores, lista, fichas, favs, marcas = {}, {}, {}, [], []
+    for i, f in enumerate(filas):
+        assert len(f) == 19, f[0]
+        t, y, pais, fmt, est, caps, g, tags, aus, st, p, r, fav, pop, media, an, rel, fin, hist = f
+        mid, p = ids[i], int(p)
+        anime = []
+        for a in _lista(an):
+            if a.startswith("pa"):  # pendiente en tu lista de anime
+                anime.append([anime_ids[len(_filas(ANIME)) + int(a[2:])], "TV", 200000])
+            elif a.startswith("a"):
+                anime.append([anime_ids[int(a[1:])], "TV", 400000])
+            else:
+                x, fa, po = a.split(":")
+                anime.append([int(x), fa, int(po)])
+        rels = [[int(ids[int(n)]), k, filas[int(n)][0], filas[int(n)][3]] for n, k in (x.split(":") for x in _lista(rel))]
+        fichas[mid] = {"t": int(time.time()), "titulo": t, "formato": fmt, "estado": est, "pais": pais, "caps": int(caps) if caps else None,
+                       "vols": None, "media": int(media), "pop": int(pop), "anio": int(y), "g": _lista(g), "tags": _lista(tags),
+                       "autores": [[autores.setdefault(n, 95000 + len(autores)), n, rol] for n, rol in (a.split(":") for a in aus.split(";"))],
+                       "anime": anime, "rel": rels}
+        lista[mid] = {"st": st, "p": p, "vol": 0, "r": float(r), "fin": int(fin) if fin else None,
+                      "f": f"{fin}-{rng.randrange(1, 13):02d}-{rng.randrange(1, 28):02d}" if fin else None}
+        if fav == "1":
+            favs.append(mid)
+        if hist:  # sesiones de lectura (por la noche, cada 1-4 días) hasta llegar a lo leído o a HOY
+            n, desde = hist.split(":")
+            cap, dia = p - int(n), datetime.combine(date.fromisoformat(desde), datetime.min.time())
+            while cap < p and dia.date() <= HOY:
+                k = min(p - cap, rng.choice((1, 2, 3, 3, 4, 6, 8, 12)))
+                h = dia + timedelta(hours=rng.choice((13, 18, 22, 23, 23, 24)), minutes=rng.randrange(60))
+                marcas.append([h, "read chapter", f"{cap + 1}" if k == 1 else f"{cap + 1} - {cap + k}", int(mid)])
+                cap += k
+                dia += timedelta(days=rng.choice((1, 1, 2, 3, 4)))
+            lista[mid]["p"] = cap
+            if st == "COMPLETED" and cap == p:
+                lista[mid]["f"] = (dia - timedelta(days=1)).date().isoformat()
+                marcas.append([h + timedelta(minutes=1), "completed", None, int(mid)])
+    marcas.sort(key=lambda m: m[0])
+    hist = [[900000 + j, int(h.replace(tzinfo=TZ).timestamp()), est, prog, mid] for j, (h, est, prog, mid) in enumerate(marcas)]
+    return {"lista": lista, "fichas": fichas, "favs": favs, "hist": hist[::-1]}
+
+
 def _escribir(p, datos):
     p.write_text(json.dumps(datos, ensure_ascii=False), encoding="utf-8")
 
@@ -424,11 +521,11 @@ def _escribir(p, datos):
 def generar(dest):
     """Escribe la demo en dest (carpeta nueva o vacía) y calcula sus estadísticas sin red."""
     dest = Path(dest).resolve()
-    if dest.exists() and any(dest.iterdir()) and not (dest / ".demo-trisync").exists():
+    if dest.exists() and any(dest.iterdir()) and not (dest / ".demo-unisync").exists():
         raise SystemExit(f"{dest} no está vacía: usa una carpeta nueva")
     cache = dest / "cache"
     cache.mkdir(parents=True, exist_ok=True)
-    (dest / ".demo-trisync").write_text("demo\n", encoding="utf-8")
+    (dest / ".demo-unisync").write_text("demo\n", encoding="utf-8")
     base, meta = _datos()
     # export de Letterboxd de mentira (solo para que la tarjeta de Letterboxd tenga fecha)
     ex = dest / "exports" / "letterboxd-demo-2026-11-16-utc"
@@ -452,19 +549,20 @@ def generar(dest):
                           ("meta_series.json", "series"), ("meta_anime.json", "anime"), ("meta_tvmaze.json", "tvmaze")):
         _escribir(cache / nombre, meta[clave])
     _escribir(cache / "base_stats.json", base)
+    _escribir(cache / "anilist_manga.json", _manga(base))
     difs = _diferencias(base)
     _escribir(cache / "diff.json", {"fuentes": {"dixmax": "API en directo", "letterboxd": "letterboxd-demo-2026-11-16-utc",
                                                 "serializd": "demo", "anilist": "Demo"},
                                     "diferencias": difs, "modo": "rápida", "calculado": REVISION, "stats": _stats(base)})
     _escribir(cache / "historial.json", _historial(base, difs))
-    # estadísticas con el código de la app, en otro proceso (core.config lee TRISYNC_DATOS al importarse)
-    env = {**os.environ, "TRISYNC_DATOS": str(dest), "PYTHONIOENCODING": "utf-8"}
+    # estadísticas con el código de la app, en otro proceso (core.config lee UNISYNC_DATOS al importarse)
+    env = {**os.environ, "UNISYNC_DATOS": str(dest), "PYTHONIOENCODING": "utf-8"}
     subprocess.run([sys.executable, "-c", "from tools.demo import _calcular; _calcular()"], cwd=ROOT, env=env, check=True)
     return dest
 
 
 def _calcular():
-    """Dentro del proceso con TRISYNC_DATOS = la demo: sin red (todo sale de las fichas escritas arriba)."""
+    """Dentro del proceso con UNISYNC_DATOS = la demo: sin red (todo sale de las fichas escritas arriba)."""
     import urllib.request
 
     from core import config, estadisticas, http, metadatos
@@ -473,8 +571,8 @@ def _calcular():
         raise RuntimeError("demo: sin red")
     urllib.request.urlopen = http.call = metadatos.call = sin_red
     config.dixmax_api = lambda: False  # sin fichas de Dixmax: país, géneros y reparto salen de las fichas de arriba
-    if not (config.DATOS / ".demo-trisync").exists():
-        raise SystemExit("TRISYNC_DATOS no apunta a la demo")
+    if not (config.DATOS / ".demo-unisync").exists():
+        raise SystemExit("UNISYNC_DATOS no apunta a la demo")
     estadisticas.calcular(progress=lambda m: None)
 
 

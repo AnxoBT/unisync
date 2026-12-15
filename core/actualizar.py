@@ -9,18 +9,17 @@ import urllib.error
 import urllib.request
 import zipfile
 
-from .config import ANDROID, DATOS, IOS, ROOT, env
+from .config import ANDROID, DATOS, IOS, ROOT, entorno, env
 
-REPO = "AnxoBT/tri-sync"
+REPO = "AnxoBT/unisync"
 NO_TOCAR = {".env", "rules.json", "cache", "logs", "data", "salida", ".git", ".venv"}
 _CACHE = {"t": 0, "r": None}
 SIN_VENTANA = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 
 def actual():
-    import os
-    if os.environ.get("TRISYNC_VERSION"):  # el iPhone no lleva el archivo VERSION: se lo pasa la app
-        return os.environ["TRISYNC_VERSION"]
+    if entorno("VERSION"):  # el iPhone no lleva el archivo VERSION: se lo pasa la app
+        return entorno("VERSION")
     try:
         return (ROOT / "VERSION").read_text(encoding="utf-8").strip()
     except OSError:
@@ -37,7 +36,7 @@ def _token():
 
 
 def _get(url, binario=False):
-    h = {"Accept": "application/octet-stream" if binario else "application/vnd.github+json", "User-Agent": "Tri-Sync",
+    h = {"Accept": "application/octet-stream" if binario else "application/vnd.github+json", "User-Agent": "UniSync",
          "X-GitHub-Api-Version": "2022-11-28"}
     req = urllib.request.Request(url, headers=h)
     t = _token()
@@ -79,9 +78,9 @@ def instalar(out=print):
         tag = rel["tag_name"].lstrip("v")
         if not _apk(rel):
             raise RuntimeError("La release no trae APK")
-        out(f"Descargando Tri-Sync {tag} para Android…")
+        out(f"Descargando UniSync {tag} para Android…")
         (DATOS / "apk").mkdir(exist_ok=True)
-        (DATOS / "apk" / "Tri-Sync.apk").write_bytes(_get(_apk(rel), binario=True))
+        (DATOS / "apk" / "UniSync.apk").write_bytes(_get(_apk(rel), binario=True))
         _CACHE.update(t=0, r=None)
         out("Descargado: ahora se abre el instalador de Android")
         return tag
@@ -94,7 +93,7 @@ def instalar(out=print):
     raiz = zf.namelist()[0].split("/")[0] + "/"
     nuevos = [n for n in zf.namelist() if n.startswith(raiz) and not n.endswith("/")]
     if raiz + "sync.py" not in nuevos:
-        raise RuntimeError("La descarga no parece de Tri-Sync")
+        raise RuntimeError("La descarga no parece de UniSync")
     copia = ROOT / "logs" / f"copia_v{actual()}"
     out("Guardando una copia de la versión actual…")
     shutil.rmtree(copia, ignore_errors=True)

@@ -124,7 +124,7 @@ def directores(ids, progress=print):
         try:
             req = urllib.request.Request("https://query.wikidata.org/sparql",
                                          data=urllib.parse.urlencode({"format": "json", "query": q}).encode(),
-                                         headers={"User-Agent": "Tri-Sync (uso personal)",
+                                         headers={"User-Agent": "UniSync (uso personal)",
                                                   "Content-Type": "application/x-www-form-urlencoded"})
             with urllib.request.urlopen(req, timeout=90) as r:
                 filas = json.load(r)["results"]["bindings"]
@@ -210,7 +210,7 @@ def relaciones_series(tmdbs, progress=print):
         try:
             req = urllib.request.Request("https://query.wikidata.org/sparql",
                                          data=urllib.parse.urlencode({"format": "json", "query": q}).encode(),
-                                         headers={"User-Agent": "Tri-Sync (uso personal)",
+                                         headers={"User-Agent": "UniSync (uso personal)",
                                                   "Content-Type": "application/x-www-form-urlencoded"})
             with urllib.request.urlopen(req, timeout=90) as r:
                 filas = json.load(r)["results"]["bindings"]
@@ -256,7 +256,7 @@ def info_series(tmdbs, progress=print):
         try:
             req = urllib.request.Request("https://query.wikidata.org/sparql",
                                          data=urllib.parse.urlencode({"format": "json", "query": q}).encode(),
-                                         headers={"User-Agent": "Tri-Sync (uso personal)",
+                                         headers={"User-Agent": "UniSync (uso personal)",
                                                   "Content-Type": "application/x-www-form-urlencoded"})
             with urllib.request.urlopen(req, timeout=90) as r:
                 filas = json.load(r)["results"]["bindings"]
@@ -288,7 +288,7 @@ def paises_pelis(tmdbs, progress=print):
         try:  # por POST: con muchos ids la URL sería enorme
             req = urllib.request.Request("https://query.wikidata.org/sparql",
                                          data=urllib.parse.urlencode({"format": "json", "query": q}).encode(),
-                                         headers={"User-Agent": "Tri-Sync (uso personal)",
+                                         headers={"User-Agent": "UniSync (uso personal)",
                                                   "Content-Type": "application/x-www-form-urlencoded"})
             with urllib.request.urlopen(req, timeout=90) as r:
                 filas = json.load(r)["results"]["bindings"]
@@ -317,7 +317,7 @@ def _paises_lb(tmdb):
     siempre se pueden adivinar, p. ej. Paramount → studio/paramount-1, Anthony Russo → director/contributor:61656)."""
     import re
     try:
-        req = urllib.request.Request(f"https://letterboxd.com/tmdb/{tmdb}/", headers={"User-Agent": "Mozilla/5.0 (Tri-Sync)"})
+        req = urllib.request.Request(f"https://letterboxd.com/tmdb/{tmdb}/", headers={"User-Agent": "Mozilla/5.0 (UniSync)"})
         with urllib.request.urlopen(req, timeout=25) as r:
             html, url = r.read().decode("utf-8", "replace"), r.geturl()
     except urllib.error.HTTPError as e:
@@ -464,7 +464,7 @@ def dinero(tmdbs, progress=print):
         try:
             req = urllib.request.Request("https://query.wikidata.org/sparql",
                                          data=urllib.parse.urlencode({"format": "json", "query": q}).encode(),
-                                         headers={"User-Agent": "Tri-Sync (uso personal)",
+                                         headers={"User-Agent": "UniSync (uso personal)",
                                                   "Content-Type": "application/x-www-form-urlencoded"})
             with urllib.request.urlopen(req, timeout=90) as r:
                 filas = json.load(r)["results"]["bindings"]
@@ -538,7 +538,7 @@ def tvmaze(tmdbs, progress=print):
         try:
             req = urllib.request.Request("https://query.wikidata.org/sparql",
                                          data=urllib.parse.urlencode({"format": "json", "query": q}).encode(),
-                                         headers={"User-Agent": "Tri-Sync (uso personal)",
+                                         headers={"User-Agent": "UniSync (uso personal)",
                                                   "Content-Type": "application/x-www-form-urlencoded"})
             with urllib.request.urlopen(req, timeout=90) as r:
                 for b in json.load(r)["results"]["bindings"]:
@@ -614,7 +614,7 @@ def universos(progress=print):
         try:
             req = urllib.request.Request("https://query.wikidata.org/sparql",
                                          data=urllib.parse.urlencode({"format": "json", "query": q}).encode(),
-                                         headers={"User-Agent": "Tri-Sync (uso personal)",
+                                         headers={"User-Agent": "UniSync (uso personal)",
                                                   "Content-Type": "application/x-www-form-urlencoded"})
             with urllib.request.urlopen(req, timeout=90) as r:
                 filas = json.load(r)["results"]["bindings"]

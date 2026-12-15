@@ -43,7 +43,7 @@ def _peli(tmdb):
 
 def _serie(dx_id):
     try:
-        req = urllib.request.Request(f"https://playmax.mx/x-f{dx_id}", headers={"User-Agent": "Mozilla/5.0 (Tri-Sync)"})
+        req = urllib.request.Request(f"https://playmax.mx/x-f{dx_id}", headers={"User-Agent": "Mozilla/5.0 (UniSync)"})
         with urllib.request.urlopen(req, timeout=25) as r:
             html = r.read().decode("utf-8", "replace")
     except Exception:
@@ -109,14 +109,14 @@ def _wikidata(nombre):
     try:
         req = urllib.request.Request(
             f"https://www.wikidata.org/w/api.php?action=wbsearchentities&search={q}&language=en&format=json&limit=3",
-            headers={"User-Agent": "Tri-Sync/1.0"})
+            headers={"User-Agent": "UniSync/1.0"})
         with urllib.request.urlopen(req, timeout=20) as r:
             ids = [x["id"] for x in json.load(r).get("search") or []]
         if not ids:
             return ""
         req = urllib.request.Request(
             f"https://www.wikidata.org/w/api.php?action=wbgetentities&ids={'|'.join(ids)}&props=claims&format=json",
-            headers={"User-Agent": "Tri-Sync/1.0"})
+            headers={"User-Agent": "UniSync/1.0"})
         with urllib.request.urlopen(req, timeout=20) as r:
             ents = json.load(r).get("entities") or {}
     except Exception:

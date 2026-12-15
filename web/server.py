@@ -15,7 +15,7 @@ from core.config import CACHE, LOGS
 
 WEB = Path(__file__).resolve().parent
 INDEX = (WEB / "index.html").read_bytes()  # se fija al arrancar: página y servidor siempre de la misma versión
-ANILIST_HTML = """<!doctype html><meta charset="utf-8"><title>Tri-Sync · AniList</title>
+ANILIST_HTML = """<!doctype html><meta charset="utf-8"><title>UniSync · AniList</title>
 <body style="font:16px system-ui;background:#0f1218;color:#e6e6e6;display:grid;place-items:center;height:90vh">
 <div id="m">Guardando el permiso de AniList…</div>
 <script>
@@ -29,9 +29,9 @@ else fetch('/api/anilist_token', {method: 'POST', body: JSON.stringify({access_t
   });
 </script>""".encode()
 
-PAGINA_VUELTA = """<!doctype html><meta charset="utf-8"><title>Tri-Sync</title>
+PAGINA_VUELTA = """<!doctype html><meta charset="utf-8"><title>UniSync</title>
 <body style="font:16px system-ui;background:#0f1218;color:#e6e6e6;display:grid;place-items:center;height:90vh;padding:20px;text-align:center">
-<div>{txt}<p><a href="/" style="color:#3fb0ff">Volver a Tri-Sync</a></p></div>"""
+<div>{txt}<p><a href="/" style="color:#3fb0ff">Volver a UniSync</a></p></div>"""
 
 # estado de la revisión en segundo plano
 JOB = {"activo": False, "mensajes": [], "error": None, "fin": None}
@@ -216,11 +216,11 @@ def _probar():
 
 LOCALES = ("127.0.0.1", "localhost")
 # Android: otras apps del móvil también llegan a 127.0.0.1 (y sin Origin) → clave secreta por arranque
-# (TRISYNC_SECRETO, la pone MainActivity). La pantalla de la app la recibe en /?k= y la guarda en una cookie;
+# (UNISYNC_SECRETO, la pone MainActivity). La pantalla de la app la recibe en /?k= y la guarda en una cookie;
 # el PC, al pasar datos por USB, la lee con adb. Sin clave solo: el ping, y las vueltas de Letterboxd (protegida
 # por "state") y de AniList (solo vale 10 min tras pulsar «Conectar con AniList», y una vez), que llegan desde
 # el navegador de fuera de la app.
-SECRETO = os.environ.get("TRISYNC_SECRETO", "")
+SECRETO = config.entorno("SECRETO")
 SIN_CLAVE = {"/api/ping", "/letterboxd", "/anilist", "/api/anilist_token"}
 
 
@@ -229,7 +229,7 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
     def _ajena(self, escribe):
-        """Petición que no viene de Tri-Sync: se rechaza.
+        """Petición que no viene de UniSync: se rechaza.
         - Host distinto de 127.0.0.1/localhost: una web que se hace pasar por tu equipo (DNS rebinding).
         - Al cambiar algo (POST), un Origin de otra web: cualquier página abierta en el navegador puede mandar
           peticiones a 127.0.0.1 (CSRF). Sin Origin = no es un navegador (el PC al pasar datos al móvil por adb)."""
@@ -237,8 +237,8 @@ class Handler(BaseHTTPRequestHandler):
             return True
         if SECRETO and self.path.split("?", 1)[0] not in SIN_CLAVE:
             galleta = next((c.split("=", 1)[1] for c in (self.headers.get("Cookie") or "").split("; ")
-                            if c.startswith("trisync=")), "")
-            if not hmac.compare_digest((galleta or self.headers.get("X-TriSync-Clave", "")).encode(), SECRETO.encode()):
+                            if c.startswith("unisync=")), "")
+            if not hmac.compare_digest((galleta or self.headers.get("X-UniSync-Clave") or self.headers.get("X-TriSync-Clave", "")).encode(), SECRETO.encode()):
                 return True
         origen = self.headers.get("Origin")
         if escribe and origen is not None:
@@ -264,24 +264,28 @@ class Handler(BaseHTTPRequestHandler):
             if hmac.compare_digest(k.encode(), SECRETO.encode()):
                 self.send_response(302)
                 self.send_header("Location", "/")
-                self.send_header("Set-Cookie", f"trisync={SECRETO}; Path=/; HttpOnly; SameSite=Strict")
+                self.send_header("Set-Cookie", f"unisync={SECRETO}; Path=/; HttpOnly; SameSite=Strict")
                 self.send_header("Content-Length", "0")
                 return self.end_headers()
         if self._ajena(False):
-            return self._send(403, {"error": "petición ajena a Tri-Sync"})
+            return self._send(403, {"error": "petición ajena a UniSync"})
         consulta = urllib.parse.parse_qs(self.path.split("?", 1)[1]) if "?" in self.path else {}
         self.path = self.path.split("?", 1)[0]  # ignora ?v=… (evita caché del navegador)
+        if self.path == "/api/musica":  # resumen del año: el fragmento de la banda sonora de un título (core/musica.py)
+            from core import musica
+            return self._send(200, musica.buscar_info((consulta.get("t") or [""])[0], (consulta.get("k") or ["peli"])[0],
+                                                     (consulta.get("a") or [""])[0]))
         if self.path == "/letterboxd":  # vuelta de la autorización de la API de Letterboxd (?code=…&state=…)
             from core import letterboxd_api
             try:
                 u = letterboxd_api.recibir_codigo((consulta.get("code") or [""])[0], (consulta.get("state") or [""])[0])
-                txt = f"✓ Conectado con Letterboxd{' como <b>' + html.escape(u) + '</b>' if u else ''}. Ya puedes volver a Tri-Sync."
+                txt = f"✓ Conectado con Letterboxd{' como <b>' + html.escape(u) + '</b>' if u else ''}. Ya puedes volver a UniSync."
             except Exception as e:
                 txt = f"No se pudo conectar con Letterboxd: {html.escape(str(e))}"
             if config.env("IDIOMA") == "en":
                 txt = txt.replace("Conectado con Letterboxd", "Connected to Letterboxd").replace(" como ", " as ").replace(
-                    "Ya puedes volver a Tri-Sync.", "You can go back to Tri-Sync now.").replace("No se pudo conectar con Letterboxd", "Couldn't connect to Letterboxd")
-            return self._send(200, PAGINA_VUELTA.replace("{txt}", txt).replace("Volver a Tri-Sync", "Back to Tri-Sync" if config.env("IDIOMA") == "en" else "Volver a Tri-Sync").encode(), "text/html; charset=utf-8")
+                    "Ya puedes volver a UniSync.", "You can go back to UniSync now.").replace("No se pudo conectar con Letterboxd", "Couldn't connect to Letterboxd")
+            return self._send(200, PAGINA_VUELTA.replace("{txt}", txt).replace("Volver a UniSync", "Back to UniSync" if config.env("IDIOMA") == "en" else "Volver a UniSync").encode(), "text/html; charset=utf-8")
         LATIDO["t"] = time.time()  # cualquier petición de la página cuenta como actividad
         if self.path == "/anilist":  # vuelta de la autorización de AniList (el permiso viene tras el #)
             pagina = ANILIST_HTML
@@ -333,11 +337,11 @@ class Handler(BaseHTTPRequestHandler):
             from core.actualizar import actual
             return self._send(200, {"ok": True, "android": config.ANDROID, "ios": config.IOS, "movil": config.MOVIL,
                                     "version": actual()})
-        if self.path.startswith("/api/descargar/"):  # CSV de Letterboxd (en el móvil se baja a Descargas)
+        if self.path.startswith("/api/descargar/"):  # CSV de Letterboxd o tarjeta del año (en el móvil se baja a Descargas)
             p = (LOGS / self.path.rsplit("/", 1)[1]).resolve()
             if p.parent == LOGS.resolve() and p.is_file():
                 self.send_response(200)
-                self.send_header("Content-Type", "text/csv; charset=utf-8")
+                self.send_header("Content-Type", "image/png" if p.suffix == ".png" else "text/csv; charset=utf-8")
                 nombre = "".join(c for c in p.name if c.isprintable() and c not in '"\\')  # sin comillas ni saltos
                 self.send_header("Content-Disposition", f'attachment; filename="{nombre}"')
                 data = p.read_bytes()
@@ -351,7 +355,7 @@ class Handler(BaseHTTPRequestHandler):
         # la conexión de golpe (el navegador vería un error en vez de la respuesta)
         self._crudo = self.rfile.read(int(self.headers.get("Content-Length", 0) or 0))
         if self._ajena(True):
-            return self._send(403, {"error": "petición ajena a Tri-Sync"})
+            return self._send(403, {"error": "petición ajena a UniSync"})
         LATIDO["t"] = time.time()
         if self.path == "/api/latido":  # la pestaña sigue abierta
             PESTANAS[str(self._body().get("id"))] = time.time()
@@ -372,6 +376,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, _probar())
         if self.path == "/api/app/quitar":
             config.quitar_app(self._body().get("app"))
+            if (CACHE / "estadisticas.json").exists():  # sin lo de esa app ya (sin red: con la última revisión)
+                lanzar_estadisticas()
             return self._send(200, {"ok": True, "apps": config.apps()})
         if self.path == "/api/letterboxd/conectar":
             from core import letterboxd_api
@@ -408,7 +414,7 @@ class Handler(BaseHTTPRequestHandler):
             # Una web cualquiera podría abrir /anilist#access_token=<el suyo> y quedarse con lo que subes a AniList:
             # solo vale si acabas de pulsar «Conectar con AniList» aquí
             if time.time() - ANILIST_PEDIDO["t"] > 600:
-                return self._send(200, {"ok": False, "texto": "Pulsa «Conectar con AniList» en Tri-Sync y vuelve a autorizar"})
+                return self._send(200, {"ok": False, "texto": "Pulsa «Conectar con AniList» en UniSync y vuelve a autorizar"})
             ANILIST_PEDIDO["t"] = 0
             from core import anilist
             b = self._body()
@@ -442,6 +448,16 @@ class Handler(BaseHTTPRequestHandler):
             if p.parent == LOGS.resolve() and p.is_file() and config.GANCHOS["compartir"]:
                 config.GANCHOS["compartir"](str(p))
             return self._send(200, {"ok": True})
+        if self.path == "/api/imagen":  # móvil: la tarjeta del resumen del año (PNG) → logs, para bajarla o compartirla
+            import base64
+            import re
+            d = self._body()
+            anio, png = str(d.get("anio", "")), base64.b64decode(str(d.get("png", "")), validate=False)
+            if not re.fullmatch(r"\d{4}", anio) or not png.startswith(b"\x89PNG") or len(png) > 15_000_000:
+                return self._send(400, {"error": "imagen no válida"})
+            LOGS.mkdir(parents=True, exist_ok=True)
+            (LOGS / f"unisync-{anio}.png").write_bytes(png)
+            return self._send(200, {"ok": True, "archivo": f"unisync-{anio}.png"})
         if self.path == "/api/importar":  # zip de export de Dixmax o Letterboxd, elegido en la web
             from core import movil
             try:
@@ -474,6 +490,13 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/api/wifi":  # sincronizar por Wi-Fi: espera abierta, progreso y resultado
             from core import wifi
             return self._send(200, wifi.estado())
+        if self.path == "/api/wifi/buscar":  # UniSync esperando en la red de casa (para no escribir la dirección)
+            from core import wifi
+            return self._send(200, {"ok": True, "encontrados": [] if wifi.ESTADO["esperando"] else wifi.buscar()})
+        if self.path == "/api/pantalla":  # iPhone: que no se bloquee mientras sincroniza
+            if config.GANCHOS.get("pantalla"):
+                config.GANCHOS["pantalla"](bool(self._body().get("si")))
+            return self._send(200, {"ok": True})
         if self.path in ("/api/wifi/esperar", "/api/wifi/parar", "/api/wifi/conectar"):
             from core import wifi
             if self.path.endswith("/parar"):
@@ -490,8 +513,8 @@ class Handler(BaseHTTPRequestHandler):
                     return self._send(200, {"ok": False, "texto": str(e)})
             b = self._body()
             direccion, codigo = str(b.get("direccion") or "").strip(), str(b.get("codigo") or "")
-            if not direccion or len(wifi.cifrado.normalizar(codigo)) != 10:
-                return self._send(200, {"ok": False, "texto": "Escribe la dirección y el código de 10 caracteres que enseña el otro dispositivo"})
+            if len(wifi.cifrado.normalizar(codigo)) != 10:  # sin dirección: se busca en la red
+                return self._send(200, {"ok": False, "texto": "Escribe el código de 10 caracteres que enseña el otro dispositivo"})
             wifi.ESTADO.update(conectando=True, log=[], error=None, resultado=None)
             threading.Thread(target=_wifi, args=(direccion, codigo), daemon=True).start()
             return self._send(200, {"ok": True})
@@ -579,7 +602,7 @@ def _vigilante():
         ocupado = (JOB["activo"] or RUN["activo"] or ESTAD["activo"] or MOV["activo"] or UPD["activo"]
                    or wifi.ESTADO["esperando"] or wifi.ESTADO["conectando"])
         if not PESTANAS and not ocupado and ahora - LATIDO["t"] > GRACIA_S:
-            print("Pestaña cerrada: apagando Tri-Sync")
+            print("Pestaña cerrada: apagando UniSync")
             apagar()
             return
 

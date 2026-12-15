@@ -5,6 +5,7 @@ import android.app.DownloadManager
 import android.content.Intent
 import android.graphics.Color
 import android.net.Uri
+import android.net.wifi.WifiManager
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
@@ -32,12 +33,13 @@ import java.util.Locale
 import kotlin.concurrent.thread
 
 /**
- * Tri-Sync en el móvil: arranca el servidor de Python (el mismo de escritorio) en 127.0.0.1 y lo enseña en un
+ * UniSync en el móvil: arranca el servidor de Python (el mismo de escritorio) en 127.0.0.1 y lo enseña en un
  * WebView. Lo que no es de la app (Dixmax, Letterboxd, Serializd, AniList, GitHub) se abre fuera.
  */
 class MainActivity : Activity() {
     private lateinit var web: WebView
     private var subida: ValueCallback<Array<Uri>>? = null
+    private var bloqueoRed: WifiManager.MulticastLock? = null
 
     companion object {
         // El mismo puerto que en el PC: así vale el mismo permiso de AniList (vuelve a 127.0.0.1:8765/anilist)
@@ -78,13 +80,13 @@ class MainActivity : Activity() {
         }
         setContentView(marco)
         configurarWeb()
-        web.loadDataWithBaseURL(null, PANTALLA_CARGA.replace("Abriendo Tri-Sync…", tr("Abriendo Tri-Sync…", "Opening Tri-Sync…")),
+        web.loadDataWithBaseURL(null, PANTALLA_CARGA.replace("Abriendo UniSync…", tr("Abriendo UniSync…", "Opening UniSync…")),
             "text/html", "utf-8", null)
 
         if (!Python.isStarted()) Python.start(AndroidPlatform(this))
         val datos = File(filesDir, "datos").apply { mkdirs() }.absolutePath
         thread(name = "arranque") {
-            Python.getInstance().getModule("trisync_android").callAttr("arrancar", datos, PUERTO, SECRETO)
+            Python.getInstance().getModule("unisync_android").callAttr("arrancar", datos, PUERTO, SECRETO)
             // para pasar datos desde el PC por USB: el PC la lee con adb. Desde Android 11 otras apps no pueden leer esta carpeta.
             if (Build.VERSION.SDK_INT >= 30) {
                 try { getExternalFilesDir(null)?.let { File(it, "clave-sincro.txt").writeText(SECRETO) } } catch (e: Exception) {}
@@ -97,7 +99,7 @@ class MainActivity : Activity() {
                 }
                 Thread.sleep(150)
             }
-            runOnUiThread { Toast.makeText(this, tr("Tri-Sync no ha podido arrancar", "Tri-Sync couldn't start"), Toast.LENGTH_LONG).show() }
+            runOnUiThread { Toast.makeText(this, tr("UniSync no ha podido arrancar", "UniSync couldn't start"), Toast.LENGTH_LONG).show() }
         }
     }
 
@@ -127,16 +129,32 @@ class MainActivity : Activity() {
             if (si) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
             else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         }
+
+        /** Sincronizar por Wi-Fi: mientras busca o espera, que el Wi-Fi no descarte los paquetes de difusión
+         *  de la búsqueda automática (muchos móviles los filtran para ahorrar batería). */
+        @JavascriptInterface
+        fun redLocal(si: Boolean) = runOnUiThread {
+            try {
+                if (si && bloqueoRed?.isHeld != true) {
+                    val wifi = applicationContext.getSystemService(WIFI_SERVICE) as WifiManager
+                    bloqueoRed = wifi.createMulticastLock("unisync").apply { setReferenceCounted(false); acquire() }
+                } else if (!si) {
+                    bloqueoRed?.let { if (it.isHeld) it.release() }
+                    bloqueoRed = null
+                }
+            } catch (e: Exception) { }  // sin el permiso solo se pierde la búsqueda: queda escribir la dirección
+        }
     }
 
     private fun configurarWeb() {
-        web.addJavascriptInterface(Puente(), "TriSyncAndroid")
+        web.addJavascriptInterface(Puente(), "UniSyncAndroid")
         web.settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true
             setSupportMultipleWindows(false)  // window.open / target=_blank → misma vista → se intercepta abajo
             builtInZoomControls = false
             textZoom = 100
+            mediaPlaybackRequiresUserGesture = false  // la música del resumen del año empieza tras cargar su fragmento
         }
         web.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView, req: WebResourceRequest): Boolean {
@@ -165,7 +183,7 @@ class MainActivity : Activity() {
         // CSV de Letterboxd (para importarlo en su web): a la carpeta Descargas del móvil
         web.setDownloadListener { url, _, disposicion, tipo, _ ->
             val nombre = Regex("filename=\"?([^\";]+)").find(disposicion ?: "")?.groupValues?.get(1)
-                ?: Uri.parse(url).lastPathSegment ?: "tri-sync.csv"
+                ?: Uri.parse(url).lastPathSegment ?: "unisync.csv"
             val dm = getSystemService(DOWNLOAD_SERVICE) as DownloadManager
             dm.enqueue(DownloadManager.Request(Uri.parse(url)).setMimeType(tipo)
                 .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
@@ -174,15 +192,15 @@ class MainActivity : Activity() {
         }
     }
 
-    /** Abre el instalador de Android con el APK que ha descargado la actualización (files/datos/apk/Tri-Sync.apk). */
+    /** Abre el instalador de Android con el APK que ha descargado la actualización (files/datos/apk/UniSync.apk). */
     private fun instalarActualizacion() {
         if (Build.VERSION.SDK_INT >= 26 && !packageManager.canRequestPackageInstalls()) {
-            Toast.makeText(this, tr("Permite instalar apps de Tri-Sync y vuelve a pulsar Actualizar", "Allow Tri-Sync to install apps and tap Update again"), Toast.LENGTH_LONG).show()
+            Toast.makeText(this, tr("Permite instalar apps de UniSync y vuelve a pulsar Actualizar", "Allow UniSync to install apps and tap Update again"), Toast.LENGTH_LONG).show()
             startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:$packageName")))
             web.loadUrl(INICIO)
             return
         }
-        val apk = File(filesDir, "datos/apk/Tri-Sync.apk")
+        val apk = File(filesDir, "datos/apk/UniSync.apk")
         val uri = FileProvider.getUriForFile(this, "$packageName.archivos", apk)
         startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(uri, "application/vnd.android.package-archive")
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -224,4 +242,4 @@ class MainActivity : Activity() {
 }
 
 private const val PANTALLA_CARGA = """<html><body style="background:#0f1317;color:#8994a0;font:16px system-ui;
-display:flex;align-items:center;justify-content:center;height:100vh;margin:0">Abriendo Tri-Sync…</body></html>"""
+display:flex;align-items:center;justify-content:center;height:100vh;margin:0">Abriendo UniSync…</body></html>"""

@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Tri-Sync"
+rootProject.name = "UniSync"
 include(":app")

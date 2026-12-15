@@ -28,7 +28,7 @@ def buscar(externos):
          f'OPTIONAL{{?f wdt:P4947 ?tmdb}} OPTIONAL{{?f wdt:P345 ?imdb}} }} LIMIT 1')
     url = "https://query.wikidata.org/sparql?" + urllib.parse.urlencode({"format": "json", "query": q})
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Tri-Sync (uso personal)"})
+        req = urllib.request.Request(url, headers={"User-Agent": "UniSync (uso personal)"})
         with urllib.request.urlopen(req, timeout=15) as r:
             filas = json.load(r)["results"]["bindings"]
     except Exception:
@@ -54,7 +54,7 @@ def tmdb_de_anilist(anilist_id):
          f'OPTIONAL{{?f wdt:P4947 ?mv}} }} LIMIT 1')
     url = "https://query.wikidata.org/sparql?" + urllib.parse.urlencode({"format": "json", "query": q})
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Tri-Sync (uso personal)"})
+        req = urllib.request.Request(url, headers={"User-Agent": "UniSync (uso personal)"})
         with urllib.request.urlopen(req, timeout=15) as r:
             filas = json.load(r)["results"]["bindings"]
     except Exception:

@@ -12,7 +12,7 @@ import urllib.request
 from .config import cache_json, env, save_cache
 
 URL = "https://graphql.anilist.co"
-CLIENT_ID = 56451  # cliente «Tri-Sync» (público: el permiso lo das tú en AniList)
+CLIENT_ID = 56451  # cliente «UniSync» (público: el permiso lo das tú en AniList)
 AUTH_URL = f"https://anilist.co/api/v2/oauth/authorize?client_id={CLIENT_ID}&response_type=token"
 MEDIA_CACHE = "anilist_media.json"
 POR_MINUTO = 28
@@ -28,7 +28,7 @@ def _esperar_turno():
 
 
 def gql(query, variables=None, token=None, con_token=True):
-    h = {"Content-Type": "application/json", "Accept": "application/json", "User-Agent": "Tri-Sync"}
+    h = {"Content-Type": "application/json", "Accept": "application/json", "User-Agent": "UniSync"}
     tk = token or (env("ANILIST_TOKEN") if con_token else "")
     if tk:
         h["Authorization"] = f"Bearer {tk}"

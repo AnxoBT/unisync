@@ -6,13 +6,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent  # código (en Android va dentro del APK: de solo lectura)
 # Datos que la app modifica (.env, rules.json, caché, logs, exports importados). En el PC = la carpeta del
-# programa, como siempre; en Android, la carpeta privada de la app (TRISYNC_DATOS la pone el lanzador).
-DATOS = Path(os.environ.get("TRISYNC_DATOS") or ROOT)
-ANDROID = bool(os.environ.get("TRISYNC_ANDROID"))
-IOS = bool(os.environ.get("TRISYNC_IOS"))
+# programa, como siempre; en Android, la carpeta privada de la app (UNISYNC_DATOS la pone el lanzador).
+def entorno(k):
+    """Variable UNISYNC_<k> (o TRISYNC_<k>, el nombre de antes de UniSync)."""
+    return os.environ.get("UNISYNC_" + k) or os.environ.get("TRISYNC_" + k) or ""
+
+
+DATOS = Path(entorno("DATOS") or ROOT)
+ANDROID = bool(entorno("ANDROID"))
+IOS = bool(entorno("IOS"))
 MOVIL = ANDROID or IOS  # en el móvil: sin Descargas, sin abrir carpetas, sin apagarse al cerrar la pestaña
 # Lo pone la app del iPhone (la vista web no abre enlaces de fuera ni descarga archivos): abrir_url(url), compartir(ruta)
-GANCHOS = {"abrir_url": None, "compartir": None}
+GANCHOS = {"abrir_url": None, "compartir": None, "pantalla": None}
 CACHE = DATOS / "cache"
 LOGS = DATOS / "logs"
 IMPORTADOS = DATOS / "importados"  # exports subidos con «Importar export» (en el móvil, la única forma)
@@ -232,3 +237,9 @@ def cache_json(name, default=None):
 
 def save_cache(name, data):
     _en_cache(name).write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+
+
+def decimal(x, cifras=None):
+    """La única forma de escribir notas y decimales en lo que se ve: con coma (8,4; «media 7,9»).
+    cifras=None: tal cual (9 o 9,5); si no, con esas cifras decimales. La página lo pasa a punto en inglés."""
+    return (f"{x:g}" if cifras is None else f"{x:.{cifras}f}").replace(".", ",")

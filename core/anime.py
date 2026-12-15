@@ -12,7 +12,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 from . import anilist
-from .config import CACHE, env
+from .config import CACHE, decimal, env
 
 MAPA_URL = "https://raw.githubusercontent.com/Fribb/anime-lists/master/anime-list-full.json"
 MAPA = CACHE / "anime_mapa.json"
@@ -29,7 +29,7 @@ def mapa(progress=print):
         return json.loads(MAPA.read_text(encoding="utf-8"))
     progress("AniList: actualizando la lista de equivalencias de anime…")
     try:
-        with urllib.request.urlopen(urllib.request.Request(MAPA_URL, headers={"User-Agent": "Tri-Sync"}), timeout=60) as r:
+        with urllib.request.urlopen(urllib.request.Request(MAPA_URL, headers={"User-Agent": "UniSync"}), timeout=60) as r:
             bruto = json.load(r)
     except Exception:
         if MAPA.exists():
@@ -159,7 +159,7 @@ def _cambios(des, cur):
     if (cur.get("progress") or 0) != des["progress"]:
         c.append(f"episodios {cur.get('progress') or 0} → {des['progress']}")
     if des.get("scoreRaw") and round((cur.get("score") or 0) * 10) != des["scoreRaw"]:
-        c.append(f"nota {cur.get('score') or '—'} → {des['scoreRaw'] / 10:g}")
+        c.append(f"nota {decimal(cur['score']) if cur.get('score') else '—'} → {decimal(des['scoreRaw'] / 10)}")
     for k, t in (("startedAt", "inicio"), ("completedAt", "fin")):
         f = cur.get(k) or {}
         if des.get(k) and [f.get("year"), f.get("month"), f.get("day")] != des[k]:

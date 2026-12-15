@@ -8,7 +8,7 @@ import math
 from collections import defaultdict
 
 from . import dixmax, letterboxd, movies, shows
-from .config import rules
+from .config import decimal, rules
 from .serializd import Serializd
 
 IGNORAR = {"clave": "ignorar", "texto": "Ignorar", "fase": 1}
@@ -54,17 +54,17 @@ def peliculas(dx, lb):
         if m["status"] == "watched" and not f["watched"]:
             add("Vista en Dixmax, no en Letterboxd", name, f"Vista el {(m['date'] or '')[:10]}" + (" (fecha aproximada: Dixmax no la dio)" if m.get("fecha_aproximada") else ""), [log_lb], datos, links)
         elif m["status"] == "watchlist" and f["watched"] and _lbname(f) not in revisionar:
-            add("Vista en Letterboxd, pendiente en Dixmax", name, f"Letterboxd: {f['rating']}★" if f["rating"] else "",
+            add("Vista en Letterboxd, pendiente en Dixmax", name, f"Letterboxd: {decimal(f['rating'])}★" if f["rating"] else "",
                 [{"clave": "dx_vista", "texto": "Marcar como vista en Dixmax", "fase": 2}], datos, links)
         elif m["status"] == "watchlist" and not f["watchlist"] and not f["watched"]:
             add("Pendiente en Dixmax, no en watchlist de Letterboxd", name, "", [wl_lb], datos, links)
         if m["status"] == "watched" and f["watched"]:
             if m["rating10"] and STARS(m["rating10"]) != f["rating"]:
-                add("Nota distinta", name, f"Dixmax {m['rating10']} ({STARS(m['rating10'])}★) · Letterboxd {f['rating']}★",
+                add("Nota distinta", name, f"Dixmax {decimal(m['rating10'])} ({decimal(STARS(m['rating10']))}★) · Letterboxd {decimal(f['rating'])}★",
                     [{"clave": "nota_dx_a_lb", "texto": "Poner la nota de Dixmax en Letterboxd", "fase": 3},
                      {"clave": "nota_lb_a_dx", "texto": "Poner la nota de Letterboxd en Dixmax", "fase": 2}], datos, links)
             elif not m["rating10"] and f["rating"]:
-                add("Nota solo en Letterboxd", name, f"Letterboxd {f['rating']}★",
+                add("Nota solo en Letterboxd", name, f"Letterboxd {decimal(f['rating'])}★",
                     [{"clave": "nota_lb_a_dx", "texto": "Poner la nota de Letterboxd en Dixmax", "fase": 2}], datos, links)
             if f["like"] and not m["favorite"]:
                 add("Me gusta en Letterboxd, no favorita en Dixmax", name, "En Dixmax «Favorita» sustituye a «Vista» (sigue en tu lista de vistas)",
@@ -209,11 +209,11 @@ def series(dx, sz, progress=print, rapida=False, pre=None):
             esperada = math.floor(show["rating10"])
             notas = {x["rating"] for x in show_reviews.get(tid, {}).values() if x.get("rating")}
             if notas and esperada not in notas:
-                add("Nota de serie distinta", show, f"Dixmax {show['rating10']} → {esperada} · Serializd {sorted(notas)}",
+                add("Nota de serie distinta", show, f"Dixmax {decimal(show['rating10'])} → {esperada} · Serializd {', '.join(map(str, sorted(notas)))}",
                     [{"clave": "sz_nota", "texto": "Poner la nota de Dixmax en Serializd", "fase": 2},
                      {"clave": "dx_nota", "texto": "Poner la nota de Serializd en Dixmax", "fase": 2}], {"tmdb": tid})
             elif not notas:
-                add("Nota de serie sin subir a Serializd", show, f"Dixmax {show['rating10']} → {esperada}",
+                add("Nota de serie sin subir a Serializd", show, f"Dixmax {decimal(show['rating10'])} → {esperada}",
                     [{"clave": "sz_nota", "texto": "Subir la nota a Serializd", "fase": 2}], {"tmdb": tid})
     sz.flush()
     dixmax.guardar_eps_api()

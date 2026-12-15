@@ -88,7 +88,7 @@ def _token():
 
 def _call(method, path, body=None, params=None):
     url = API + path + ("?" + urllib.parse.urlencode(params, doseq=True) if params else "")
-    h = {"Authorization": f"Bearer {_token()}", "Accept": "application/json", "User-Agent": "Tri-Sync"}
+    h = {"Authorization": f"Bearer {_token()}", "Accept": "application/json", "User-Agent": "UniSync"}
     datos = None
     if body is not None:
         datos = json.dumps(body).encode()

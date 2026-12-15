@@ -1,4 +1,4 @@
-"""Tri-Sync para iPhone (BeeWare: Briefcase + Toga), como la app de Android con Chaquopy.
+"""UniSync para iPhone (BeeWare: Briefcase + Toga), como la app de Android con Chaquopy.
 
 Python va dentro de la app: se arranca el servidor de web/server.py en 127.0.0.1:8765 (el mismo puerto que en el PC,
 así vale el mismo permiso de AniList) y se enseña en una vista web. Los datos (.env, rules.json, caché…) van en la
@@ -17,22 +17,22 @@ PUERTO = 8765
 BASE = f"http://127.0.0.1:{PUERTO}"
 
 
-class TriSync(toga.App):
+class UniSync(toga.App):
     def startup(self):
         datos = self.paths.data
         datos.mkdir(parents=True, exist_ok=True)
-        os.environ["TRISYNC_DATOS"] = str(datos)  # antes de importar core.config
-        os.environ["TRISYNC_IOS"] = "1"
-        os.environ["TRISYNC_VERSION"] = str(self.version or "0")
+        os.environ["UNISYNC_DATOS"] = str(datos)  # antes de importar core.config
+        os.environ["UNISYNC_IOS"] = "1"
+        os.environ["UNISYNC_VERSION"] = str(self.version or "0")
         try:  # Python en iOS no trae certificados raíz: los de certifi (si no, nada de https funciona)
             import certifi
             os.environ.setdefault("SSL_CERT_FILE", certifi.where())
         except ImportError:
             pass
         from core import config
-        config.GANCHOS.update(abrir_url=self.abrir_url, compartir=self.compartir)
+        config.GANCHOS.update(abrir_url=self.abrir_url, compartir=self.compartir, pantalla=self.pantalla)
         from web import server
-        threading.Thread(target=server.serve, args=(PUERTO, False), daemon=True, name="trisync").start()
+        threading.Thread(target=server.serve, args=(PUERTO, False), daemon=True, name="unisync").start()
 
         self.web = toga.WebView(style=Pack(flex=1))
         self.main_window = toga.MainWindow(title=self.formal_name)
@@ -47,7 +47,7 @@ class TriSync(toga.App):
             nav = getattr(getattr(impl, "container", None), "controller", None) or getattr(impl, "controller", None)
             nav.setNavigationBarHidden(True, animated=False)
         except Exception as e:  # si cambia Toga, se queda la barra (no rompe nada)
-            print(f"Tri-Sync: no se pudo ocultar la barra de título ({e})")
+            print(f"UniSync: no se pudo ocultar la barra de título ({e})")
         # sin la barra, la web empezaría debajo de la hora y la isla: dentro de la vista web de Toga el CSS
         # env(safe-area-inset-*) vale 0, así que se deja el hueco aquí (cuando la ventana ya tiene su tamaño)
         self.loop.call_later(0.3, self._zona_segura)
@@ -71,7 +71,7 @@ class TriSync(toga.App):
                     continue
             caja.add(self.web)
         except Exception as e:
-            print(f"Tri-Sync: no se pudo dejar el hueco de la hora ({e})")
+            print(f"UniSync: no se pudo dejar el hueco de la hora ({e})")
         threading.Thread(target=self._abrir_cuando_responda, daemon=True).start()
 
     def _abrir_cuando_responda(self):
@@ -92,6 +92,16 @@ class TriSync(toga.App):
             UIApplication.sharedApplication.openURL(NSURL.URLWithString(url), options={}, completionHandler=None)
         self.loop.call_soon_threadsafe(f)
 
+    def pantalla(self, si):
+        """Mientras sincroniza por Wi-Fi, que el iPhone no se bloquee solo (si se bloquea, iOS corta la conexión)."""
+        def f():
+            try:
+                from rubicon.objc import ObjCClass
+                ObjCClass("UIApplication").sharedApplication.idleTimerDisabled = bool(si)
+            except Exception as e:  # si falla, solo se pierde esto (la página ya avisa de no bloquearlo)
+                print(f"UniSync: no se pudo mantener la pantalla encendida ({e})")
+        self.loop.call_soon_threadsafe(f)
+
     def compartir(self, ruta):
         """Menú de compartir de iOS con el archivo (para el CSV de Letterboxd: Guardar en Archivos, AirDrop…)."""
         def f():
@@ -107,4 +117,4 @@ class TriSync(toga.App):
 
 
 def main():
-    return TriSync("Tri-Sync", "com.anxobt.trisync")
+    return UniSync("UniSync", "com.anxobt.trisync")

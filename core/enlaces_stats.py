@@ -13,6 +13,7 @@ import re
 import unicodedata
 from urllib.parse import quote
 
+from . import etiquetas_al
 from .paises import slug_letterboxd
 
 # idioma original (código de TMDB) → página de idioma de Letterboxd
@@ -309,7 +310,7 @@ class Enlaces:
         if web == "sz":
             return self.nanogenero(d["k"], d["sz"]) if d.get("sz") else None
         if web == "al":
-            return "https://anilist.co/search/anime?genres=" + quote(d["k"]) + ("&format=MOVIE" if pelis else "")
+            return "https://anilist.co/search/anime?genres=" + quote(etiquetas_al.en(d["k"])) + ("&format=MOVIE" if pelis else "")
 
     def genero_web(self, web, k, pelis):
         """El género en la web de la vista (cada una con sus géneros)."""
