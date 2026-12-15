@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="docs/icon.png" width="112" alt="Tri-Sync">
+  <img src="docs/icon.png" width="112" alt="UniSync">
 </p>
 
-<h1 align="center">Tri-Sync</h1>
+<h1 align="center">UniSync</h1>
 
 <p align="center">
-  <a href="https://github.com/AnxoBT/tri-sync/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/AnxoBT/tri-sync?style=flat-square&color=3FB0FF"></a>
+  <a href="https://github.com/AnxoBT/unisync/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/AnxoBT/unisync?style=flat-square&color=3FB0FF"></a>
   <img alt="Windows" src="https://img.shields.io/badge/Windows-10%2B-0078D4?style=flat-square&logo=windows&logoColor=white">
   <img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0%2B-34A853?style=flat-square&logo=android&logoColor=white">
   <img alt="iPhone (test)" src="https://img.shields.io/badge/iPhone-test-555555?style=flat-square&logo=apple&logoColor=white">
@@ -20,15 +20,15 @@
 
 <br>
 
-<p align="center">Keep your watch history in sync between Dixmax, Letterboxd, Serializd and AniList.</p>
+<p align="center">Your films, series, anime and manga in one place. Connect the apps you use (Dixmax, Letterboxd, Serializd, AniList):<br>all of them to keep them in sync, a few, or just one to see your statistics. None is required.</p>
 
-<p align="center"><a href="https://github.com/AnxoBT/tri-sync/releases/latest"><b>Download</b></a> · Windows (Python) · Android APK · iPhone IPA (test)</p>
+<p align="center"><a href="https://github.com/AnxoBT/unisync/releases/latest"><b>Download</b></a> · Windows (Python) · Android APK · iPhone IPA (test)</p>
 
 <table>
   <tr>
     <td width="33%" valign="top">
       <h3>🔍 Review</h3>
-      Compares what you watched on Dixmax with your other apps and lists everything that doesn't match: films, episodes with their dates, ratings, statuses and favourites.
+      Compares the apps you connected with each other and lists everything that doesn't match: films, episodes with their dates, ratings, statuses and favourites.
     </td>
     <td width="33%" valign="top">
       <h3>✅ Fix in one click</h3>
@@ -36,27 +36,31 @@
     </td>
     <td width="33%" valign="top">
       <h3>📊 Statistics</h3>
-      Your films, series and anime in numbers: world map, your year, streaks and marathons, people, studios, budgets, hidden gems and curiosities.
+      Your films, series, anime and manga in numbers: world map, year in review, streaks and marathons, people, studios, budgets, hidden gems and curiosities. Works with a single app.
     </td>
   </tr>
 </table>
 
 <p align="center">
   <img src="docs/screenshots/en_review.png" width="49%" alt="Review: every difference between your apps, grouped">
-  <img src="docs/screenshots/en_stats.png" width="49%" alt="Statistics: films, series and anime at a glance">
+  <img src="docs/screenshots/en_stats.png" width="49%" alt="Statistics: films, series, anime and manga at a glance, with the world map">
 </p>
 <p align="center">
   <img src="docs/screenshots/en_history.png" width="49%" alt="History of reviews and applied changes">
-  <img src="docs/screenshots/en_settings.png" width="49%" alt="Settings: connect only the apps you use">
+  <img src="docs/screenshots/en_settings.png" width="49%" alt="Settings: connect only the apps you use and review on open">
 </p>
-<p align="center"><sub>Demo data: well-known films, series and anime with invented dates and ratings.</sub></p>
+<p align="center">
+  <img src="docs/screenshots/en_manga.png" width="49%" alt="Manga: what you read on AniList, ratings, favourites and most read">
+  <img src="docs/screenshots/en_year.png" width="49%" alt="Year in review: hours, your manga of the year and your profile, as full-screen slides with music">
+</p>
+<p align="center"><sub>Demo data: well-known films, series, anime and manga with invented dates and ratings.</sub></p>
 
 <details>
 <summary><b>Tour of the app (GIF)</b></summary>
 <br>
 <p align="center">
   <img src="docs/screenshots/en_simulate.gif" width="49%" alt="Choose what to do with each difference and simulate it">
-  <img src="docs/screenshots/en_stats.gif" width="49%" alt="Statistics: world map, your year, when you watch and curiosities">
+  <img src="docs/screenshots/en_stats.gif" width="49%" alt="Statistics: world map, your year, when you watch, curiosities, manga and the year in review">
 </p>
 </details>
 
@@ -65,7 +69,7 @@
 **Apps: connect only the ones you use**
 
 - **Any combination works**, and each app adds what it covers: **Letterboxd** films, **Serializd** series
-  (anime included), **AniList** anime (series and films), **Dixmax / PlayMax** everything. The ones you don't
+  (anime included), **AniList** anime (series and films) and manga (read-only), **Dixmax / PlayMax** films, series and anime. The ones you don't
   connect don't show up anywhere, and neither do the statistics tabs no app feeds
 - With **Dixmax**, everything is compared with it (it's the only one with films, series and anime; with its
   official API you don't even need its export). **Without Dixmax**, AniList is matched with Serializd (anime
@@ -107,7 +111,10 @@
   today's country; tap a country to see its titles), filtered by status
 - Clickable stats: a country, genre, director, actor, studio, decade or title opens it on Letterboxd (your films
   filtered), Serializd or AniList
-- **Year in review**: hours, days, longest streak, genres, your best films and your manga year, as full-screen slides
+- **Year in review**: hours, days, longest streak, genres, your film, show, anime and manga of the year, countries and
+  your profile, as full-screen slides with posters and music (a 30-second clip of the soundtrack or opening of what each
+  screen shows; only when it surely belongs to that title). One for everything and one for each kind (films, series,
+  anime, manga); the last card can be saved as an image
 - When you watch (day and hour), marathons and streaks (also with one series), your most intense month
 - **Manga** (AniList, read-only): what you read, authors, sagas (canon sequels and prequels), «Almost done»,
   «What to read next», reading history, popularity and curiosities, crossed with your anime
@@ -136,8 +143,8 @@ the PC.
 - **Sync with your other devices** (Settings), both ways: settings, rules, cache, history and the newest
   export of each site; if the same thing changed on both, the most recent change wins. Nothing goes over the internet
   - **📱 By USB** (on the PC): over the cable (adb); it also installs or updates the app on the phone
-  - **📶 By Wi-Fi** (PC ↔ Android, iPhone or another PC): one waits and shows an address and a one-time code,
-    the other types them in. Encrypted with that code, open 2 minutes, closed after 5 wrong attempts. If the
+  - **📶 By Wi-Fi** (PC ↔ Android, iPhone or another PC): one waits and shows a one-time code; the other
+    finds it on your network by itself and you only type the code (the address is asked only if it can't be found). Encrypted with that code, open 2 minutes, closed after 5 wrong attempts. If the
     PC has a newer APK built, the Android gets it with an Install button
 - **Import export…**: Android doesn't let apps read Downloads, so you pick the zip
 - Swipe sideways to change tab; the screen stays on while it reviews or applies
@@ -149,14 +156,14 @@ every 7 days). It is built and tried in the iOS simulator by GitHub Actions, not
 
 ### Install
 
-From the [latest release](https://github.com/AnxoBT/tri-sync/releases/latest):
+From the [latest release](https://github.com/AnxoBT/unisync/releases/latest):
 
 - **Windows**: install **Python 3.10+** from python.org (tick *Add python.exe to PATH*), download the
-  *Source code* zip, unzip it and double-click **`Abrir Tri-Sync.bat`**. The first time it installs what
-  it needs (`tzdata`), creates a **Tri-Sync** shortcut on the desktop and opens the web page.
-- **Android**: `Tri-Sync-vX.Y.Z.apk`; open it on your phone (Android 8.0 or later; allow installing from
+  *Source code* zip, unzip it and double-click **`Abrir UniSync.bat`**. The first time it installs what
+  it needs (`tzdata`), creates a **UniSync** shortcut on the desktop and opens the web page.
+- **Android**: `UniSync-vX.Y.Z.apk`; open it on your phone (Android 8.0 or later; allow installing from
   unknown sources when asked). Or use **Sync → By USB** from the PC.
-- **iPhone (test)**: `Tri-Sync-X.Y.Z-iOS.ipa`, unsigned; install it with Sideloadly or AltStore.
+- **iPhone (test)**: `UniSync-X.Y.Z-iOS.ipa`, unsigned; install it with Sideloadly or AltStore.
 
 **Updates**: a green bar tells you when there is a new release. On the PC it downloads and installs it
 (keeping a copy of the current version) and restarts; on Android it downloads the APK and opens the
@@ -166,7 +173,7 @@ installer; on iPhone, install the new IPA.
 and every new release installs straight from GitHub, without looking for the APK. The app also tells
 you about new versions by itself.
 
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/AnxoBT/tri-sync"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="48" alt="Get it on Obtainium"></a>
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/AnxoBT/unisync"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="48" alt="Get it on Obtainium"></a>
 
 ### Connecting your apps
 
@@ -193,7 +200,8 @@ On the phone the app only works with the screen on: Android and iOS pause it in 
 ### Privacy and security
 
 - Nothing is sent anywhere except to the apps you connect (and to public sources of film and series
-  data: Radarr's metadata, Wikidata, TVmaze, AniList). No accounts, no analytics
+  data: Radarr's metadata, Wikidata, TVmaze, AniList; and the public iTunes search for the year-in-review music, with only the
+  title). No accounts, no analytics
 - Your keys and tokens stay in your `.env`, which is never uploaded (see `.gitignore`); the web page only
   shows whether a secret is set, never its value
 - The server only listens on `127.0.0.1`, and rejects requests from other websites open in your browser
@@ -207,7 +215,7 @@ python -m unittest discover -s tests -v     # tests (no network, temporary folde
 python sync.py                               # run it on the PC
 cd android && ./gradlew assembleRelease      # Android APK (JDK 17 + Android SDK; android/local.properties with sdk.dir)
 python -m tools.generar_icono_android        # Android and iPhone icons from web/logo.ico
-python -m tools.demo <empty folder>         # demo data for screenshots (TRISYNC_DATOS=<folder> python sync.py)
+python -m tools.demo <empty folder>         # demo data for screenshots (UNISYNC_DATOS=<folder> python sync.py)
 ```
 
 iPhone (on a Mac; GitHub Actions does it on every change in `ios/` with `.github/workflows/ios.yml`):
@@ -243,15 +251,15 @@ released under the same licence, with its source code.
 
 <br>
 
-<p align="center">Mantén tu historial sincronizado entre Dixmax, Letterboxd, Serializd y AniList.</p>
+<p align="center">Tus películas, series, anime y manga en un solo sitio. Conecta las apps que uses (Dixmax, Letterboxd, Serializd, AniList):<br>todas para tenerlas sincronizadas, unas pocas, o solo una para ver tus estadísticas. Ninguna es obligatoria.</p>
 
-<p align="center"><a href="https://github.com/AnxoBT/tri-sync/releases/latest"><b>Descargar</b></a> · Windows (Python) · APK de Android · IPA de iPhone (prueba)</p>
+<p align="center"><a href="https://github.com/AnxoBT/unisync/releases/latest"><b>Descargar</b></a> · Windows (Python) · APK de Android · IPA de iPhone (prueba)</p>
 
 <table>
   <tr>
     <td width="33%" valign="top">
       <h3>🔍 Revisión</h3>
-      Compara lo que has visto en Dixmax con tus otras apps y te enseña todo lo que no cuadra: películas, episodios con su fecha, notas, estados y favoritas.
+      Compara entre sí las apps que hayas conectado y te enseña todo lo que no cuadra: películas, episodios con su fecha, notas, estados y favoritas.
     </td>
     <td width="33%" valign="top">
       <h3>✅ Arreglar con un clic</h3>
@@ -259,27 +267,31 @@ released under the same licence, with its source code.
     </td>
     <td width="33%" valign="top">
       <h3>📊 Estadísticas</h3>
-      Tus películas, series y anime en números: mapa del mundo, tu año, rachas y maratones, personas, estudios, presupuestos, joyas ocultas y curiosidades.
+      Tus películas, series, anime y manga en números: mapa del mundo, resumen del año, rachas y maratones, personas, estudios, presupuestos, joyas ocultas y curiosidades. Vale con una sola app.
     </td>
   </tr>
 </table>
 
 <p align="center">
   <img src="docs/screenshots/es_review.png" width="49%" alt="Revisión: todas las diferencias entre tus apps, por grupos">
-  <img src="docs/screenshots/es_stats.png" width="49%" alt="Estadísticas: películas, series y anime de un vistazo">
+  <img src="docs/screenshots/es_stats.png" width="49%" alt="Estadísticas: películas, series, anime y manga de un vistazo, con el mapa del mundo">
 </p>
 <p align="center">
   <img src="docs/screenshots/es_history.png" width="49%" alt="Historial de revisiones y de cambios aplicados">
-  <img src="docs/screenshots/es_settings.png" width="49%" alt="Configuración: conecta solo las apps que uses">
+  <img src="docs/screenshots/es_settings.png" width="49%" alt="Configuración: conecta solo las apps que uses y revisar al abrir">
 </p>
-<p align="center"><sub>Datos de demostración: películas, series y anime conocidos con fechas y notas inventadas.</sub></p>
+<p align="center">
+  <img src="docs/screenshots/es_manga.png" width="49%" alt="Manga: lo que lees en AniList, notas, favoritos y lo más leído">
+  <img src="docs/screenshots/es_year.png" width="49%" alt="Resumen del año: horas, tu manga del año y tu perfil, en pantallas a pantalla completa con música">
+</p>
+<p align="center"><sub>Datos de demostración: películas, series, anime y manga conocidos con fechas y notas inventadas.</sub></p>
 
 <details>
 <summary><b>Recorrido por la app (GIF)</b></summary>
 <br>
 <p align="center">
   <img src="docs/screenshots/es_simulate.gif" width="49%" alt="Elige qué hacer con cada diferencia y simúlalo">
-  <img src="docs/screenshots/es_stats.gif" width="49%" alt="Estadísticas: mapa del mundo, tu año, cuándo ves y curiosidades">
+  <img src="docs/screenshots/es_stats.gif" width="49%" alt="Estadísticas: mapa del mundo, tu año, cuándo ves, curiosidades, manga y el resumen del año">
 </p>
 </details>
 
@@ -288,7 +300,7 @@ released under the same licence, with its source code.
 **Apps: conecta solo las que uses**
 
 - **Vale cualquier combinación**, y cada app suma lo suyo: **Letterboxd** películas, **Serializd** series
-  (anime incluido), **AniList** anime (series y películas), **Dixmax / PlayMax** todo. Las que no conectes no
+  (anime incluido), **AniList** anime (series y películas) y manga (solo lectura), **Dixmax / PlayMax** películas, series y anime. Las que no conectes no
   aparecen en ningún sitio, y tampoco las pestañas de estadísticas que no alimenta ninguna app
 - Con **Dixmax**, todo se compara con ella (es la única con pelis, series y anime; con su API oficial ni
   siquiera hace falta su export). **Sin Dixmax**, AniList se cruza con Serializd (series de anime) y con
@@ -329,8 +341,10 @@ released under the same licence, with its source code.
   URSS, en el país actual; toca un país para ver sus títulos), por estado
 - Estadísticas con enlaces: un país, género, director, actor, estudio, década o título se abre en Letterboxd (tus
   pelis filtradas), Serializd o AniList
-- **Resumen del año**: horas, días, racha más larga, géneros, tus mejores pelis y tu año de manga, en pantallas a
-  pantalla completa
+- **Resumen del año**: horas, días, racha más larga, géneros, tu peli, serie, anime y manga del año, países y tu perfil,
+  en pantallas a pantalla completa con carteles y música (30 s de la banda sonora o el opening de lo que sale en cada
+  pantalla; solo si es seguro que es de esa obra). Uno de todo y uno de cada tipo (películas, series, anime, manga); la
+  tarjeta final se guarda como imagen
 - Cuándo ves (día y hora), maratones y rachas (también con una misma serie), tu mes más intenso
 - **Manga** (AniList, solo lectura): qué lees, autores, sagas (secuelas y precuelas canon), «Te falta poco», «Qué
   leer ahora», historial de lectura, popularidad y curiosidades, cruzado con tu anime
@@ -358,8 +372,8 @@ y se cierra sola al cerrar la pestaña.
 - **Sincronizar con tus otros dispositivos** (Configuración), en los dos sentidos: ajustes, reglas, caché,
   historial y el export más nuevo de cada web; si lo mismo cambió en los dos, gana el cambio más reciente. Nada pasa por internet
   - **📱 Por USB** (en el PC): por el cable (adb); además instala o actualiza la app del móvil
-  - **📶 Por Wi-Fi** (PC ↔ Android, iPhone u otro PC): uno espera y enseña una dirección y un código de un solo
-    uso, y el otro los escribe. Cifrado con ese código, abierto 2 minutos y se cierra con 5 intentos fallidos. Si
+  - **📶 Por Wi-Fi** (PC ↔ Android, iPhone u otro PC): uno espera y enseña un código de un solo uso; el otro
+    lo encuentra solo en tu red y basta con escribir el código (la dirección solo se pide si no lo encuentra). Cifrado con ese código, abierto 2 minutos y se cierra con 5 intentos fallidos. Si
     el PC tiene un APK más nuevo compilado, el Android lo recibe con un botón Instalar
 - **Importar export…**: Android no deja a las apps leer Descargas, así que eliges el zip
 - Desliza a un lado para cambiar de pestaña; la pantalla no se apaga mientras revisa o aplica
@@ -372,14 +386,14 @@ probado en un iPhone de verdad.
 
 ### Instalar
 
-Desde la [última release](https://github.com/AnxoBT/tri-sync/releases/latest):
+Desde la [última release](https://github.com/AnxoBT/unisync/releases/latest):
 
 - **Windows**: instala **Python 3.10+** desde python.org (marca *Add python.exe to PATH*), descarga el zip
-  *Source code*, descomprímelo y haz doble clic en **`Abrir Tri-Sync.bat`**. La primera vez instala lo
-  necesario (`tzdata`), crea el acceso directo **Tri-Sync** en el escritorio y abre la web.
-- **Android**: `Tri-Sync-vX.Y.Z.apk`; ábrelo en el móvil (Android 8.0 o superior; permite instalar de
+  *Source code*, descomprímelo y haz doble clic en **`Abrir UniSync.bat`**. La primera vez instala lo
+  necesario (`tzdata`), crea el acceso directo **UniSync** en el escritorio y abre la web.
+- **Android**: `UniSync-vX.Y.Z.apk`; ábrelo en el móvil (Android 8.0 o superior; permite instalar de
   orígenes desconocidos cuando lo pida). O usa **Sincronizar → Por USB** desde el PC.
-- **iPhone (prueba)**: `Tri-Sync-X.Y.Z-iOS.ipa`, sin firmar; instálalo con Sideloadly o AltStore.
+- **iPhone (prueba)**: `UniSync-X.Y.Z-iOS.ipa`, sin firmar; instálalo con Sideloadly o AltStore.
 
 **Actualizar**: una barra verde avisa cuando hay una release nueva. En el PC la descarga, la instala
 (guardando una copia de la versión actual) y se reinicia; en Android descarga el APK y abre el
@@ -389,7 +403,7 @@ instalador; en el iPhone, instala el IPA nuevo.
 y cada versión nueva se instala directamente desde GitHub, sin buscar el APK. La app también avisa
 por sí sola cuando hay versión nueva.
 
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/AnxoBT/tri-sync"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="48" alt="Consíguela en Obtainium"></a>
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/AnxoBT/unisync"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="48" alt="Consíguela en Obtainium"></a>
 
 ### Conectar tus apps
 
@@ -416,7 +430,8 @@ En el móvil la app solo trabaja con la pantalla encendida: Android e iOS la pau
 ### Privacidad y seguridad
 
 - No se manda nada a ningún sitio salvo a las apps que conectes (y a fuentes públicas de datos de
-  películas y series: los metadatos de Radarr, Wikidata, TVmaze, AniList). Sin cuentas ni analíticas
+  películas y series: los metadatos de Radarr, Wikidata, TVmaze, AniList; y la búsqueda pública de iTunes para la música del resumen del año, solo con el
+  título). Sin cuentas ni analíticas
 - Tus claves y tokens se quedan en tu `.env`, que nunca se sube (ver `.gitignore`); la web solo dice si
   un secreto está puesto, nunca su valor
 - El servidor solo escucha en `127.0.0.1` y rechaza peticiones de otras webs abiertas en el navegador
@@ -430,7 +445,7 @@ python -m unittest discover -s tests -v     # pruebas (sin red, en una carpeta t
 python sync.py                               # abrirlo en el PC
 cd android && ./gradlew assembleRelease      # APK de Android (JDK 17 + Android SDK; android/local.properties con sdk.dir)
 python -m tools.generar_icono_android        # iconos de Android y de iPhone a partir de web/logo.ico
-python -m tools.demo <carpeta vacía>        # datos de demo para capturas (TRISYNC_DATOS=<carpeta> python sync.py)
+python -m tools.demo <carpeta vacía>        # datos de demo para capturas (UNISYNC_DATOS=<carpeta> python sync.py)
 ```
 
 iPhone (en un Mac; GitHub Actions lo hace en cada cambio de `ios/` con `.github/workflows/ios.yml`):
