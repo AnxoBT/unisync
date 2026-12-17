@@ -1,5 +1,15 @@
 {
   "_info": "Novedades que ve el usuario al actualizar (la más nueva arriba). Al subir VERSION, añade aquí la entrada de esa versión: 3-5 frases cortas en español e inglés.",
+  "1.4.1": {
+    "es": [
+      "Resumen del año: las películas que solo tienes en Letterboxd ya salen con su cartel y cuentan en horas, géneros y países.",
+      "Si una película no tiene cartel en TMDB, se usa el de otra web en lugar de dejar el hueco vacío."
+    ],
+    "en": [
+      "Year in review: films that are only on Letterboxd now show their poster and count towards hours, genres and countries.",
+      "If a film has no TMDB poster, another site's poster is used instead of leaving a blank."
+    ]
+  },
   "1.4.0": {
     "es": [
       "Tri-Sync ahora se llama UniSync: ya no son tres webs ni tres tipos (también hay manga). Tus datos, claves y ajustes siguen igual.",

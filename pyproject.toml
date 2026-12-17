@@ -3,7 +3,7 @@
 [tool.briefcase]
 project_name = "UniSync"
 bundle = "com.anxobt"
-version = "1.4.0"  # el workflow la pone igual que VERSION
+version = "1.4.1"  # el workflow la pone igual que VERSION
 url = "https://github.com/AnxoBT/unisync"
 license.text = "GPL-3.0-only"
 author = "AnxoBT"
