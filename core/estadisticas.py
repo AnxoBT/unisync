@@ -331,6 +331,7 @@ def _fotos(tipos, out_sagas, vistas, P, progress, b=None, al_peli=None):
                         y["us"] = us
                 if isinstance(y, dict) and "_i" in y:
                     u = next((c[k] for k in (y["_i"] if isinstance(y["_i"], list) else [y["_i"]]) if k and c.get(k)), None)
+                    u = u or next(iter((y.get("imgs") or {}).values()), None)  # sin cartel de TMDB: el de otra web
                     if u:
                         y["img"] = u
                     del y["_i"]
@@ -1036,7 +1037,10 @@ def calcular(progress=print, _cat=None):
     al_de = lambda s: b["anime"].get(str(s["id"]))  # noqa: E731
 
     lb_tm = cache_json("lb_tmdb.json", {})
-    lb_tmdbs = [f.get("tm") or lb_tm.get(f.get("u")) for f in b.get("lb") or [] if f.get("tm") or isinstance(lb_tm.get(f.get("u")), int)]
+    for f in lbf:  # las que solo están en Letterboxd: su TMDB de la caché (cartel, duración, géneros en el resumen del año)
+        if not f.get("tm") and isinstance(lb_tm.get(f.get("u")), int):
+            f["tm"] = lb_tm[f["u"]]
+    lb_tmdbs = [f["tm"] for f in lbf if f.get("tm")]
     try:  # todas (también pendientes y las de Letterboxd): para saber si es imagen real, animación o anime
         mp = metadatos.pelis([m["tmdb"] for m in pelis] + lb_tmdbs, progress)
     except Exception:  # sin red: con las fichas que ya hay
